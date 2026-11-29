@@ -113,26 +113,39 @@ function mount(t) {
 }
 function fmtPrice() { return 'R$ 29,90 / 30 dias'; }
 
-function showHome(scroll = true) {
-  current = null;
-  view.querySelectorAll('.tool').forEach((s) => { s.hidden = true; });
-  home.hidden = false;
-  document.getElementById('nav-back').hidden = true;
-  try { history.replaceState(null, '', location.pathname + location.search); } catch { /* file:// */ }
-  if (scroll) window.scrollTo({ top: 0 });
-}
-
-function show(id, scroll = true) {
+// ---------- navegação: cada view é uma entrada REAL do histórico ----------
+// (antes era replaceState, que trocava a URL sem criar entrada nova —
+// por isso os botões voltar/avançar do navegador não faziam nada)
+function paint(id) { // só renderiza o estado atual do hash, não mexe na pilha
+  if (!id || !BY_ID[id]) {
+    if (current !== null) {
+      current = null;
+      view.querySelectorAll('.tool').forEach((s) => { s.hidden = true; });
+      home.hidden = false;
+      document.getElementById('nav-back').hidden = true;
+    }
+    return;
+  }
   const t = BY_ID[id];
-  if (!t) return showHome(false);
-  if (current === id) { if (scroll) window.scrollTo({ top: 0 }); return; }
+  if (current === id) return;
   current = id;
   home.hidden = true;
   mount(t); // cria a seção ANTES do loop (seção nova nasce hidden=true)
   view.querySelectorAll('.tool').forEach((s) => { s.hidden = s.id !== 'sec-' + id; });
   applyGates();
   document.getElementById('nav-back').hidden = false;
-  try { history.replaceState(null, '', location.pathname + location.search + '#' + id); } catch { /* file:// */ }
+}
+const curId = () => (location.hash || '').slice(1);
+function go(id) { // ação do usuário (card, voltar interno) → entrada NOVA no histórico
+  paint(id);
+  const frag = id ? '#' + id : '';
+  if (location.hash !== frag) {
+    try { history.pushState(null, '', location.pathname + location.search + frag); } catch { /* file:// */ }
+  }
+  window.scrollTo({ top: 0 });
+}
+function onNav() { // voltar/avançar do navegador ou edição de endereço → renderiza sem criar entrada
+  paint(curId());
   window.scrollTo({ top: 0 });
 }
 
@@ -153,16 +166,16 @@ home.innerHTML = `
       </button>`).join('')}
   </div>`;
 view.prepend(home);
-document.getElementById('nav-back').onclick = () => showHome();
-home.querySelectorAll('.tcard').forEach((c) => { c.onclick = () => show(c.dataset.t, false); });
+document.getElementById('nav-back').onclick = () => go('');
+home.querySelectorAll('.tcard').forEach((c) => { c.onclick = () => go(c.dataset.t); });
 
-// ---------- deep link por hash (#cloaker, #pro, …) ----------
-function routeFromHash() {
-  const id = (location.hash || '').slice(1);
-  if (BY_ID[id]) show(id, false); else showHome(false);
-}
-window.addEventListener('hashchange', routeFromHash);
-window.addEventListener('load', () => { routeFromHash(); });
-if ((location.hash || '').slice(1) in BY_ID) show((location.hash || '').slice(1), false); else showHome(false);
+// ---------- deep link por hash (#cloaker, #pro, …) + voltar/avançar do navegador ----------
+// back/forward disparam popstate (+hashchange quando só o fragmento muda); o paint é
+// idempotente (guarda por `current`), então os dois eventos renderizando é seguro.
+window.addEventListener('hashchange', onNav);
+window.addEventListener('popstate', onNav);
+window.addEventListener('load', onNav);
+window.__ecGo = go; // navegação pra tools que precisam levar o usuário a outra tela (ex.: portão → Pro)
+paint(curId()); // entrada inicial: respeita o hash já presente na URL
 
 renderChip();
