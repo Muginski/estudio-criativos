@@ -37,7 +37,10 @@ function renderChip() {
   plan.refreshState(); // re Lê do localStorage (ativou em outra aba/tool?)
   const el = document.getElementById('plan-chip');
   const usage = plan.todayUsage();
-  if (plan.isPro()) {
+  if (plan.isStudio()) {
+    el.textContent = 'ESTÚDIO · ilimitado';
+    el.classList.add('pro');
+  } else if (plan.isPro()) {
     const d = new Date(plan.proUntil());
     el.textContent = `PRO ativo até ${d.toLocaleDateString('pt-BR')}`;
     el.classList.add('pro');

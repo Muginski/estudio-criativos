@@ -23,7 +23,7 @@ function save(s) { localStorage.setItem(LS_KEY, JSON.stringify(s)); }
 let S = load();
 if (S.usage.date !== day()) { S.usage = { date: day(), prints: 0 }; save(S); }
 
-export function isPro() { return S.pro.active && Date.now() < S.pro.until; }
+export function isPro() { return (S.pro.active && Date.now() < S.pro.until) || isStudio(); }
 export function proUntil() { return S.pro.until; }
 
 /** Uso de hoje: já usado + restante */
@@ -99,3 +99,36 @@ export async function activateRemote(code) {
     return { ok: true };
   } catch { return { ok: false, err: 'Sem conexão.' }; }
 }
+
+// ---------- Acesso de estúdio (equipe Dimi/Wesley: tudo liberado, sem código nem Pix) ----------
+// Mesmas contas GoTrue do dashboard admin; o e-mail precisa estar na lista abaixo.
+// O estado fica no aparelho (mesma filosofia do contador grátis).
+export const STUDIO_EMAILS = ['pedromuginski@gmail.com', 'wesley.psantos1201@gmail.com'].map((e) => e.toLowerCase());
+
+export function isStudio() { return !!(S.admin && S.admin.email); }
+export function studioEmail() { return S.admin ? S.admin.email : null; }
+
+/** Login GoTrue; se o e-mail é da equipe, libera uso ilimitado neste aparelho. */
+export async function signInStudio(email, password) {
+  const em = String(email || '').trim().toLowerCase();
+  if (!em || !password) return { ok: false, err: 'Preencha e-mail e senha.' };
+  if (!SB_URL || !SB_KEY) return { ok: false, err: 'Supabase não configurado.' };
+  let j;
+  try {
+    const r = await fetch(`${SB_URL}/auth/v1/token?grant_type=password`, {
+      method: 'POST',
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: em, password }),
+    });
+    j = await r.json().catch(() => ({}));
+    if (!r.ok) return { ok: false, err: j.error_description || j.msg || 'E-mail ou senha incorretos.' };
+  } catch { return { ok: false, err: 'Sem conexão.' }; }
+  const mail = String((j.user && j.user.email) || em).toLowerCase();
+  if (!STUDIO_EMAILS.includes(mail)) return { ok: false, err: 'Este e-mail não tem acesso de estúdio.' };
+  S.admin = { email: mail, since: Date.now() };
+  save(S);
+  return { ok: true, email: mail };
+}
+
+/** Remove o acesso de estúdio deste aparelho (volta pro limite grátis até ativar Pro). */
+export function signOutStudio() { S.admin = null; save(S); }
