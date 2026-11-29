@@ -103,7 +103,7 @@ export async function activateRemote(code) {
 // ---------- Acesso de estúdio (equipe Dimi/Wesley: tudo liberado, sem código nem Pix) ----------
 // Mesmas contas GoTrue do dashboard admin; o e-mail precisa estar na lista abaixo.
 // O estado fica no aparelho (mesma filosofia do contador grátis).
-export const STUDIO_EMAILS = ['pedromuginski@gmail.com', 'wesley.psantos1201@gmail.com'].map((e) => e.toLowerCase());
+export const STUDIO_EMAILS = ['pedromuginski@gmail.com', 'wesley.psantos1201@gmail.com', 'contamineytiktobasa@gmail.com'].map((e) => e.toLowerCase());
 
 export function isStudio() { return !!(S.admin && S.admin.email); }
 export function studioEmail() { return S.admin ? S.admin.email : null; }
