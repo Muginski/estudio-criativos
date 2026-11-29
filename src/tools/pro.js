@@ -3,7 +3,7 @@
 // MVP zero-custo: gera "Pix copia-e-cola" EMV no cliente (chave vinda do .env)
 // Pendência paga (opcional): gateway automático (Asaas/MercadoPago) c/ webhook
 // ============================================================
-import { isPro, proUntil, activatePro, todayUsage, isStudio, studioEmail, signInStudio, signOutStudio } from '../lib/plan.js';
+import { isPro, proUntil, activateRemote, todayUsage, isStudio, studioEmail, signInStudio, signOutStudio } from '../lib/plan.js';
 
 const PRICE = (import.meta.env.VITE_PRECO_PRO || '29.90').toString().replace(',', '.');
 const CHAVE = import.meta.env.VITE_PIX_CHAVE || '';
@@ -98,9 +98,12 @@ export function initPro(root, { toast, renderChip }) {
 
   const $ = (s) => root.querySelector(s);
   const actBtn = $('#pr-activate');
-  if (actBtn) actBtn.onclick = () => {
-    const r = activatePro($('#pr-code').value);
-    if (!r.ok) return toast(r.err, 'err');
+  // ativação remota: o código precisa existir na tabela `activations` (RPC vincula ao aparelho).
+  // fallback local só se o Supabase não estiver configurado no build.
+  if (actBtn) actBtn.onclick = async () => {
+    actBtn.disabled = true;
+    const r = await activateRemote($('#pr-code').value);
+    if (!r.ok) { actBtn.disabled = false; return toast(r.err, 'err'); }
     renderChip();
     actBtn.disabled = true;
     $('#pr-code').disabled = true;
