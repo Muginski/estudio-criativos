@@ -1,13 +1,31 @@
 // ============================================================
 // Tool 3 — Print → Texto (OCR tesseract.js WASM, roda no navegador)
 // Gargalo grátis: 5 prints/dia (lib/plan.js) → funil pro Pro
+// Obs: o "main" do tesseract carrega do mesmo CDN dos worker/modelos —
+// embutido pelo Vite o recognize voltava texto vazio (QA 2026-11-29).
 // ============================================================
-import Tesseract from 'tesseract.js';
+const TESS_VER = 'v6.0.1';
+let tessPromise = null;
+function loadTesseract() {
+  if (!tessPromise) {
+    tessPromise = new Promise((resolve, reject) => {
+      if (window.Tesseract) return resolve(window.Tesseract);
+      const s = document.createElement('script');
+      s.src = `https://cdn.jsdelivr.net/npm/tesseract.js@${TESS_VER}/dist/tesseract.min.js`;
+      s.crossOrigin = 'anonymous';
+      s.onload = () => resolve(window.Tesseract);
+      s.onerror = () => { tessPromise = null; reject(new Error('falha ao carregar o OCR')); };
+      document.head.appendChild(s);
+    });
+  }
+  return tessPromise;
+}
 
 let worker = null;
 async function getWorker(onProgress) {
   if (!worker) {
-    worker = await Tesseract.createWorker('por+eng', 1, {
+    const T = await loadTesseract();
+    worker = await T.createWorker('por+eng', 1, {
       logger: (m) => { if (m.status === 'recognizing text') onProgress(m.progress || 0); },
     });
   }
@@ -86,7 +104,7 @@ export function initOcr(root, { toast, plan, renderChip }) {
     input.value = '';
   };
 
-  $('#oc-unlock').onclick = () => document.getElementById('sec-pro')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('#oc-unlock').onclick = () => window.__ecGo ? window.__ecGo('pro') : (location.hash = 'pro'); // vai de verdade pra tela Pro
 
   runBtn.onclick = async () => {
     if (!job || busy) return;
@@ -101,8 +119,10 @@ export function initOcr(root, { toast, plan, renderChip }) {
     try {
       const w = await getWorker((p) => { progBar.style.width = Math.round(4 + p * 96) + '%'; status.textContent = `Lendo texto… ${Math.round(p * 100)}%`; });
       const { data } = await w.recognize(job.img);
+      const text = (data.text || '').trim();
+      if (!text) return toast('Nenhum texto reconhecido — tente um print mais nítido', 'err'); // sem texto não consome print
       if (!plan.isPro() && !plan.bumpPrint()) { refreshLeft(); return toast('Limite diário atingido exatamente agora 😅', 'err'); }
-      outTa.value = (data.text || '').trim();
+      outTa.value = text;
       outWrap.hidden = false;
       refreshLeft();
       renderChip && renderChip();
