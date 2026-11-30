@@ -64,7 +64,7 @@ export function initOcr(root, { toast, plan, renderChip }) {
       <div class="card" style="background:var(--bg-3)">
         <div class="row" style="justify-content:space-between">
           <div><b>Limite grátis esgotado</b><div style="color:var(--mut);font-size:13px;margin-top:4px">Você usou os 5 prints de hoje. Renova amanhã — ou desbloqueia tudo com o Pro.</div></div>
-          <button class="btn acc" id="oc-unlock">Ver Pro · R$ 29,90</button>
+          <button class="btn acc" id="oc-unlock">Ver Pro · R$ 29,99</button>
         </div>
       </div>
     </div>

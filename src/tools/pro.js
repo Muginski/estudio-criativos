@@ -1,11 +1,11 @@
-// ============================================================
+﻿// ============================================================
 // Tool 5 — Plano Pro (R$ 29,90 / 30 dias, PIX one-shot, sem recorrência)
 // MVP zero-custo: gera "Pix copia-e-cola" EMV no cliente (chave vinda do .env)
 // Pendência paga (opcional): gateway automático (Asaas/MercadoPago) c/ webhook
 // ============================================================
 import { isPro, proUntil, activateRemote, todayUsage, isStudio, studioEmail, signInStudio, signOutStudio } from '../lib/plan.js';
 
-const PRICE = (import.meta.env.VITE_PRECO_PRO || '29.90').toString().replace(',', '.');
+const PRICE = (import.meta.env.VITE_PRECO_PRO || '29.99').toString().replace(',', '.');
 const CHAVE = import.meta.env.VITE_PIX_CHAVE || '';
 const NOME = import.meta.env.VITE_PIX_NOME || 'Estudio de Criativos';
 const CIDADE = import.meta.env.VITE_PIX_CIDADE || 'SAO PAULO';

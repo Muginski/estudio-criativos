@@ -72,7 +72,7 @@ const TOOLS = [
   { id: 'vm', ico: '🔥', t: 'Marca em vídeo', d: 'Legenda ou tilé queimados no frame, com prévia ao vivo.', tag: 'pro', tn: 'PRO', init: initVM },
   { id: 'preview', ico: '👀', t: 'Gerador de preview', d: 'Borrão ou pixelado na parte quente — no todo ou só até X segundos.', tag: 'pro', tn: 'PRO', init: initPreview },
   { id: 'batch', ico: '📦', t: 'Lote', d: 'Mesmo tratamento em até 5 vídeos → um único ZIP pra subir.', tag: 'pro', tn: 'PRO', init: initBatch },
-  { id: 'pro', ico: '⭐', t: 'Plano Pro', d: 'R$ 29,90 / 30 dias via Pix. Renovação manual, nunca recorrência automática.', tag: 'plan', tn: 'R$ 29,90', init: initPro },
+  { id: 'pro', ico: '⭐', t: 'Plano Pro', d: 'R$ 29,99 / 30 dias via Pix. Renovação manual, nunca recorrência automática.', tag: 'plan', tn: 'R$ 29,99', init: initPro },
 ];
 const BY_ID = Object.fromEntries(TOOLS.map((t) => [t.id, t]));
 
@@ -112,7 +112,7 @@ function mount(t) {
   }
   return sec;
 }
-function fmtPrice() { return 'R$ 29,90 / 30 dias'; }
+function fmtPrice() { return 'R$ 29,99 / 30 dias'; }
 
 // ---------- navegação: cada view é uma entrada REAL do histórico ----------
 // (antes era replaceState, que trocava a URL sem criar entrada nova —
@@ -160,7 +160,7 @@ home.innerHTML = `
       <p class="lede">Um criativo vira vários: cada variação sai com hash novo — e tudo roda no seu aparelho.</p>
       <div class="acoes">
         <a class="brilho" href="#ferramentas">Ver ferramentas</a>
-        <a class="brilho ghost" href="#pro">Plano Pro · R$ 29,90</a>
+        <a class="brilho ghost" href="#pro">Plano Pro · R$ 29,99</a>
       </div>
     </div>
   </div>
@@ -168,7 +168,7 @@ home.innerHTML = `
     <span class="coin-bg-wrap" id="coin-bg-w"><img class="coin coin-bg" src="/assets/nata-hot.jpg" alt="" aria-hidden="true"></span>
     <div class="grid-head">
       <h2>Ferramentas</h2>
-      <p>A suíte completa pro nicho hot — imagem e vídeo. Grátis: fontes ilimitadas + 5 prints/dia. Suíte de vídeo: Pro, R$ 29,90 / 30 dias, Pix, renovação manual.</p>
+      <p>A suíte completa pro nicho hot — imagem e vídeo. Grátis: fontes ilimitadas + 5 prints/dia. Suíte de vídeo: Pro, R$ 29,99 / 30 dias, Pix, renovação manual.</p>
     </div>
     <div class="tgrid">
       ${TOOLS.map((t) => `
