@@ -2,16 +2,17 @@
 // Tool 5 — Plano Pro (R$ 29,99 / 30 dias, PIX via checkout Shark, sem recorrência)
 // Fluxo: botão abre o checkout Shark → Pix confirmado → código EC-XXXXXX liberado
 // (webhook automático quando a integração fechar; até lá, o código sai pelo suporte).
-// GAMBIARA 2026-11-30: o domínio custom clubedosegredo.com está com CF Error 1014
-// (CNAME Cross-User Banned); o botão usa o link do domínio da plataforma até o DNS fechar.
+// CHECKOUT DIRETO 2026-11-30: pay.sharkautomacoes.com/03a3b37c abre a tela de pagamento na hora
+// (dados pessoais + PIX/cartão/boleto, sem página intermediária de "Comprar agora").
+// Domínio custom clubedosegredo.com segue com CF 1014 (ver GUIA-SHARK §10) — o link acima independe dele.
 // Fallback antigo: Pix copia-e-cola EMV no cliente, só se VITE_PIX_CHAVE existir.
 // ============================================================
 import { activateRemote } from '../lib/plan.js';
 
 const PRECO_NUM = (import.meta.env.VITE_PRECO_PRO || '29.99').toString().replace(',', '.'); // p/ payload EMV
 const PRECO = PRECO_NUM.replace('.', ','); // p/ exibição
-// default = link da plataforma (gambiara p/ CF 1014 no clubedosegredo.com); quando o DNS fechar, aponte p/ https://clubedosegredo.com/0ea05e9b (via env ou aqui)
-const CHECKOUT = import.meta.env.VITE_SHARK_CHECKOUT || 'https://sharkautomacoes.com/c359171e';
+// default = checkout direto da plataforma (paga na hora, sem tela de vendas)
+const CHECKOUT = import.meta.env.VITE_SHARK_CHECKOUT || 'https://pay.sharkautomacoes.com/03a3b37c';
 const CHAVE = import.meta.env.VITE_PIX_CHAVE || '';
 const NOME = import.meta.env.VITE_PIX_NOME || 'Estudio de Criativos';
 const CIDADE = import.meta.env.VITE_PIX_CIDADE || 'SAO PAULO';
