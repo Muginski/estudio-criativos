@@ -61,7 +61,7 @@ body {
 /* ---------- view / cards ---------- */
 .main { flex: 1; display: flex; flex-direction: column; }
 .nav-back { align-self: center; margin: 14px auto 0; width: calc(100% - clamp(28px, 8vw, 60px)); max-width: 940px; justify-content: center; }
-.view { width: 100%; max-width: 940px; margin: 0 auto; padding: 18px clamp(14px, 4vw, 30px) 34px; }
+.view { width: 100%; max-width: 940px; margin: 0 auto; padding: 18px clamp(14px, 4vw, 30px) 34px; position: relative; z-index: 2; }
 .tool { scroll-margin-top: 66px; }
 
 /* ---------- home: grade de ferramentas ---------- */
@@ -263,11 +263,20 @@ body::before {
 .hero-impact {
   position: relative; min-height: calc(100svh - 96px);
   display: grid; grid-template-columns: 1fr; align-items: center;
-  padding: clamp(48px, 8vh, 96px) 0 clamp(28px, 6vh, 64px);
+  /* sangria total (ref. --pad do IntelX): o texto cola na margem esquerda do viewport */
+  width: 100vw; margin-left: calc(50% - 50vw);
+  padding: clamp(48px, 8vh, 96px) clamp(20px, 5vw, 72px) clamp(28px, 6vh, 64px);
   text-align: left; perspective: 1100px;
 }
 .h-left { min-width: 0; max-width: 760px; }
 .coin { display: block; will-change: transform, opacity; }
+/* moeda neon viajante: posição/escala/opacity dirigidas por frame (impact.js), atrás do conteúdo */
+.coin-hero {
+  position: fixed; left: 0; top: 0; z-index: 1; pointer-events: none;
+  width: clamp(120px, 31vw, 260px);   /* tamanho final no fundo das ferramentas; no hero o JS escala p/ cima */
+  opacity: 0;
+  filter: drop-shadow(0 0 46px rgba(53, 255, 143, .35)) saturate(1.05) brightness(1.05);
+}
 .giga {
   --base-w: 78; font-family: "Anybody", var(--font); margin: 0; font-weight: 800;
   font-variation-settings: "wdth" var(--base-w); line-height: .9; letter-spacing: -.02em;
@@ -290,7 +299,7 @@ body::before {
   transform: translate(-50%, -50%) scale(1.9); will-change: transform, opacity;
 }
 .coin.coin-bg {
-  width: clamp(300px, 60vw, 560px);
+  width: clamp(150px, 44vw, 380px);
   filter: blur(1.5px) saturate(.85) brightness(1.15) drop-shadow(0 0 60px rgba(53, 255, 143, .25));
   animation: coin-girar 26s linear infinite; transform-style: preserve-3d;
 }

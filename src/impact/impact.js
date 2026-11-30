@@ -25,13 +25,36 @@ function iniciar() {
     document.documentElement.style.setProperty('--gx', `${est.px}px`);
     document.documentElement.style.setProperty('--gy', `${est.py}px`);
 
-    if (coinA && hero) {
+    if (coinA && sec) {
       const t = (performance.now() - inicio) / 1000;
       const entrada = ease(clamp(t / 0.9, 0, 1));            // flip de entrada 90° → 0°
-      const hEnd = Math.max(220, hero.offsetHeight * 0.75);
-      const p = clamp(scrollY / hEnd, 0, 1);                 // saída: gira e some
-      coinA.style.transform = `rotateY(${90 * (1 - entrada) + p * 360}deg) scale(${1 + p * 0.25})`;
-      coinA.style.opacity = (entrada * (1 - p)).toFixed(3);
+      const vw = innerWidth, vh = innerHeight, mob = vw < 760;
+      const feeR = sec.getBoundingClientRect();
+
+      // Chave A: hero — à direita da tela (ref. gema do IntelX: cx .74 / cy .5, sem WebGL)
+      const A = mob
+        ? { x: vw * 0.50, y: vh * 0.16, s: 1.1, o: 0 }       // mobile: o título gigante ocupa a largura; a moeda só aparece ao descer
+        : { x: vw * 0.72, y: vh * 0.48, s: 1.7, o: 1 };
+
+      // Chave B: pousa no fundo das ferramentas, colada à direita da moeda nata
+      const nataW = (document.querySelector('.coin-bg') || {}).clientWidth || 380;
+      const gap = Math.max(12, vw * 0.03);
+      const w = coinA.clientWidth || 260;
+      const B = {
+        x: feeR.left + feeR.width / 2 + (nataW + gap) / 2,
+        y: feeR.top + feeR.height * 0.30 + w * 0.10,
+        s: 1, o: mob ? 0.32 : 0.16,                           // no mobile o fundo é menor: presença um pouco maior
+      };
+
+      // progresso 0→1: seção entrando por baixo → seção preenchendo (mesma rampa do fundo)
+      const p = ease(clamp((vh - feeR.top) / (vh * 0.85), 0, 1));
+      const x = A.x + (B.x - A.x) * p;
+      const y = A.y + (B.y - A.y) * p;
+      const s = A.s + (B.s - A.s) * p;
+      coinA.style.transform =
+        `perspective(1100px) translate3d(${x - w / 2}px, ${y}px, 0)` +
+        ` rotateY(${90 * (1 - entrada) + t * 24}deg) scale(${s})`;
+      coinA.style.opacity = ((A.o + (B.o - A.o) * p) * entrada).toFixed(3);
     }
     if (wrapB && sec) {
       const r = sec.getBoundingClientRect();

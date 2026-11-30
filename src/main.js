@@ -180,6 +180,16 @@ home.innerHTML = `
     </div>
   </div>`;
 view.prepend(home);
+
+// Moeda cromada neon que VIAJA (ref.: gema do IntelX, sem WebGL): nasce na direita do hero,
+// e o scroll a conduz até o fundo da seção de ferramentas, pousando do lado da moeda nata.
+const coinHero = document.createElement('img');
+coinHero.id = 'coin-hero';
+coinHero.className = 'coin coin-hero';
+coinHero.src = '/assets/moeda-neon.webp';
+coinHero.alt = '';
+coinHero.setAttribute('aria-hidden', 'true');
+document.body.appendChild(coinHero);
 document.getElementById('nav-back').onclick = () => go('');
 home.querySelectorAll('.tcard').forEach((c) => { c.onclick = () => go(c.dataset.t); });
 
