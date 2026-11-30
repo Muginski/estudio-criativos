@@ -52,8 +52,9 @@ body {
 .brand strong .brand-hot { color: var(--acc); text-shadow: 0 0 12px rgba(53, 255, 143, .6); }
 
 .chip {
-  font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 99px;
-  border: 1px solid var(--line); background: var(--bg-2); color: var(--mut); white-space: nowrap;
+  position: fixed; left: 14px; bottom: 14px; z-index: 30;
+  font-size: 11px; font-weight: 600; padding: 6px 11px; border-radius: 99px;
+  border: 1px solid var(--line); background: rgba(10, 15, 24, .85); backdrop-filter: blur(8px); color: var(--mut); white-space: nowrap;
 }
 .chip.pro { border-color: var(--acc); color: var(--acc-ink); background: var(--acc); box-shadow: var(--glow); }
 
@@ -256,18 +257,21 @@ input[type="color"] { border: 1px solid var(--line); border-radius: 8px; backgro
 .top, .main { position: relative; z-index: 1; }
 body::before {
   content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background: radial-gradient(520px circle at var(--gx, 60%) var(--gy, 35%), rgba(53, 255, 143, .12), transparent 70%);
+  background: radial-gradient(520px circle at var(--gx, 60%) var(--gy, 35%), rgba(53, 255, 143, .07), transparent 70%);
 }
 
 .hero-impact {
-  position: relative; min-height: calc(100svh - 96px); display: flex; flex-direction: column; justify-content: flex-end;
-  gap: 20px; padding: clamp(56px, 9vh, 110px) 0 clamp(28px, 6vh, 64px);
+  position: relative; min-height: calc(100svh - 96px);
+  display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center;
+  gap: clamp(16px, 4vw, 48px);
+  padding: clamp(48px, 8vh, 96px) 0 clamp(28px, 6vh, 64px);
   text-align: left; perspective: 1100px;
 }
+.h-left { min-width: 0; }
 .coin { display: block; will-change: transform, opacity; }
 .hero-impact .coin {
-  width: clamp(104px, 26vw, 164px); margin-bottom: 4px; opacity: 0;
-  filter: drop-shadow(0 0 26px rgba(53, 255, 143, .35)) drop-shadow(0 6px 18px rgba(0, 0, 0, .5));
+  width: min(460px, 100%); justify-self: center; opacity: 0; border-radius: 16px;
+  filter: drop-shadow(0 0 34px rgba(53, 255, 143, .30)) drop-shadow(0 10px 30px rgba(0, 0, 0, .55));
 }
 .giga {
   --base-w: 78; font-family: "Anybody", var(--font); margin: 0; font-weight: 800;
@@ -279,7 +283,7 @@ body::before {
 .react .ch {
   display: inline-block; will-change: transform, font-variation-settings;
   color: color-mix(in oklab, #eafff2, #35ff8f calc(var(--t, 0) * 100%));
-  text-shadow: 0 0 calc(var(--t, 0) * 30px) rgba(53, 255, 143, .85);
+  text-shadow: 0 0 calc(var(--t, 0) * 16px) rgba(53, 255, 143, .7);
 }
 .lede { color: var(--mut); max-width: 42ch; margin: 0; font-size: 15px; line-height: 1.55; }
 .acoes { display: flex; gap: 12px; justify-content: flex-start; flex-wrap: wrap; }
@@ -307,7 +311,8 @@ body::before {
 @media (max-width: 760px) {
   :root { --base-w: 56; }
   .giga { font-size: min(17vw, 13svh); }
-  .hero-impact { padding-top: 40px; }
+  .hero-impact { grid-template-columns: 1fr; align-items: end; justify-items: start; padding-top: 40px; }
+  .hero-impact .coin { order: -1; width: clamp(96px, 26vw, 140px); margin-bottom: -6px; }
 }
 
 /* botão com brilho (luz no cursor + varredura + halo + anel no clique) */
@@ -317,13 +322,14 @@ body::before {
   font: 800 15.5px/1 var(--font); text-decoration: none; isolation: isolate; overflow: hidden; cursor: pointer;
   background: linear-gradient(100deg, #baffd9, #35ff8f 55%, #0fbf63);
   box-shadow: 0 0 0 0 rgba(53, 255, 143, .7), 0 10px 40px -8px rgba(53, 255, 143, .8);
-  animation: halo-brilho 2.6s ease-in-out infinite;
+  animation: none;
   transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .3s;
 }
 .brilho::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(120px circle at var(--mx) var(--my), rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 70%); opacity: 0; transition: opacity .25s; }
-.brilho::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; z-index: -1; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .75), transparent); transform: skewX(-20deg); animation: varre-brilho 3.4s ease-in-out infinite; }
+.brilho::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; z-index: -1; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .75), transparent); transform: skewX(-20deg); animation: none; }
 .brilho:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 0 0 0 rgba(53, 255, 143, .7), 0 14px 52px -6px rgba(53, 255, 143, 1); }
 .brilho:hover::before { opacity: .85; }
+@media (hover: hover) { .brilho:hover::after { animation: varre-brilho 1.2s ease-in-out; } }
 .brilho:active { transform: scale(.97); }
 .brilho:focus-visible { outline: 3px solid #eafff2; outline-offset: 4px; }
 .brilho.burst { animation: halo-brilho 2.6s ease-in-out infinite, burst-brilho .6s ease-out; }

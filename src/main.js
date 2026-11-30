@@ -155,16 +155,18 @@ const home = document.createElement('div');
 home.className = 'home';
 home.innerHTML = `
   <div class="hero-impact" id="hero-zona">
-    <img class="coin" id="coin-hero" src="/assets/favicon.svg" alt="" aria-hidden="true">
-    <h1 class="giga react"><span class="ln">ANATA</span><span class="ln">DO HOT</span></h1>
-    <p class="lede">Um criativo vira vários: cada variação sai com hash novo — e tudo roda no seu aparelho.</p>
-    <div class="acoes">
-      <a class="brilho" href="#ferramentas">Ver ferramentas</a>
-      <a class="brilho ghost" href="#pro">Plano Pro · R$ 29,90</a>
+    <div class="h-left">
+      <h1 class="giga react"><span class="ln">ANATA</span><span class="ln">DO HOT</span></h1>
+      <p class="lede">Um criativo vira vários: cada variação sai com hash novo — e tudo roda no seu aparelho.</p>
+      <div class="acoes">
+        <a class="brilho" href="#ferramentas">Ver ferramentas</a>
+        <a class="brilho ghost" href="#pro">Plano Pro · R$ 29,90</a>
+      </div>
     </div>
+    <img class="coin" id="coin-hero" src="/assets/nata-hot.jpg" alt="" aria-hidden="true">
   </div>
   <div class="grid-wrap" id="ferramentas">
-    <span class="coin-bg-wrap" id="coin-bg-w"><img class="coin coin-bg" src="/assets/favicon.svg" alt="" aria-hidden="true"></span>
+    <span class="coin-bg-wrap" id="coin-bg-w"><img class="coin coin-bg" src="/assets/nata-hot.jpg" alt="" aria-hidden="true"></span>
     <div class="grid-head">
       <h2>Ferramentas</h2>
       <p>A suíte completa pro nicho hot — imagem e vídeo. Grátis: fontes ilimitadas + 5 prints/dia. Suíte de vídeo: Pro, R$ 29,90 / 30 dias, Pix, renovação manual.</p>

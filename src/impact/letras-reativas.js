@@ -37,8 +37,8 @@ export function iniciarLetras(seletor = '.react', { larguraBase = 78, larguraMax
           const d = Math.hypot(estado.px - (r.left + r.width / 2), estado.py - (r.top + r.height / 2));
           const alvo = estado.ativo ? Math.exp(-((d / (g.fs * raio)) ** 2)) : 0;
           c._k = (c._k || 0) + (alvo - (c._k || 0)) * 0.2;
-          const onda = Math.sin(estado.t * 1.5 - i * 0.55);
-          c.style.fontVariationSettings = `"wdth" ${lim(larguraBase + onda * 8 + c._k * (largMax() - larguraBase), 50, larguraMax).toFixed(1)},"wght" ${lim(790 + onda * 60 + c._k * 110, 100, 900).toFixed(0)}`;
+          const onda = (estado.ativo ? Math.sin(estado.t * 1.2 - i * 0.45) : 0) * (c._k || 0);
+          c.style.fontVariationSettings = `"wdth" ${lim(larguraBase + onda * 6 + c._k * (largMax() - larguraBase), 50, larguraMax).toFixed(1)},"wght" ${lim(790 + onda * 30 + c._k * 110, 100, 900).toFixed(0)}`;
           c.style.transform = `translateY(${(-c._k * 0.07 + onda * 0.012).toFixed(3)}em)`;
           c.style.setProperty('--t', c._k.toFixed(2)); // 0..1: o CSS acende a letra com isso
         });
