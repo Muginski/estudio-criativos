@@ -262,17 +262,12 @@ body::before {
 
 .hero-impact {
   position: relative; min-height: calc(100svh - 96px);
-  display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center;
-  gap: clamp(16px, 4vw, 48px);
+  display: grid; grid-template-columns: 1fr; align-items: center;
   padding: clamp(48px, 8vh, 96px) 0 clamp(28px, 6vh, 64px);
   text-align: left; perspective: 1100px;
 }
-.h-left { min-width: 0; }
+.h-left { min-width: 0; max-width: 760px; }
 .coin { display: block; will-change: transform, opacity; }
-.hero-impact .coin {
-  width: min(460px, 100%); justify-self: center; opacity: 0; border-radius: 16px;
-  filter: drop-shadow(0 0 34px rgba(53, 255, 143, .30)) drop-shadow(0 10px 30px rgba(0, 0, 0, .55));
-}
 .giga {
   --base-w: 78; font-family: "Anybody", var(--font); margin: 0; font-weight: 800;
   font-variation-settings: "wdth" var(--base-w); line-height: .9; letter-spacing: -.02em;
@@ -311,8 +306,7 @@ body::before {
 @media (max-width: 760px) {
   :root { --base-w: 56; }
   .giga { font-size: min(17vw, 13svh); }
-  .hero-impact { grid-template-columns: 1fr; align-items: end; justify-items: start; padding-top: 40px; }
-  .hero-impact .coin { order: -1; width: clamp(96px, 26vw, 140px); margin-bottom: -6px; }
+  .hero-impact { align-items: end; justify-items: start; padding-top: 40px; }
 }
 
 /* botão com brilho (luz no cursor + varredura + halo + anel no clique) */

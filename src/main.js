@@ -163,7 +163,6 @@ home.innerHTML = `
         <a class="brilho ghost" href="#pro">Plano Pro · R$ 29,90</a>
       </div>
     </div>
-    <img class="coin" id="coin-hero" src="/assets/nata-hot.jpg" alt="" aria-hidden="true">
   </div>
   <div class="grid-wrap" id="ferramentas">
     <span class="coin-bg-wrap" id="coin-bg-w"><img class="coin coin-bg" src="/assets/nata-hot.jpg" alt="" aria-hidden="true"></span>
