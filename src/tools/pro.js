@@ -1,11 +1,14 @@
 ﻿// ============================================================
-// Tool 5 — Plano Pro (R$ 29,90 / 30 dias, PIX one-shot, sem recorrência)
-// MVP zero-custo: gera "Pix copia-e-cola" EMV no cliente (chave vinda do .env)
-// Pendência paga (opcional): gateway automático (Asaas/MercadoPago) c/ webhook
+// Tool 5 — Plano Pro (R$ 29,99 / 30 dias, PIX via checkout Shark, sem recorrência)
+// Fluxo: botão abre o checkout Shark → Pix confirmado → código EC-XXXXXX liberado
+// (webhook automático quando a integração fechar; até lá, o código sai pelo suporte).
+// Fallback antigo: Pix copia-e-cola EMV no cliente, só se VITE_PIX_CHAVE existir.
 // ============================================================
-import { isPro, proUntil, activateRemote, todayUsage, isStudio, studioEmail, signInStudio, signOutStudio } from '../lib/plan.js';
+import { activateRemote, studioEmail, signInStudio, signOutStudio } from '../lib/plan.js';
 
-const PRICE = (import.meta.env.VITE_PRECO_PRO || '29.99').toString().replace(',', '.');
+const PRECO_NUM = (import.meta.env.VITE_PRECO_PRO || '29.99').toString().replace(',', '.'); // p/ payload EMV
+const PRECO = PRECO_NUM.replace('.', ','); // p/ exibição
+const CHECKOUT = import.meta.env.VITE_SHARK_CHECKOUT || 'https://clubedosegredo.com/0ea05e9b';
 const CHAVE = import.meta.env.VITE_PIX_CHAVE || '';
 const NOME = import.meta.env.VITE_PIX_NOME || 'Estudio de Criativos';
 const CIDADE = import.meta.env.VITE_PIX_CIDADE || 'SAO PAULO';
@@ -36,14 +39,13 @@ function emvPix({ chave, nome, cidade, valor }) {
 }
 
 export function initPro(root, { toast, renderChip }) {
-  const payload = CHAVE ? emvPix({ chave: CHAVE, nome: NOME, cidade: CIDADE, valor: PRICE }) : '';
+  const payload = CHAVE ? emvPix({ chave: CHAVE, nome: NOME, cidade: CIDADE, valor: PRECO_NUM }) : '';
   const studio = studioEmail();
-  const until = studio ? null : (isPro() ? new Date(proUntil()).toLocaleDateString('pt-BR') : null);
 
   root.innerHTML = `
   <div class="pro-grid">
     <section class="card">
-      <h2>Estúdio Pro <span class="badge-pro">R$ ${PRICE.replace('.', ',')} / 30 dias</span></h2>
+      <h2>Estúdio Pro <span class="badge-pro">R$ ${PRECO} / 30 dias</span></h2>
       <p class="sub">Pagamento único via Pix. Sem mensalidade escondida, sem recorrência automática — renova só se quiser, na mão.</p>
       <ul class="ticks">
         <li><b>Discrição total</b>: tudo roda no seu aparelho — nada é enviado a servidor nenhum</li>
@@ -52,8 +54,8 @@ export function initPro(root, { toast, renderChip }) {
         <li>Ferramentas de vídeo (legendas automáticas e corte) incluídas</li>
         <li>Suporte direto pelo WhatsApp pra dúvidas de criativo</li>
       </ul>
+      <div id="pr-status" class="plan-status" hidden></div>
       <div class="row" style="margin-top:18px">
-        ${until ? `<div style="color:var(--ok);font-weight:700">✔ Você está no Pro até ${until}</div>` : ''}
         <label class="fld grow" style="margin-left:auto">Código de ativação
           <input type="text" id="pr-code" placeholder="EC-XXXXXX" autocomplete="off">
         </label>
@@ -64,21 +66,29 @@ export function initPro(root, { toast, renderChip }) {
 
     <section class="card">
       <h2>Pagar via Pix</h2>
-      <p class="sub">Fluxo simples, sem cadastro: pague, me mande o comprovante e receba seu código de ativação.</p>
+      <p class="sub">Pagamento único, sem cadastro e sem recorrência. Depois que o Pix confirma, o código de ativação é liberado pra você.</p>
       ${payload ? `
         <ol class="steps">
-          <li>Copie o <b>Pix copia-e-cola</b> abaixo (${PRICE.replace('.', ',')} reais)</li>
-          <li>Pague no app do seu banco (expira em 30 min)</li>
-          <li>Mande o comprovante no WhatsApp do suporte → recebe seu código <b>EC-XXXXXX</b></li>
+          <li>Toque em <b>Pagar agora</b> abaixo e finalize o Pix no app do seu banco (${PRECO} reais)</li>
+          <li>Após a confirmação, você recebe o código <b>EC-XXXXXX</b> (apoio: WhatsApp do suporte)</li>
+          <li>Cole o código no campo ao lado → Pro ativo por 30 dias</li>
         </ol>
-        <div class="copybox" id="pr-payload" style="margin-top:14px">${payload}</div>
-        <div class="row" style="margin-top:10px">
-          <button class="btn" id="pr-copy">⧉ Copiar Pix</button>
-        </div>`
+        <div class="row" style="margin-top:14px">
+          <a class="btn acc" id="pr-checkout" href="${CHECKOUT}" target="_blank" rel="noopener">Pagar R$ ${PRECO} agora →</a>
+        </div>
+        <details style="margin-top:14px">
+          <summary style="cursor:pointer;color:var(--mut);font-size:13px">Checkout fora do ar? Pague direto no Pix copia-e-cola</summary>
+          <div class="copybox" id="pr-payload" style="margin-top:10px">${payload}</div>
+          <div class="row" style="margin-top:10px"><button class="btn" id="pr-copy">⧉ Copiar Pix</button></div>
+        </details>`
       : `
-        <div class="card" style="background:var(--bg-3);font-size:13.5px;color:var(--mut)">
-          ⏳ Chave Pix ainda não configurada no <code>.env</code> (<b>VITE_PIX_CHAVE</b>).<br>
-          Assim que a chave entrar, o copia-e-cola aparece aqui na hora — o app já está pronto.
+        <ol class="steps">
+          <li>Toque em <b>Pagar agora</b> abaixo e finalize o Pix no app do seu banco (${PRECO} reais)</li>
+          <li>Após a confirmação, você recebe o código <b>EC-XXXXXX</b> (apoio: WhatsApp do suporte)</li>
+          <li>Cole o código no campo ao lado → Pro ativo por 30 dias</li>
+        </ol>
+        <div class="row" style="margin-top:14px">
+          <a class="btn acc" id="pr-checkout" href="${CHECKOUT}" target="_blank" rel="noopener">Pagar R$ ${PRECO} agora →</a>
         </div>`}
     </section>
 
@@ -107,6 +117,7 @@ export function initPro(root, { toast, renderChip }) {
     renderChip();
     actBtn.disabled = true;
     $('#pr-code').disabled = true;
+    actBtn.dataset.activated = '1';
     $('#pr-note').hidden = false;
     toast('Pro ativado!', 'ok');
   };
@@ -131,6 +142,6 @@ export function initPro(root, { toast, renderChip }) {
   const stOut = $('#st-out');
   if (stOut) stOut.onclick = () => { signOutStudio(); renderChip && renderChip(); location.reload(); };
 
-  void todayUsage; // usado só no chip global
+  renderChip();
   return {};
 }
