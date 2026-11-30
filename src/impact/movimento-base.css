@@ -1,0 +1,13 @@
+/* Base de movimento: canvas do fundo e fallback sem WebGL (sem botão de pausa).
+   Troque as variáveis pela paleta do site; nada aqui carrega marca ou texto de produto. */
+:root{
+}
+/* Canvas do fundo: fixo, atrás do conteúdo, aparece com fade quando a cena sobe */
+#fundo-gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s ease}
+.gl-ok #fundo-gl{opacity:1}
+main,header,footer{position:relative;z-index:1}
+
+
+/* Sem WebGL: luz CSS que segue o cursor (o laço escreve --gx/--gy em px no <html>).
+   O fundo base fica por conta do body (gradiente com a paleta do site). */
+.sem-gl body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(520px circle at var(--gx,60%) var(--gy,35%),rgba(255,120,60,.35),transparent 70%)}

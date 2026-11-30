@@ -1,0 +1,12 @@
+/* Cartão inclinável: perspectiva 3D, borda em gradiente, brilho que segue o cursor, conteúdo em profundidade (translateZ).
+   Varie raio e tamanho por cartão (grade de 12 colunas, formatos diferentes): fileira de cartões iguais lê como template. */
+.cartoes{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2vw,32px);perspective:1100px}
+.cartao{--rx:0deg;--ry:0deg;--gx:50%;--gy:30%;--borda:linear-gradient(135deg,#3df2ff,#8a5bff);position:relative;color:#fff1de;padding:clamp(20px,2.4vw,34px);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;
+  transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 55%),rgba(24,0,104,.82);isolation:isolate;overflow:hidden;border-radius:28px}
+.cartao::before{content:"";position:absolute;inset:0;z-index:-1;padding:2px;border-radius:inherit;background:var(--borda);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.cartao::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(260px circle at var(--gx) var(--gy),rgba(255,255,255,.4),transparent 65%);opacity:0;transition:opacity .3s}
+.cartao:hover::after,.cartao:focus-visible::after,.cartao.lit::after{opacity:1}
+.cartao h3{margin:0;font:800 clamp(28px,3vw,44px)/1 system-ui,sans-serif;transform:translateZ(46px)}
+.cartao p{margin:0;max-width:26ch;font-size:clamp(16px,.5vw + 13px,19px);line-height:1.35;transform:translateZ(26px)}
+@media (max-width:760px){.cartoes{grid-template-columns:1fr}.cartao{grid-column:1!important;grid-row:auto!important}}

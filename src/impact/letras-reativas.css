@@ -1,0 +1,14 @@
+/* Letras reativas. Fonte variável com eixo de largura (wdth) dá o efeito completo; sem o eixo, valem peso, subida e cor.
+   Fonte usada no site aprovado: Anybody (SIL OFL 1.1, Google Fonts), hospedada local. O arquivo não é copiado aqui. */
+:root{
+  --texto-claro:#fff1de;     /* cor da letra em repouso */
+  --acende:#ff6a00;          /* cor da letra sob o cursor: nasce da paleta do assunto */
+  --display:"Anybody",system-ui,sans-serif;
+  --base-w:78;               /* largura base (eixo wdth); no celular use ~56 */
+}
+.giga{font-family:var(--display);margin:0;font-weight:800;font-variation-settings:"wdth" var(--base-w);line-height:.9;letter-spacing:-.025em;font-size:min(13vw,20vh);text-shadow:0 4px 36px rgba(10,0,60,.45)}
+.ln{display:block;white-space:nowrap}
+.react .w{display:inline-block;white-space:nowrap}
+.react .ch{display:inline-block;will-change:transform,font-variation-settings;color:color-mix(in oklab,var(--texto-claro),var(--acende) calc(var(--t,0)*100%))}
+/* celular: com Anybody (wdth 56) cabe 21vw; com fonte sem eixo de largura use ~16vw. Sempre medir overflow em 390. */
+@media (max-width:760px){:root{--base-w:56}.giga{font-size:min(16vw,13svh)}}

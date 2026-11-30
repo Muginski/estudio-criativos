@@ -4,6 +4,7 @@
 // portão PRO na suíte de vídeo e estado de plano.
 // ============================================================
 import './styles.css';
+import './impact/impact.js'; // cena de impacto (coroa de vidro, letras reativas) — efeito pesado pós-load
 import * as plan from './lib/plan.js';
 import { initResizer } from './tools/resizer.js';
 import { initWatermark } from './tools/watermark.js';
@@ -153,17 +154,29 @@ function onNav() { // voltar/avançar do navegador ou edição de endereço → 
 const home = document.createElement('div');
 home.className = 'home';
 home.innerHTML = `
-  <div class="hero">
-    <h1>Ferramentas</h1>
-    <p>A suíte de criativo completa pro nicho hot — imagem e vídeo. Grátis: fontes ilimitadas + 5 prints/dia. Suíte de vídeo: Pro, R$ 29,90/30 dias, Pix, renovação manual.</p>
+  <div class="hero-impact" id="hero-zona">
+    <img class="coin" id="coin-hero" src="/assets/favicon.svg" alt="" aria-hidden="true">
+    <h1 class="giga react"><span class="ln">ANATA</span><span class="ln">DO HOT</span></h1>
+    <p class="lede">Um criativo vira vários: cada variação sai com hash novo — e tudo roda no seu aparelho.</p>
+    <div class="acoes">
+      <a class="brilho" href="#ferramentas">Ver ferramentas</a>
+      <a class="brilho ghost" href="#pro">Plano Pro · R$ 29,90</a>
+    </div>
   </div>
-  <div class="tgrid">
-    ${TOOLS.map((t) => `
-      <button class="tcard" data-t="${t.id}">
-        <span class="tico">${t.ico}</span>
-        <span class="tt">${t.t}<i class="ttag ${t.tag === 'free' ? 'free' : t.tag}">${t.tn}</i></span>
-        <span class="td">${t.d}</span>
-      </button>`).join('')}
+  <div class="grid-wrap" id="ferramentas">
+    <span class="coin-bg-wrap" id="coin-bg-w"><img class="coin coin-bg" src="/assets/favicon.svg" alt="" aria-hidden="true"></span>
+    <div class="grid-head">
+      <h2>Ferramentas</h2>
+      <p>A suíte completa pro nicho hot — imagem e vídeo. Grátis: fontes ilimitadas + 5 prints/dia. Suíte de vídeo: Pro, R$ 29,90 / 30 dias, Pix, renovação manual.</p>
+    </div>
+    <div class="tgrid">
+      ${TOOLS.map((t) => `
+        <button class="tcard" data-t="${t.id}">
+          <span class="tico">${t.ico}</span>
+          <span class="tt">${t.t}<i class="ttag ${t.tag === 'free' ? 'free' : t.tag}">${t.tn}</i></span>
+          <span class="td">${t.d}</span>
+        </button>`).join('')}
+    </div>
   </div>`;
 view.prepend(home);
 document.getElementById('nav-back').onclick = () => go('');

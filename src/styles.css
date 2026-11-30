@@ -25,7 +25,7 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { color-scheme: dark; }
+html { color-scheme: dark; scroll-behavior: smooth; }
 body {
   margin: 0; color: var(--txt);
   background:
@@ -75,10 +75,17 @@ body {
 .tcard {
   position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
   background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--rad); padding: 16px 15px;
-  cursor: pointer; text-align: left; font: inherit; color: var(--txt);
-  transition: transform .07s, border-color .15s, background .15s, box-shadow .15s;
+  cursor: pointer; text-align: left; font: inherit; color: var(--txt); isolation: isolate;
+  transition: transform .15s cubic-bezier(.2, .8, .2, 1), border-color .15s, background .15s, box-shadow .15s;
 }
-.tcard:hover { transform: translateY(-2px); border-color: var(--line-2); background: var(--bg-3); box-shadow: 0 6px 24px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(53, 255, 143, .07); }
+.tcard:hover { transform: translateY(-3px); border-color: var(--line-2); background: var(--bg-3); box-shadow: 0 8px 28px rgba(0, 0, 0, .4), inset 0 0 0 1px rgba(53, 255, 143, .07); }
+.tcard:active { transform: translateY(-1px) scale(.99); }
+.tcard::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(220px circle at var(--gx, 50%) var(--gy, 30%), rgba(53, 255, 143, .16), transparent 65%);
+  opacity: 0; transition: opacity .3s;
+}
+.tcard:hover::after { opacity: 1; }
 .tcard.islocked:hover { border-color: var(--vio); }
 .tico { font-size: 23px; line-height: 1; }
 .tt { font-weight: 800; font-size: 14px; letter-spacing: -.01em; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -234,3 +241,95 @@ input[type="color"] { border: 1px solid var(--line); border-radius: 8px; backgro
   .card { padding: 15px; }
   .price-line strong { font-size: 32px; }
 }
+
+/* ============================================================
+   Herói minimalista mobile-first (pedido de 30/11: sem WebGL)
+   A peça é a MOEDA ANATA (favicon.svg): entra com flip, flipa no
+   scroll e vira o background da seção de ferramentas.
+   ============================================================ */
+@font-face {
+  font-family: "Anybody";
+  src: url("/assets/fonts/Anybody-VF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.top, .main { position: relative; z-index: 1; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(520px circle at var(--gx, 60%) var(--gy, 35%), rgba(53, 255, 143, .12), transparent 70%);
+}
+
+.hero-impact {
+  position: relative; min-height: calc(100svh - 96px); display: flex; flex-direction: column; justify-content: flex-end;
+  gap: 20px; padding: clamp(56px, 9vh, 110px) 0 clamp(28px, 6vh, 64px);
+  text-align: left; perspective: 1100px;
+}
+.coin { display: block; will-change: transform, opacity; }
+.hero-impact .coin {
+  width: clamp(104px, 26vw, 164px); margin-bottom: 4px; opacity: 0;
+  filter: drop-shadow(0 0 26px rgba(53, 255, 143, .35)) drop-shadow(0 6px 18px rgba(0, 0, 0, .5));
+}
+.giga {
+  --base-w: 78; font-family: "Anybody", var(--font); margin: 0; font-weight: 800;
+  font-variation-settings: "wdth" var(--base-w); line-height: .9; letter-spacing: -.02em;
+  font-size: min(12.5vw, 19vh); text-shadow: 0 4px 40px rgba(1, 16, 10, .8);
+}
+.ln { display: block; white-space: nowrap; }
+.react .w { display: inline-block; white-space: nowrap; }
+.react .ch {
+  display: inline-block; will-change: transform, font-variation-settings;
+  color: color-mix(in oklab, #eafff2, #35ff8f calc(var(--t, 0) * 100%));
+  text-shadow: 0 0 calc(var(--t, 0) * 30px) rgba(53, 255, 143, .85);
+}
+.lede { color: var(--mut); max-width: 42ch; margin: 0; font-size: 15px; line-height: 1.55; }
+.acoes { display: flex; gap: 12px; justify-content: flex-start; flex-wrap: wrap; }
+
+/* seção de ferramentas: a moeda vira o background dela */
+.grid-wrap { position: relative; overflow: clip; padding-top: clamp(36px, 8vh, 88px); perspective: 1200px; }
+.coin-bg-wrap {
+  position: absolute; left: 50%; top: 30%; z-index: 0; opacity: 0; pointer-events: none;
+  transform: translate(-50%, -50%) scale(1.9); will-change: transform, opacity;
+}
+.coin.coin-bg {
+  width: clamp(300px, 60vw, 560px);
+  filter: blur(1.5px) saturate(.85) brightness(1.15) drop-shadow(0 0 60px rgba(53, 255, 143, .25));
+  animation: coin-girar 26s linear infinite; transform-style: preserve-3d;
+}
+@keyframes coin-girar { from { transform: rotateY(0); } to { transform: rotateY(360deg); } }
+.grid-head, .tgrid { position: relative; z-index: 1; }
+.grid-head { margin: 0 0 18px; text-align: left; scroll-margin-top: 70px; }
+.grid-head h2 {
+  margin: 0 0 6px; font-size: clamp(19px, 2.6vw, 25px); letter-spacing: .05em; text-transform: uppercase;
+  background: linear-gradient(180deg, #ffffff, #b9ffe0 55%, var(--acc));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.grid-head p { color: var(--mut); margin: 0; max-width: 620px; font-size: 13px; line-height: 1.55; }
+@media (max-width: 760px) {
+  :root { --base-w: 56; }
+  .giga { font-size: min(17vw, 13svh); }
+  .hero-impact { padding-top: 40px; }
+}
+
+/* botão com brilho (luz no cursor + varredura + halo + anel no clique) */
+.brilho {
+  --mx: 50%; --my: 50%; position: relative; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 28px; border-radius: 999px; color: var(--acc-ink);
+  font: 800 15.5px/1 var(--font); text-decoration: none; isolation: isolate; overflow: hidden; cursor: pointer;
+  background: linear-gradient(100deg, #baffd9, #35ff8f 55%, #0fbf63);
+  box-shadow: 0 0 0 0 rgba(53, 255, 143, .7), 0 10px 40px -8px rgba(53, 255, 143, .8);
+  animation: halo-brilho 2.6s ease-in-out infinite;
+  transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .3s;
+}
+.brilho::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(120px circle at var(--mx) var(--my), rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 70%); opacity: 0; transition: opacity .25s; }
+.brilho::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; z-index: -1; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .75), transparent); transform: skewX(-20deg); animation: varre-brilho 3.4s ease-in-out infinite; }
+.brilho:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 0 0 0 rgba(53, 255, 143, .7), 0 14px 52px -6px rgba(53, 255, 143, 1); }
+.brilho:hover::before { opacity: .85; }
+.brilho:active { transform: scale(.97); }
+.brilho:focus-visible { outline: 3px solid #eafff2; outline-offset: 4px; }
+.brilho.burst { animation: halo-brilho 2.6s ease-in-out infinite, burst-brilho .6s ease-out; }
+.brilho.ghost { color: #eafff2; background: rgba(53, 255, 143, .07); box-shadow: inset 0 0 0 2px rgba(53, 255, 143, .5); animation: none; }
+.brilho.ghost::before { background: radial-gradient(120px circle at var(--mx) var(--my), rgba(255, 255, 255, .35), transparent 70%); }
+.brilho.ghost::after { display: none; }
+@keyframes halo-brilho { 50% { box-shadow: 0 0 0 14px rgba(53, 255, 143, 0), 0 14px 56px -6px rgba(53, 255, 143, .9); } }
+@keyframes varre-brilho { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+@keyframes burst-brilho { 0% { box-shadow: 0 0 0 0 rgba(234, 255, 242, .9); } 100% { box-shadow: 0 0 0 36px rgba(234, 255, 242, 0); } }
