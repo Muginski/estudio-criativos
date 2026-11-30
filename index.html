@@ -15,17 +15,22 @@
 </head>
 <body>
   <header class="top">
-    <div class="brand">
-      <img class="logo" src="/assets/nata-hot.jpg" alt="ANATA DO HOT — Networking &amp; Operation" width="34" height="34" />
-      <strong>ANATA DO <span class="brand-hot">HOT</span></strong>
-    </div>
+    <a class="brand" href="#" aria-label="ANATA DO HOT — página inicial">
+      <img class="logo" src="/assets/moeda-neon.webp" alt="" width="38" height="38" />
+      <span><strong>ANATA DO <span class="brand-hot">HOT</span></strong><small>ESTÚDIO DE CRIATIVOS</small></span>
+    </a>
+    <nav class="top-nav" aria-label="Navegação principal">
+      <a href="#ferramentas">Ferramentas</a>
+      <a class="desktop-link" href="#como-funciona">Como funciona</a>
+      <a class="top-pro" href="#pro">Plano Pro <span aria-hidden="true">↗</span></a>
+    </nav>
   </header>
   <div id="plan-chip" class="chip"></div>
 
-  <div class="main">
+  <main class="main">
     <button id="nav-back" class="btn ghost sm nav-back" hidden>← Todas as ferramentas</button>
     <div id="view" class="view"></div>
-  </div>
+  </main>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script type="module" src="./src/main.js"></script>

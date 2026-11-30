@@ -26,6 +26,17 @@ if (S.usage.date !== day()) { S.usage = { date: day(), prints: 0 }; save(S); }
 export function isPro() { return (S.pro.active && Date.now() < S.pro.until) || isStudio(); }
 export function proUntil() { return S.pro.until; }
 
+/** Arredonda para cima para não mostrar zero antes de o acesso vencer. */
+export function proTimeLeft(now = Date.now()) {
+  const until = Number(S.pro.until);
+  const total = Number.isFinite(until) ? Math.max(0, Math.ceil((until - now) / 1000)) : 0;
+  const days = Math.floor(total / 86400);
+  const hours = Math.floor(total % 86400 / 3600);
+  const minutes = Math.floor(total % 3600 / 60);
+  const seconds = total % 60;
+  return `${days}d ${hours.toString().padStart(2, '0')}h ${minutes.toString().padStart(2, '0')}min ${seconds.toString().padStart(2, '0')}s`;
+}
+
 /** Uso de hoje: já usado + restante */
 export function todayUsage() {
   const used = S.usage.prints;

@@ -4,7 +4,7 @@
 // (webhook automático quando a integração fechar; até lá, o código sai pelo suporte).
 // Fallback antigo: Pix copia-e-cola EMV no cliente, só se VITE_PIX_CHAVE existir.
 // ============================================================
-import { activateRemote, studioEmail, signInStudio, signOutStudio } from '../lib/plan.js';
+import { activateRemote } from '../lib/plan.js';
 
 const PRECO_NUM = (import.meta.env.VITE_PRECO_PRO || '29.99').toString().replace(',', '.'); // p/ payload EMV
 const PRECO = PRECO_NUM.replace('.', ','); // p/ exibição
@@ -40,7 +40,6 @@ function emvPix({ chave, nome, cidade, valor }) {
 
 export function initPro(root, { toast, renderChip }) {
   const payload = CHAVE ? emvPix({ chave: CHAVE, nome: NOME, cidade: CIDADE, valor: PRECO_NUM }) : '';
-  const studio = studioEmail();
 
   root.innerHTML = `
   <div class="pro-grid">
@@ -92,18 +91,7 @@ export function initPro(root, { toast, renderChip }) {
         </div>`}
     </section>
 
-    <section class="card" style="grid-column:1/-1">
-      <h2>Acesso do estúdio <span class="badge-pro">ilimitado</span></h2>
-      <p class="sub">Equipe do Estúdio (Dimi/Wesley): entre com o e-mail da conta do estúdio e use tudo liberado — sem código, sem Pix.</p>
-      ${studio
-        ? `<div class="row" style="align-items:center;margin-top:6px"><div style="color:var(--ok);font-weight:700">✔ ${studio} — acesso do estúdio ativo neste aparelho (tudo ilimitado)</div><button class="btn mini" id="st-out" style="margin-left:auto">sair</button></div>`
-        : `<form id="st-form" class="row" style="flex-wrap:wrap;margin-top:6px">
-             <label class="fld grow" style="min-width:220px">E-mail do estúdio<input type="email" id="st-email" autocomplete="username"></label>
-             <label class="fld grow" style="min-width:180px">Senha<input type="password" id="st-pass" autocomplete="current-password"></label>
-             <button class="btn acc" id="st-in" type="submit" style="align-self:flex-end;margin-bottom:1px">Entrar</button>
-             <div id="st-err" hidden style="width:100%;color:var(--red);font-size:13px;font-weight:600"></div>
-           </form>`}
-    </section>
+    
   </div>`;
 
   const $ = (s) => root.querySelector(s);
@@ -126,21 +114,6 @@ export function initPro(root, { toast, renderChip }) {
     try { await navigator.clipboard.writeText(payload); toast('Pix copiado — cola no banco', 'ok'); }
     catch { toast('Não deu pra copiar — selecione manualmente', 'err'); }
   };
-
-  // ---------- acesso do estúdio ----------
-  const stForm = $('#st-form');
-  if (stForm) stForm.onsubmit = async (e) => {
-    e.preventDefault();
-    const btn = $('#st-in'); btn.disabled = true;
-    $('#st-err').hidden = true;
-    const r = await signInStudio($('#st-email').value, $('#st-pass').value);
-    if (!r.ok) { const el = $('#st-err'); el.textContent = r.err; el.hidden = false; btn.disabled = false; return; }
-    toast('Acesso do estúdio ativado!', 'ok');
-    renderChip && renderChip();
-    setTimeout(() => location.reload(), 1100); // página re-renderiza já com tudo liberado
-  };
-  const stOut = $('#st-out');
-  if (stOut) stOut.onclick = () => { signOutStudio(); renderChip && renderChip(); location.reload(); };
 
   renderChip();
   return {};
