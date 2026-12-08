@@ -17,9 +17,15 @@ import { drawCover, drawContained } from './canvas.js';
 
 export const VIDEO_LIMITS = { files: 5, bytes: 33 * 1024 * 1024, sec: 180 };
 
+export function checkVideoDuration(dur) {
+  if (!Number.isFinite(dur) || dur <= 0) return 'Vídeo sem duração legível — tente exportar novamente em MP4 ou WebM';
+  if (dur > VIDEO_LIMITS.sec) return `Vídeo acima de ${VIDEO_LIMITS.sec} s — escolha um arquivo mais curto`;
+  return null;
+}
+
 const once = (el, ev) => new Promise((ok, fail) => {
   el.addEventListener(ev, ok, { once: true });
-  el.addEventListener('error', () => fail(new Error('Não foi possível ler o arquivo')), { once: true });
+  el.addEventListener('error', () => fail(new Error('Não foi possível ler o vídeo — arquivo corrompido ou codec não suportado. Tente MP4 ou WebM compatível.')), { once: true });
 });
 
 /** Codec preferido: MP4(H.264) se o navegador der conta, senão VP9/VP8 */
@@ -47,12 +53,22 @@ export function targetSize(srcW, srcH, o = {}) {
 export async function probeVideo(file) {
   const url = URL.createObjectURL(file);
   const v = document.createElement('video');
-  v.preload = 'metadata'; v.muted = true; v.src = url;
-  await once(v, 'loadedmetadata');
-  const info = { w: v.videoWidth, h: v.videoHeight, dur: v.duration || 0 };
-  v.removeAttribute('src');
-  URL.revokeObjectURL(url);
-  return info;
+  v.preload = 'metadata'; v.muted = true;
+  let timer;
+  try {
+    const loaded = once(v, 'loadedmetadata');
+    v.src = url;
+    await Promise.race([loaded, new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error('Duração do vídeo não ficou legível — tente MP4 ou WebM compatível')), 15000);
+    })]);
+    const err = checkVideoDuration(v.duration);
+    if (err) throw new Error(err);
+    return { w: v.videoWidth, h: v.videoHeight, dur: v.duration };
+  } finally {
+    clearTimeout(timer);
+    v.removeAttribute('src');
+    URL.revokeObjectURL(url);
+  }
 }
 
 // ---------- cenas (desenho por frame) ----------

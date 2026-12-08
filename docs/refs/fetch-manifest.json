@@ -1,0 +1,2017 @@
+[
+  {
+    "id": "anata",
+    "url": "https://muginski.github.io/estudio-criativos/",
+    "screenshot": true,
+    "fetchedAt": "2026-12-08T16:21:50.911Z",
+    "status": 200,
+    "finalUrl": "https://muginski.github.io/estudio-criativos/",
+    "bytes": 2033,
+    "title": "ANATA DO HOT — Estúdio de Criativos",
+    "stylesheets": [
+      "./assets/index-Cj7qU0-9.css"
+    ],
+    "css": [
+      {
+        "url": "https://muginski.github.io/estudio-criativos/assets/index-Cj7qU0-9.css",
+        "status": 200,
+        "bytes": 23673
+      }
+    ],
+    "browserStatus": 200,
+    "browserUrl": "https://muginski.github.io/estudio-criativos/",
+    "dom": {
+      "title": "ANATA DO HOT — Estúdio de Criativos",
+      "body": {
+        "tag": "BODY",
+        "color": "rgb(237, 246, 239)",
+        "background": "rgb(5, 7, 12)",
+        "font": "ui-sans-serif, system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+        "position": "static",
+        "filter": "none"
+      },
+      "header": {
+        "tag": "HEADER",
+        "color": "rgb(237, 246, 239)",
+        "background": "rgba(5, 7, 12, 0.85)",
+        "font": "ui-sans-serif, system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+        "position": "sticky",
+        "filter": "blur(10px)"
+      },
+      "headings": [
+        "DA IDEIAAO CRIATIVO.",
+        "Menos etapas.Mais possibilidades.",
+        "Abriu. Editou.Baixou.",
+        "Escolha sua ferramenta",
+        "Deixe com a sua cara",
+        "Baixe e use",
+        "Seu próximo passo?Estúdio Pro."
+      ],
+      "nav": [
+        {
+          "text": "ANATA DO HOTESTÚDIO DE CRIATIVOS",
+          "expanded": null
+        },
+        {
+          "text": "Ferramentas",
+          "expanded": null
+        },
+        {
+          "text": "Como funciona",
+          "expanded": null
+        },
+        {
+          "text": "Plano Pro ↗",
+          "expanded": null
+        }
+      ],
+      "footer": "ANATA DO HOT\nSeu arquivo. Sua criação. Seu controle.\nVoltar às ferramentas ↗",
+      "textSample": "ANATA DO HOT\nESTÚDIO DE CRIATIVOS\nFerramentas\nComo funciona\nPlano Pro\n↗\nGrátis · 5/5 prints hoje\n\nO SEU ESTÚDIO, EM UMA ABA\n\nDA IDEIA\nAO CRIATIVO.\n\nImagem e vídeo. Do seu jeito.\n\nRedimensione, legende, corte e prepare seus arquivos em um só lugar. Seu próximo criativo começa aqui.\n\nExplorar ferramentas\n↗\nConhecer o Pro\n↗\n\n✓\nComece grátis. Sem cadastro.\n\nANATA / CREATIVE TOOLKIT\n01 — 15\n↗\nIMAGEM + VÍDEO\nUm só lugar. Mais possibilidades.\nFEITO PARA CRIAR\n↗\nDireto no navegador\n◈\nSeus arquivos ficam com você\n⊕\nFerramentas grátis para começar\n\n01 / SUA CAIXA DE FERRAMENTAS\n\nMenos etapas.\nMais possibilidades.\n\nDa primeira imagem ao vídeo final.\nEscolha uma ferramenta e comece a criar.\n\n🧾\nGrátis · 5/dia\nPrint → Texto\nTransforma screenshot de copy em texto editável. OCR PT+EN no aparelho.\n01 / ABRIR FERRAMENTA\n↗\nＡ\nGrátis · ilimitado\nFontes & Cloaker de Texto\n18 estilos Unicode + marca invisível. O visual segue igual, os bytes não.\n02 / ABRIR FERRAMENTA\n↗\n🖼️\nGrátis\nRedimensionar imagem\n9:16 · 4:5 · 1:1 · 16:9 nos tamanhos exatos de anúncio.\n03 / ABRIR FERRAMENTA\n↗\n✍️\nGrátis\nLegenda & marca "
+    },
+    "images": [
+      "anata-hero-desktop.png",
+      "anata-footer-desktop.png",
+      "anata-mobile.png"
+    ]
+  },
+  {
+    "id": "rateiohot",
+    "url": "https://rateiohot.com/",
+    "screenshot": true,
+    "fetchedAt": "2026-12-08T16:21:50.923Z",
+    "status": 200,
+    "finalUrl": "https://rateiohot.com/",
+    "bytes": 379807,
+    "title": "Rateio Hot",
+    "stylesheets": [
+      "https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap",
+      "https://cdn.jsdelivr.net/npm/keen-slider@6.8.6/keen-slider.min.css",
+      "/styles/core.css?v=mob42",
+      "/styles/rh-hover.css?v=hsc24",
+      "/styles/rh-fit.css?v=f20",
+      "/styles/rh-intro.css?v=i14",
+      "/styles/rh-home.css?v=h45",
+      "/styles/rh-earn.css?v=e7",
+      "/styles/rh-hpass.css?v=p14",
+      "/styles/rh-hog.css?v=h43",
+      "/styles/rh-htool.css?v=h21",
+      "/styles/rh-hfree.css?v=f10",
+      "/styles/rh-hloja.css?v=l69",
+      "/styles/rh-mentoria.css?v=m52",
+      "/styles/rh-ment-mark.css?v=m4",
+      "/styles/00f377a569a1d7e1.css",
+      "/styles/hf4.css?v=h1"
+    ],
+    "browserStatus": 200,
+    "browserUrl": "https://rateiohot.com/",
+    "dom": {
+      "title": "Rateio Hot",
+      "body": {
+        "tag": "BODY",
+        "color": "rgb(250, 250, 250)",
+        "background": "rgb(0, 0, 0)",
+        "font": "Roboto, sans-serif",
+        "position": "static",
+        "filter": "none"
+      },
+      "header": {
+        "tag": "HEADER",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "Roboto, sans-serif",
+        "position": "static",
+        "filter": "none"
+      },
+      "headings": [
+        "Conecte-se com a gente",
+        "Rateio Hot",
+        "Produto",
+        "A maior loja do Nicho Hot",
+        "Destaques da semana",
+        "HOTFLIX",
+        "Avaliações de compradores",
+        "ENTREGÁVEIS DE VAZADOS",
+        "Avaliações de compradores",
+        "13 CRIATIVOS DE VAZADOS 3",
+        "Avaliações de compradores",
+        "A primeira compra libera uma mentoria gratuita.4 aulas grátis para começar a escalar.",
+        "Sua operação começa aqui.Escolha. Importe. Coloque pra rodar.",
+        "Sua VSL brasileira.Pronta pra vender fora do Brasil.",
+        "Menos trabalho no criativo.Mais foco na sua operação.",
+        "Cloaker de criativo",
+        "Limpador de metadados",
+        "Entra, testa e já usa.Sem pagar o plano.",
+        "Fontes de letras",
+        "Cloaker de Texto",
+        "Print para Texto",
+        "Sua próxima conexão começa aqui.Seguidores, curtidas e muito mais.",
+        "Não quer usar seu número pessoal?Use um número virtual.",
+        "Sua próxima escala em 3 passos",
+        "Escolha seu recurso",
+        "Finalize sua compra",
+        "Acesse seu material",
+        "Ganhe com a Rateio Hot",
+        "Seu fluxo pode virar renda",
+        "Indique e ganhe comissões",
+        "Começando do zero?Seu primeiro passo é aqui.",
+        "Perguntas frequentes (FAQ)"
+      ],
+      "nav": [
+        {
+          "text": "",
+          "expanded": null
+        },
+        {
+          "text": "",
+          "expanded": null
+        },
+        {
+          "text": "",
+          "expanded": null
+        },
+        {
+          "text": "Início",
+          "expanded": null
+        },
+        {
+          "text": "Loja do Hot",
+          "expanded": "false"
+        },
+        {
+          "text": "Bônus",
+          "expanded": null
+        },
+        {
+          "text": "Fluxos",
+          "expanded": null
+        },
+        {
+          "text": "Entregáveis",
+          "expanded": null
+        },
+        {
+          "text": "Criativos",
+          "expanded": null
+        },
+        {
+          "text": "Mentoria",
+          "expanded": null
+        },
+        {
+          "text": "Combos",
+          "expanded": null
+        },
+        {
+          "text": "Números virtuais",
+          "expanded": null
+        },
+        {
+          "text": "Outros",
+          "expanded": null
+        },
+        {
+          "text": "FerramentasNovo",
+          "expanded": null
+        },
+        {
+          "text": "Tradutor de OfertaNovo",
+          "expanded": null
+        },
+        {
+          "text": "Comprar engajamentoNovo",
+          "expanded": "false"
+        },
+        {
+          "text": "Grátis",
+          "expanded": null
+        },
+        {
+          "text": "Saldo",
+          "expanded": null
+        },
+        {
+          "text": "Todas as redes",
+          "expanded": null
+        },
+        {
+          "text": "Instagram",
+          "expanded": null
+        },
+        {
+          "text": "TikTok",
+          "expanded": null
+        },
+        {
+          "text": "YouTube",
+          "expanded": null
+        },
+        {
+          "text": "Telegram",
+          "expanded": null
+        },
+        {
+          "text": "Facebook",
+          "expanded": null
+        },
+        {
+          "text": "Kwai",
+          "expanded": null
+        },
+        {
+          "text": "Meus pedidos",
+          "expanded": null
+        },
+        {
+          "text": "Extensão TelegramNovo",
+          "expanded": null
+        },
+        {
+          "text": "Minhas compras",
+          "expanded": null
+        },
+        {
+          "text": "Rever guia da plataformaGuia da Plataforma",
+          "expanded": null
+        },
+        {
+          "text": "Como importar o fluxo",
+          "expanded": null
+        },
+        {
+          "text": "Solicitar um material",
+          "expanded": null
+        },
+        {
+          "text": "Customizar",
+          "expanded": null
+        },
+        {
+          "text": "Roleta do Hot",
+          "expanded": null
+        },
+        {
+          "text": "Grupos de Networking",
+          "expanded": null
+        },
+        {
+          "text": "Vender na Rateio Hot",
+          "expanded": null
+        },
+        {
+          "text": "Programa de afiliados",
+          "expanded": null
+        },
+        {
+          "text": "Ativar notificações",
+          "expanded": null
+        },
+        {
+          "text": "Precisa de ajuda?Falar com o suporte",
+          "expanded": null
+        },
+        {
+          "text": "Fixar menuRecolher",
+          "expanded": null
+        },
+        {
+          "text": "Início",
+          "expanded": null
+        },
+        {
+          "text": "Loja",
+          "expanded": null
+        },
+        {
+          "text": "Como funciona",
+          "expanded": null
+        },
+        {
+          "text": "Carrinho",
+          "expanded": null
+        },
+        {
+          "text": "Fluxos prontos\n        →\n        Funis para importar na RavenBot.\n        Código após a compra",
+          "expanded": null
+        },
+        {
+          "text": "Criativos\n        →\n        Criativos para anúncios.",
+          "expanded": null
+        },
+        {
+          "text": "Entregáveis\n        →\n        Materiais para completar sua oferta.",
+          "expanded": null
+        },
+        {
+          "text": "Explorar a loja →",
+          "expanded": null
+        }
+      ],
+      "footer": "\n  #rh-footer .rh-footer-row{flex-wrap:wrap}#rh-footer .rh-footer-brand{flex:1 1 280px;min-width:min(280px,100%);max-width:420px}#rh-footer .rh-footer-support{flex:0 0 auto;min-width:max-content}@media(min-width:1100px){#rh-footer .rh-footer-row{display:grid;grid-template-columns:minmax(280px,420px) minmax(160px,1fr) auto;align-items:start}#rh-footer .rh-footer-support{justify-self:center;padding-top:2px}#rh-footer .rh-footer-cols{flex-wrap:nowrap;min-width:max-content}}#rh-footer .rh-flock{--rh-mark:clamp(26px,8vw,40px);display:flex;justify-content:flex-start;align-items:center;width:100%;max-width:100%;min-width:0}#rh-footer .rh-flock>img{display:block;height:var(--rh-mark)!important;width:auto!important;max-width:min(280px,100%)!important;aspect-ratio:640/96!important;object-fit:contain;object-position:left center;margin:0}@media(max-width:767px){#rh-footer{gap:16px;margin-top:24px;padding-top:24px}#rh-footer .rh-footer-row{gap:14px;padding-bottom:16px}#rh-footer .rh-footer-brand{flex:none;width:100%;max-width:none}#rh-footer .rh-footer-cols{margin-top:0;gap:24px 32px}#rh-footer .rh-copy{padding-bottom:20px}}\n  \n    \n      \n        \n      \n      \n        Rateio Hot: recursos para quem opera no nicho hot. Fluxos prontos, criativos, entregáveis e ferramentas em um só lugar. Economize tempo e monte sua operação com mais praticidade e preços acessíveis.\n      \n    \n\n    \n      Suporte\n      \n        Falar com o suporte\n      \n    \n\n    \n      \n        Acessar\n        \n          Início\n          Fluxos para RavenBot\n          Criativos para anúncios\n          Ferramentas para criativos\n          Tradutor de VSL\n          Grupos\n          Carrinho\n        \n      \n      \n        Criar conta\n        \n          \n            \n              RavenBot\n            \n          \n        \n      \n      \n        Redes Sociais\n        Instagram Rateio HotInstagram RavenBotCanal RavenBot\n      \n    \n  \n\n  \n    \n      Todos os direitos reservados - Rateio Hot © 2026\n    \n  \n",
+      "textSample": "PRINCIPAL\nInício\nLoja do Hot\nBônus\nFluxos\nEntregáveis\nCriativos\nMentoria\nCombos\nNúmeros virtuais\nOutros\nFerramentas\nNovo\nTradutor de Oferta\nNovo\nComprar engajamento\nNovo\nGrátis\nSaldo\nTodas as redes\nInstagram\nTikTok\nYouTube\nTelegram\nFacebook\nKwai\nMeus pedidos\nExtensão Telegram\nNovo\nMATERIAIS\nMinhas compras\nComo importar o fluxo\nSolicitar um material\nCONECTAR E CRESCER\nRoleta do Hot\nGrupos de Networking\nVender na Rateio Hot\nPrograma de afiliados\nAtivar notificações\nPrecisa de ajuda?\nFalar com o suporte\nRecolher\nEntrar\nA maior loja do Nicho Hot\n\nFluxos validados, criativos, entregáveis, ferramentas e\ntradutor de oferta tudo em um só lugar\n\nVer todos os fluxos\nDestaques da semana\nFLUXOS\nHOTFLIX\nR$ 59,90\nComprar\nVer prévia do fluxo\nCRIATIVOS\n13 CRIATIVOS DE VAZADOS 3\nR$ 24,90\nComprar\nVer mais criativos\nENTREGÁVEIS\nENTREGÁVEIS DE VAZADOS\nR$ 29,90\nComprar\nVer mais entregáveis\n\nFluxos\n\nFluxos Validados\n\nFerramentas\n\nCloaker, legendas e corte\n\nOferta Global\n\nTradutor de copy e vídeo\n\nBÔNUS\n• PRIMEIRA COMPRA\n\nA primeira compra libera uma mentoria gratuita.\n4 aulas grátis para começar a escala"
+    },
+    "images": [
+      "rateiohot-hero-desktop.png",
+      "rateiohot-footer-desktop.png"
+    ]
+  },
+  {
+    "id": "capivaraclubhot",
+    "url": "https://capivaraclubhot.com/",
+    "screenshot": true,
+    "fetchedAt": "2026-12-08T16:21:50.925Z",
+    "status": 200,
+    "finalUrl": "https://capivaraclubhot.com/",
+    "bytes": 24860,
+    "title": "Capivara Club Hot — Sua ideia. Sua modelo. Sua criação.",
+    "stylesheets": [
+      "/assets/ui.css?v=20261116-close-1",
+      "/assets/site_editavel-1.css?v=20261116-hot-red-1",
+      "/assets/modal-polish.css?v=20261116-modal-1",
+      "/assets/landing-typography.css?v=20261116-fonts-1"
+    ],
+    "browserStatus": 200,
+    "browserUrl": "https://capivaraclubhot.com/",
+    "dom": {
+      "title": "Capivara Club Hot — Sua ideia. Sua modelo. Sua criação.",
+      "body": {
+        "tag": "BODY",
+        "color": "rgb(243, 243, 243)",
+        "background": "rgb(6, 6, 6)",
+        "font": "\"Club Sans\", Arial, sans-serif",
+        "position": "static",
+        "filter": "none"
+      },
+      "header": {
+        "tag": "HEADER",
+        "color": "rgb(243, 243, 243)",
+        "background": "rgba(6, 6, 6, 0.95)",
+        "font": "\"Club Sans\", Arial, sans-serif",
+        "position": "sticky",
+        "filter": "blur(18px)"
+      },
+      "headings": [
+        "Sua ideia.Sua modelo.Infinitas possibilidades.",
+        "Menos tentativa.Mais criação.",
+        "O ponto de partida já está pronto.",
+        "Imagens queganham identidade.",
+        "Da imagemao movimento.",
+        "Workflows para avançar.",
+        "Aprenda colocando em prática.",
+        "Sua criatividade.Um caminho claro.",
+        "Encontre a sua ideia.",
+        "Dê o seu toque.",
+        "Crie. Explore. Repita.",
+        "A próxima ideiapode ser a sua.",
+        "Ainda ficoualguma dúvida?",
+        "Ideias você já tem.Agora, dê vida a elas.",
+        "Garanta seu acesso",
+        "Pagamento PIX"
+      ],
+      "nav": [
+        {
+          "text": "capivaraCLUB HOT",
+          "expanded": null
+        },
+        {
+          "text": "O que você recebe",
+          "expanded": null
+        },
+        {
+          "text": "Como funciona",
+          "expanded": null
+        },
+        {
+          "text": "Dúvidas",
+          "expanded": null
+        },
+        {
+          "text": "Já sou membro",
+          "expanded": null
+        }
+      ],
+      "footer": "capivara\nCLUB HOT\n\nSua ideia. Sua modelo. Sua criação.\n\nÁrea de membros ↗",
+      "textSample": "Sua próxima criação começa aqui.\nConheça o Club ↗\ncapivara\nCLUB HOT\nO que você recebe\nComo funciona\nDúvidas\nJá sou membro\nCRIATIVIDADE SEM LIMITES\nSUA IDEIA.\nSUA MODELO.\nINFINITAS POSSIBILIDADES.\n\nDê vida à sua personagem com inteligência artificial. Prompts, workflows e tutoriais para criar imagens e vídeos com uma identidade que é só sua.\n\nQuero fazer parte\nExplorar o conteúdo\n↗\nAcesso após a confirmação\n7 dias de garantia\n\nDo primeiro prompt à sua próxima criação.\nTudo organizado em um só lugar.\n\nESTÚDIO CRIATIVO / IA\nCriação com IA\n01 / 06\nCAPIVARA CLUB HOT\nUm novo jeito de criar.\nCriação com IA\n02 / 06\nCAPIVARA CLUB HOT\nUm novo jeito de criar.\nCriação com IA\n03 / 06\nCAPIVARA CLUB HOT\nUm novo jeito de criar.\nCriação com IA\n04 / 06\nCAPIVARA CLUB HOT\nUm novo jeito de criar.\nCriação com IA\n05 / 06\nCAPIVARA CLUB HOT\nUm novo jeito de criar.\nCriação com IA\n06 / 06\nCAPIVARA CLUB HOT\nUm novo jeito de criar.\n01\n/\n06\n←\n→\nClique ou arraste para girar os cartões ↔\nDA IDEIA À CRIAÇÃO\nImagens realistas\nVídeos com IA\nRosto consistente\nWorkflows prontos\nO SEU PRÓXIMO PASSO CRIATIVO\nMENOS TENTATI"
+    },
+    "images": [
+      "capivaraclubhot-hero-desktop.png",
+      "capivaraclubhot-footer-desktop.png"
+    ]
+  },
+  {
+    "id": "supabase",
+    "url": "https://supabase.com/",
+    "screenshot": true,
+    "fetchedAt": "2026-12-08T16:21:50.926Z",
+    "status": 200,
+    "finalUrl": "https://supabase.com/",
+    "bytes": 1355903,
+    "title": "Supabase | The Postgres Development Platform",
+    "stylesheets": [
+      "/_next/static/css/1746fd9031e5a9e3.css?dpl=dpl_AQ4ePQiUBzJaht9haddjwi4rWw57",
+      "/_next/static/css/613f9cd9482b2502.css?dpl=dpl_AQ4ePQiUBzJaht9haddjwi4rWw57",
+      "/_next/static/css/4e5517aa894f125f.css?dpl=dpl_AQ4ePQiUBzJaht9haddjwi4rWw57"
+    ],
+    "browserStatus": 200,
+    "browserUrl": "https://supabase.com/",
+    "dom": {
+      "title": "Supabase | The Postgres Development Platform",
+      "body": {
+        "tag": "BODY",
+        "color": "oklch(0.95 0.00275 157.5)",
+        "background": "oklch(0.19 0.0025 157.5)",
+        "font": "Inter, \"Inter Fallback\", system-ui, \"Helvetica Neue\", Helvetica, Arial, sans-serif, Inter, \"Helvetica Neue\", Helvetica, ui-sans-serif, system-ui, sans-serif",
+        "position": "static",
+        "filter": "none"
+      },
+      "header": {
+        "tag": "HEADER",
+        "color": "oklch(0.95 0.00275 157.5)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "Inter, \"Inter Fallback\", system-ui, \"Helvetica Neue\", Helvetica, Arial, sans-serif, Inter, \"Helvetica Neue\", Helvetica, ui-sans-serif, system-ui, sans-serif",
+        "position": "static",
+        "filter": "none"
+      },
+      "headings": [
+        "Build in a weekendScale to millions",
+        "Postgres Database",
+        "Authentication",
+        "Edge Functions",
+        "Storage",
+        "Realtime",
+        "Vector",
+        "Data APIs",
+        "Stay productive and manage your app without leaving the dashboard",
+        "Use Supabase with React",
+        "Kickstart your next project with production ready templates",
+        "How industry leaders  are building with Supabase",
+        "Join the community",
+        "Open source from day one",
+        "Build in a weekend, scale to millions",
+        "Footer"
+      ],
+      "nav": [
+        {
+          "text": "",
+          "expanded": "false"
+        },
+        {
+          "text": "Product",
+          "expanded": "false"
+        },
+        {
+          "text": "Developers",
+          "expanded": "false"
+        },
+        {
+          "text": "Solutions",
+          "expanded": "false"
+        },
+        {
+          "text": "Pricing",
+          "expanded": null
+        },
+        {
+          "text": "Docs",
+          "expanded": null
+        },
+        {
+          "text": "Blog",
+          "expanded": null
+        },
+        {
+          "text": "116K",
+          "expanded": null
+        },
+        {
+          "text": "Sign in",
+          "expanded": null
+        },
+        {
+          "text": "Start your project",
+          "expanded": null
+        },
+        {
+          "text": "Dashboard",
+          "expanded": null
+        },
+        {
+          "text": "Open menu",
+          "expanded": "false"
+        },
+        {
+          "text": "Main menu",
+          "expanded": "false"
+        },
+        {
+          "text": "Product",
+          "expanded": null
+        },
+        {
+          "text": "Developers",
+          "expanded": null
+        },
+        {
+          "text": "Solutions",
+          "expanded": null
+        },
+        {
+          "text": "Pricing",
+          "expanded": null
+        },
+        {
+          "text": "Docs",
+          "expanded": null
+        },
+        {
+          "text": "Blog",
+          "expanded": null
+        },
+        {
+          "text": "Product",
+          "expanded": "false"
+        },
+        {
+          "text": "DatabaseFully portable Postgres database",
+          "expanded": null
+        },
+        {
+          "text": "AuthenticationUser Management out of the box",
+          "expanded": null
+        },
+        {
+          "text": "StorageServerless storage for any media",
+          "expanded": null
+        },
+        {
+          "text": "Edge FunctionsDeploy code globally on the edge",
+          "expanded": null
+        },
+        {
+          "text": "ComputePrivate AlphaSandboxes and backend services",
+          "expanded": null
+        },
+        {
+          "text": "RealtimeSynchronize and broadcast events",
+          "expanded": null
+        },
+        {
+          "text": "VectorAI toolkit to manage embeddings",
+          "expanded": null
+        },
+        {
+          "text": "CronSchedule and manage recurring Jobs",
+          "expanded": null
+        },
+        {
+          "text": "QueuesDurable Message Queues with guaranteed delivery",
+          "expanded": null
+        },
+        {
+          "text": "FeaturesExplore everything you can do with Supabase.",
+          "expanded": null
+        },
+        {
+          "text": "Start your project",
+          "expanded": null
+        },
+        {
+          "text": "Request a demo",
+          "expanded": null
+        }
+      ],
+      "footer": "Footer\nWe protect your data.\nMore on Security\nSOC2 Type 2\nCertified\nHIPAA\nCompliant\nISO 27001\nCertified\nTwitter\nGitHub\nDiscord\nYoutube\nTikTok\nInstagram\n\nGet product updates and news from Supabase.\n\nSubscribe\nProduct\nPricing\nDatabase\nAuth\nFunctions\nCompute\nRealtime\nStorage\nVector\nCron\nFeature Catalog\nLaunch Week\nSolutions\nAI Builders\nNo Code\nBeginners\nDevelopers\nPostgres Devs\nVibe Coders\nHackathon Contestants\nStartups\nAgencies\nEnterprise\nInnovation Teams\nHosted Postgres\nB2B SaaS\nFinServ\nHealthcare\nAgents\nSwitch from Firebase\nSwitch from Neon\nResources\nBlog\nSupport\nSystem Status\nBecome a Partner\nPartner Catalog\nKnowledge Base\nFAQs\nBrand Guidelines\nSecurity & Compliance\nRegions\ndbarena\nSOC2\nHIPAA\nDevelopers\nDocumentation\nSupabase Library\nChangelog\nRSS\nCommunity\nEvents & Webinars\nSupaSquad\nContributing\nOpen Source\nCompany\nCompany\nCareers\nGeneral Availability\nLegal Hub\nPrivacy Policy\nAcceptable Use Policy\nHumans.txt\nLawyers.txt\nSecurity.txt\nContact Us\n© Supabase Inc\n—\nPrivacy Settings\nToggle theme",
+      "textSample": "Skip to content\n\nLaunch Week 16\n/ Day 2\n\nScoped access for Supabase MCP\nProduct\nDevelopers\nSolutions\n\nPricing\n\nDocs\n\nBlog\n\n116K\nSign in\nStart your project\nBuild in a weekend\nScale to millions\n\nStart your project with a Postgres database. Add Authentication, Data APIs, Edge Functions, Realtime Data, Storage, and Vector embeddings.\n\nStart your project\nRequest a demo\nPostgres Database\n\nEvery project is a full Postgres database, the world's most trusted relational database.\n\n 100% portable\n Built-in Auth with RLS\n Easy to extend\nAuthentication\n\nAdd user sign ups and logins,\nsecuring your data with Row Level Security.\n\nEdge Functions\n\nEasily write custom code\nwithout deploying or scaling servers.\n\n$\nsupabase\nfunctions deploy\nStorage\n\nStore, organize, and serve large files, from videos to images.\n\nRealtime\n\nBuild multiplayer experiences\nwith real-time data synchronization.\n\nVector\n\nIntegrate your favorite ML-models to store, index and search vector embeddings.\n\nOpenAI\nHugging Face\nData APIs\n\nInstant ready-to-use REST APIs.\n\nUse one or all. Best of breed products. Integrated as a platform.\n"
+    },
+    "images": [
+      "supabase-hero-desktop.png",
+      "supabase-footer-desktop.png"
+    ]
+  },
+  {
+    "id": "resend",
+    "url": "https://resend.com/",
+    "screenshot": true,
+    "fetchedAt": "2026-12-08T16:21:50.927Z",
+    "status": 200,
+    "finalUrl": "https://resend.com/",
+    "bytes": 662336,
+    "title": "Resend · Email for developers",
+    "stylesheets": [
+      "/_next/static/immutable/chunks/0gj63rcz_v47d.css",
+      "/_next/static/immutable/chunks/0ks8k8hhr_nzh.css",
+      "/_next/static/immutable/chunks/2ovv2qfhb0-wx.css",
+      "/_next/static/immutable/chunks/3qthn4y44kn86.css"
+    ],
+    "browserStatus": 200,
+    "browserUrl": "https://resend.com/",
+    "dom": {
+      "title": "Resend · Email for developers",
+      "body": {
+        "tag": "BODY",
+        "color": "rgb(240, 240, 240)",
+        "background": "rgb(0, 0, 0)",
+        "font": "\"Inter Website\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "position": "static",
+        "filter": "none"
+      },
+      "header": {
+        "tag": "HEADER",
+        "color": "rgb(240, 240, 240)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "\"Inter Website\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "position": "sticky",
+        "filter": "none"
+      },
+      "headings": [
+        "Email fordevelopers",
+        "Integrate this afternoon",
+        "First-class developer experience",
+        "Test mode",
+        "Modular webhooks",
+        "Full email control through MCP",
+        "Write using a delightful editor",
+        "Go beyond editing",
+        "Contact management",
+        "Broadcast analytics",
+        "Develop emails using React",
+        "Welcome to ACME, user!",
+        "Reach humans, not spam folders",
+        "Proactive blocklist tracking",
+        "Faster time to inbox",
+        "Build confidence with BIMI",
+        "Managed dedicated IPs",
+        "Dynamic suppression list",
+        "IP and domain monitoring",
+        "Verify DNS records",
+        "Battle-tested infrastructure",
+        "Prevent spoofing with DMARC",
+        "Everything in your control",
+        "Intuitive analytics",
+        "Full visibility",
+        "Domain authentication",
+        "Beyond expectations",
+        "Email reimagined.Available today."
+      ],
+      "nav": [
+        {
+          "text": "",
+          "expanded": null
+        },
+        {
+          "text": "Open main menu",
+          "expanded": "false"
+        },
+        {
+          "text": "",
+          "expanded": null
+        },
+        {
+          "text": "Features",
+          "expanded": "false"
+        },
+        {
+          "text": "Company",
+          "expanded": "false"
+        },
+        {
+          "text": "Enterprise",
+          "expanded": "false"
+        },
+        {
+          "text": "Help",
+          "expanded": "false"
+        },
+        {
+          "text": "Docs",
+          "expanded": "false"
+        },
+        {
+          "text": "AI",
+          "expanded": "false"
+        },
+        {
+          "text": "Pricing",
+          "expanded": null
+        },
+        {
+          "text": "Log in",
+          "expanded": null
+        },
+        {
+          "text": "Get started",
+          "expanded": null
+        },
+        {
+          "text": "Node.js",
+          "expanded": null
+        },
+        {
+          "text": "Next.js",
+          "expanded": null
+        },
+        {
+          "text": "Remix",
+          "expanded": null
+        },
+        {
+          "text": "Nuxt",
+          "expanded": null
+        },
+        {
+          "text": "Express",
+          "expanded": null
+        },
+        {
+          "text": "Hono",
+          "expanded": null
+        },
+        {
+          "text": "Redwood",
+          "expanded": null
+        },
+        {
+          "text": "Bun",
+          "expanded": null
+        },
+        {
+          "text": "Astro",
+          "expanded": null
+        },
+        {
+          "text": "",
+          "expanded": null
+        }
+      ],
+      "footer": "View on GitHub\nDownload ZIP",
+      "textSample": "Features\nCompany\nEnterprise\nHelp\nDocs\nAI\nPricing\nLog in\nGet started\nEmail for\ndevelopers\n\nThe best way to reach humans instead of spam folders. Deliver transactional and marketing emails at scale.\n\nGet started\nSetup prompt\n\nCompanies of all sizes trust Resend to deliver their most important emails.\n\nExplore Enterprise\nIntegrate this afternoon\n\nA simple, elegant interface so you can start sending emails in minutes. It fits right into your code with SDKs for your favorite programming languages.\n\nNode.js\nServerless\nRuby\nPython\nPHP\nCLI\nGo\nRust\nJava\nElixir\n.NET\nREST\nSMTP\nNode.js\nNext.js\nRemix\nNuxt\nExpress\nHono\nRedwood\nBun\nAstro\n1import { Resend } from 'resend';\n2\n\n3const resend = new Resend('re_xxxxxxxxx');\n4\n\n5(async function() {\n6  const { data, error } = await resend.emails.send({\n7    from: 'onboarding@resend.dev',\n8    to: 'delivered@resend.dev',\n9    subject: 'Hello World',\n10    html: '<strong>it works!</strong>'\n11  });\n12\n\n13  if (error) {\n14    return console.log(error);\n15  }\n16\n\n17  console.log(data);\n18})();\nView on GitHub\nDownload ZIP\nFirst-class\ndeveloper experience\n\nWe are"
+    },
+    "images": [
+      "resend-hero-desktop.png",
+      "resend-footer-desktop.png"
+    ]
+  },
+  {
+    "id": "vercel",
+    "url": "https://vercel.com/",
+    "screenshot": true,
+    "fetchedAt": "2026-12-08T16:21:50.928Z",
+    "status": 200,
+    "finalUrl": "https://vercel.com/",
+    "bytes": 603894,
+    "title": "Agentic Infrastructure - Vercel",
+    "stylesheets": [
+      "/vc-ap-vercel-marketing/_next/static/immutable/chunks/0-ok91p7karaj.css",
+      "/vc-ap-vercel-marketing/_next/static/immutable/chunks/3eqwzhsa3sm_x.css",
+      "/vc-ap-vercel-marketing/_next/static/immutable/chunks/3u82rwmj_1n8p.css"
+    ],
+    "browserStatus": 200,
+    "browserUrl": "https://vercel.com/",
+    "dom": {
+      "title": "Agentic Infrastructure - Vercel",
+      "body": {
+        "tag": "BODY",
+        "color": "rgb(237, 237, 237)",
+        "background": "rgb(0, 0, 0)",
+        "font": "GeistSans, \"GeistSans Fallback\"",
+        "position": "relative",
+        "filter": "none"
+      },
+      "header": {
+        "tag": "HEADER",
+        "color": "rgb(237, 237, 237)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "GeistSans, \"GeistSans Fallback\"",
+        "position": "sticky",
+        "filter": "none"
+      },
+      "headings": [
+        "Agentic Infrastructure",
+        "Build agents on infrastructure that thinks like them",
+        "Ship apps that scale from zero to millions instantly",
+        "Host platforms that serve every customer",
+        "Recently shipped",
+        "Built by you, or your agents",
+        "Agent Stack",
+        "Core Platform",
+        "Security",
+        "Tools",
+        "Frameworks",
+        "SDKs",
+        "Build",
+        "Learn",
+        "Explore",
+        "Company",
+        "Legal & Trust",
+        "Social"
+      ],
+      "nav": [
+        {
+          "text": "",
+          "expanded": "false"
+        },
+        {
+          "text": "Copy Wordmark",
+          "expanded": null
+        },
+        {
+          "text": "Copy Logo",
+          "expanded": null
+        },
+        {
+          "text": "Download Brand Assets",
+          "expanded": null
+        },
+        {
+          "text": "Brand Guidelines",
+          "expanded": null
+        },
+        {
+          "text": "Products",
+          "expanded": "false"
+        },
+        {
+          "text": "AI SDK",
+          "expanded": null
+        },
+        {
+          "text": "AI Gateway",
+          "expanded": null
+        },
+        {
+          "text": "Sandbox",
+          "expanded": null
+        },
+        {
+          "text": "Passport",
+          "expanded": null
+        },
+        {
+          "text": "Connect",
+          "expanded": null
+        },
+        {
+          "text": "eve",
+          "expanded": null
+        },
+        {
+          "text": "Build and deploy",
+          "expanded": null
+        },
+        {
+          "text": "Vercel CI",
+          "expanded": null
+        },
+        {
+          "text": "Fluid Compute",
+          "expanded": null
+        },
+        {
+          "text": "Content Delivery",
+          "expanded": null
+        },
+        {
+          "text": "Observability",
+          "expanded": null
+        },
+        {
+          "text": "Workflows",
+          "expanded": null
+        },
+        {
+          "text": "Security",
+          "expanded": null
+        },
+        {
+          "text": "Next.js",
+          "expanded": null
+        },
+        {
+          "text": "Vercel Agent",
+          "expanded": null
+        },
+        {
+          "text": "Vercel Plugin",
+          "expanded": null
+        },
+        {
+          "text": "Open Source",
+          "expanded": null
+        },
+        {
+          "text": "Domains↗",
+          "expanded": null
+        },
+        {
+          "text": "v0↗",
+          "expanded": null
+        },
+        {
+          "text": "Resources",
+          "expanded": "false"
+        },
+        {
+          "text": "Docs",
+          "expanded": null
+        },
+        {
+          "text": "About",
+          "expanded": null
+        },
+        {
+          "text": "Blog",
+          "expanded": null
+        },
+        {
+          "text": "Changelog",
+          "expanded": null
+        },
+        {
+          "text": "Knowledge Base",
+          "expanded": null
+        },
+        {
+          "text": "AI Apps",
+          "expanded": null
+        },
+        {
+          "text": "Web Apps",
+          "expanded": null
+        },
+        {
+          "text": "Marketing Sites",
+          "expanded": null
+        },
+        {
+          "text": "Platforms",
+          "expanded": null
+        },
+        {
+          "text": "Commerce",
+          "expanded": null
+        },
+        {
+          "text": "Customers",
+          "expanded": null
+        },
+        {
+          "text": "Marketplace",
+          "expanded": null
+        },
+        {
+          "text": "Partner Finder",
+          "expanded": null
+        },
+        {
+          "text": "AWS",
+          "expanded": null
+        },
+        {
+          "text": "Community↗",
+          "expanded": null
+        },
+        {
+          "text": "Enterprise",
+          "expanded": null
+        },
+        {
+          "text": "Pricing",
+          "expanded": null
+        },
+        {
+          "text": "Get a Demo",
+          "expanded": null
+        },
+        {
+          "text": "Log In",
+          "expanded": null
+        },
+        {
+          "text": "Sign Up",
+          "expanded": null
+        },
+        {
+          "text": "Ask AI",
+          "expanded": null
+        },
+        {
+          "text": "Dashboard",
+          "expanded": null
+        },
+        {
+          "text": "",
+          "expanded": "false"
+        },
+        {
+          "text": "AI SDK",
+          "expanded": null
+        }
+      ],
+      "footer": "",
+      "textSample": "Skip to content\nProducts\nResources\nEnterprise\nPricing\nGet a Demo\nLog In\nSign Up\nDrop to deploy\nLoading\nAgentic Infrastructure\nDeploy now\nTalk to sales\nFor coding agents to deploy in their native language, with Vercel's API, CLI, MCP, and Skills.\nTo ship apps and agents in Sandboxed VMs, with durable backends, powered by 400+ models.\nAutomated by agents who autonomously investigate errors, plan fixes, and open PRs.\nBuild agents on infrastructure that thinks like them\n\nNotion powers millions of agent conversations daily on Vercel.\n\nFeatures\nDurable Orchestration\nSandboxed Environments\nAI Model Gateway\nFluid Compute\nShip apps that scale from zero to millions instantly\n\nZapier serves over 100 million monthly website visits on Vercel.\n\nFeatures\nGlobal Delivery\nDeployment Environments\nServerless Functions\nWeb Application Firewall"
+    },
+    "images": [
+      "vercel-hero-desktop.png",
+      "vercel-footer-desktop.png"
+    ]
+  },
+  {
+    "id": "linear",
+    "url": "https://linear.app/homepage",
+    "screenshot": false,
+    "fetchedAt": "2026-12-08T16:21:50.928Z",
+    "status": 200,
+    "finalUrl": "https://linear.app/homepage",
+    "bytes": 1267448,
+    "title": "Linear – The system for product development",
+    "stylesheets": [
+      "https://static.linear.app/web/_next/static/css/Tpxbzi3N.css",
+      "https://static.linear.app/web/_next/static/css/ChhNx6g1.css",
+      "https://static.linear.app/web/_next/static/css/pcGZUK31.css",
+      "https://static.linear.app/web/_next/static/css/mYgpGelO.css",
+      "https://static.linear.app/web/_next/static/css/CwQxFBtR.css",
+      "https://static.linear.app/web/_next/static/css/DqxuRpSZ.css",
+      "https://static.linear.app/web/_next/static/css/DM5BVKTu.css",
+      "https://static.linear.app/web/_next/static/css/Bl8l9ltc.css",
+      "https://static.linear.app/web/_next/static/css/C-dCEHFh.css",
+      "https://static.linear.app/web/_next/static/css/BEZjGLsi.css",
+      "https://static.linear.app/web/_next/static/css/B0UisQnY.css",
+      "https://static.linear.app/web/_next/static/css/3p32EmO1.css",
+      "https://static.linear.app/web/_next/static/css/Cj2HgZSq.css",
+      "https://static.linear.app/web/_next/static/css/Bu8ZjQBR.css",
+      "https://static.linear.app/web/_next/static/css/F-w9XF2F.css",
+      "https://static.linear.app/web/_next/static/css/D7fSgGbB.css",
+      "https://static.linear.app/web/_next/static/css/BUY_OmUN.css",
+      "https://static.linear.app/web/_next/static/css/C5eK_nNg.css",
+      "https://static.linear.app/web/_next/static/css/DbXWD_FZ.css",
+      "https://static.linear.app/web/_next/static/css/Blq4ZW3W.css",
+      "https://static.linear.app/web/_next/static/css/BENTb6HO.css",
+      "https://static.linear.app/web/_next/static/css/BawEoh5D.css",
+      "https://static.linear.app/web/_next/static/css/DklkrXO9.css",
+      "https://static.linear.app/web/_next/static/css/CAqKwV9o.css",
+      "https://static.linear.app/web/_next/static/css/CtZpBDKg.css",
+      "https://static.linear.app/web/_next/static/css/Cq28Yi48.css",
+      "https://static.linear.app/web/_next/static/css/CQYffBoh.css",
+      "https://static.linear.app/web/_next/static/css/JXM9UlwE.css",
+      "https://static.linear.app/web/_next/static/css/EYpw5060.css",
+      "https://static.linear.app/web/_next/static/css/Nx0e2Mc1.css",
+      "https://static.linear.app/web/_next/static/css/vfNSRYu7.css",
+      "https://static.linear.app/web/_next/static/css/DJj5QfDN.css",
+      "https://static.linear.app/web/_next/static/css/yd2-J_YX.css",
+      "https://static.linear.app/web/_next/static/css/B1AV-EHC.css",
+      "https://static.linear.app/web/_next/static/css/B0k_GW3U.css",
+      "https://static.linear.app/web/_next/static/css/CKbGNVib.css",
+      "https://static.linear.app/web/_next/static/css/DtAbY9u_.css",
+      "https://static.linear.app/web/_next/static/css/ekSA4PCN.css",
+      "https://static.linear.app/web/_next/static/css/B18TDZc7.css",
+      "https://static.linear.app/web/_next/static/css/CWXL7otR.css",
+      "https://static.linear.app/web/_next/static/css/CDNJI-Em.css",
+      "https://static.linear.app/web/_next/static/css/Cds8fjKR.css",
+      "https://static.linear.app/web/_next/static/css/qse-_SLP.css",
+      "https://static.linear.app/web/_next/static/css/CbcodEv9.css",
+      "https://static.linear.app/web/_next/static/css/DAb6YYB9.css",
+      "https://static.linear.app/web/_next/static/css/CXgJnZ6d.css"
+    ],
+    "browserStatus": 200,
+    "browserUrl": "https://linear.app/homepage",
+    "dom": {
+      "title": "Linear – The system for product development",
+      "body": {
+        "tag": "BODY",
+        "color": "rgb(247, 248, 248)",
+        "background": "rgb(8, 9, 10)",
+        "font": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+        "position": "static",
+        "filter": "none"
+      },
+      "header": {
+        "tag": "HEADER",
+        "color": "rgb(247, 248, 248)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+        "position": "fixed",
+        "filter": "blur(20px)"
+      },
+      "headings": [
+        "The product development system for teams and agentsThe product developmentsystem for teams and agentsThe product development system for teams and agents",
+        "Faster app launch",
+        "A new species of product tool. Purpose-built for modern teams with AI workflows at its core, Linear sets a new standard for planning and building products.",
+        "Intakeand integrations",
+        "Planningand monitoring",
+        "AI andautomations",
+        "Build, review,and ship",
+        "Changelog",
+        "Built for the future. Available today.",
+        "Product",
+        "Features",
+        "Company",
+        "Resources",
+        "Connect",
+        "Legal"
+      ],
+      "nav": [
+        {
+          "text": "",
+          "expanded": null
+        },
+        {
+          "text": "Product",
+          "expanded": "false"
+        },
+        {
+          "text": "Resources",
+          "expanded": "false"
+        },
+        {
+          "text": "Customers",
+          "expanded": null
+        },
+        {
+          "text": "Pricing",
+          "expanded": null
+        },
+        {
+          "text": "Now",
+          "expanded": null
+        },
+        {
+          "text": "Contact",
+          "expanded": null
+        },
+        {
+          "text": "Docs",
+          "expanded": null
+        },
+        {
+          "text": "Open app",
+          "expanded": null
+        },
+        {
+          "text": "Log in",
+          "expanded": null
+        },
+        {
+          "text": "Sign up",
+          "expanded": null
+        },
+        {
+          "text": "",
+          "expanded": "false"
+        },
+        {
+          "text": "Linear",
+          "expanded": "false"
+        },
+        {
+          "text": "",
+          "expanded": null
+        },
+        {
+          "text": "",
+          "expanded": null
+        },
+        {
+          "text": "Pulse",
+          "expanded": null
+        },
+        {
+          "text": "Inbox",
+          "expanded": null
+        },
+        {
+          "text": "My issues",
+          "expanded": null
+        },
+        {
+          "text": "Reviews",
+          "expanded": null
+        },
+        {
+          "text": "Workspace",
+          "expanded": null
+        },
+        {
+          "text": "Initiatives",
+          "expanded": null
+        },
+        {
+          "text": "Projects",
+          "expanded": null
+        },
+        {
+          "text": "More",
+          "expanded": null
+        },
+        {
+          "text": "Favorites",
+          "expanded": null
+        },
+        {
+          "text": "Faster app launch",
+          "expanded": null
+        },
+        {
+          "text": "Agent tasks",
+          "expanded": null
+        },
+        {
+          "text": "Agent Insights",
+          "expanded": null
+        },
+        {
+          "text": "UI Refresh",
+          "expanded": null
+        },
+        {
+          "text": "",
+          "expanded": null
+        },
+        {
+          "text": "",
+          "expanded": null
+        },
+        {
+          "text": "",
+          "expanded": null
+        },
+        {
+          "text": "",
+          "expanded": null
+        }
+      ],
+      "footer": "Product\nIntake\nPlan\nAI\nBuild\nPricing\nSecurity\nFeatures\nAsks\nAgents\nCloud Coding Agent\nCustomer Requests\nInsights\nMobile\nReviews\nIntegrations\nChangelog\nCompany\nAbout\nCustomers\nCareers\nNow\nMethod\nQuality\nBrand\nResources\nSwitch\nDownload\nDocumentation\nDevelopers\nEnterprise\nStartups\nStatus\nLegal\nConnect\nContact us\nCommunity\nX (Twitter)\nGitHub\nYouTube\nPrivacy\nTerms\nOther Policies\nDPA\nAUP",
+      "textSample": "Skip to content →\nProduct\nResources\nCustomers\nPricing\nNow\nContact\nLog in\nSign up\nThe product development\nsystem for teams and agents\nThe product development system for teams and agents\n\nPurpose-built for planning and building products. Designed for the AI era.\n\nNew\nDocuments →\nLinear\nPulse\nInbox\nMy issues\nReviews\nWorkspace\nInitiatives\nProjects\nMore\nFavorites\nFaster app launch\nAgent tasks\nAgent Insights\nUI Refresh\nDRV-8852\nFaster app launch\n1 / 84\nFaster app launch\n\nRender UI before vehicle_state sync when minimum required state is present, instead of blocking on full refresh during iOS startup.\n\nActivity\nLinear created the issue via Slack on behalf of Karri\n·\n2min ago\nTriage Intelligence added the labels Performance and iOS\n·\n2min ago\nkarri\n·\n4 min ago\nRight now we show a spinner forever, which makes it look like the car disappeared...\njori\n·\njust now\n@Linear can you take a stab at this?\nLinear\nconnected by Jori\n·\n2 min ago\nChanged 2 files\nDraft PR awaiting your review\n·\n2 min ago\nLinear moved from Todo to In Progress\n·\njust now\nReviews\nRevert\nProperties\nIn Progress\nMedium\nKarri\nLine"
+    }
+  },
+  {
+    "id": "raycast",
+    "url": "https://www.raycast.com/",
+    "screenshot": false,
+    "fetchedAt": "2026-12-08T16:21:50.929Z",
+    "status": 200,
+    "finalUrl": "https://www.raycast.com/",
+    "bytes": 351906,
+    "title": "Raycast - Your shortcut to everything",
+    "stylesheets": [
+      "/_next/static/immutable/chunks/37ew-0m15gnay.css",
+      "/_next/static/immutable/chunks/0eddkou7tkl5y.css",
+      "/_next/static/immutable/chunks/1on-pgyy3m1qf.css",
+      "/_next/static/immutable/chunks/201sqk8d_h0n3.css"
+    ],
+    "browserStatus": 200,
+    "browserUrl": "https://www.raycast.com/",
+    "dom": {
+      "title": "Raycast - Your shortcut to everything",
+      "body": {
+        "tag": "BODY",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(7, 8, 10)",
+        "font": "Inter, \"Inter Fallback\", sans-serif",
+        "position": "relative",
+        "filter": "none"
+      },
+      "header": null,
+      "headings": [
+        "Your shortcut to everything.",
+        "Take shortcuts, not detours.",
+        "It’s not about saving time.",
+        "There’s an extension for that.",
+        "Plus thousands more...",
+        "Meet your new virtual assistant",
+        "AI Chat",
+        "Quick AI",
+        "AI Extensions",
+        "Built for professionals like you.",
+        "Don't repeat yourself.",
+        "Meeting notes",
+        "Task list",
+        "Stay in the loop.",
+        "Build the perfect tools.",
+        "Take the short way."
+      ],
+      "nav": [],
+      "textSample": "Store\nPro\nAI\niOS\nWindows\nTeams\nEnterprise\nBlog\nPricing\nLog in\nDownload\nYour shortcut to everything.\n\nA collection of powerful productivity tools all within an extendable launcher. Fast, ergonomic and reliable.\n\nDownload for Windows\n\nWindows 10+ (x64 or ARM64)\n\nInstall via WinGet\nIntroducing Raycast MCP\nTake shortcuts, not detours.\n\nOne interface, everything you need.\n\nType to filter entries…\nAll Types\nToday\nImage (977×418)\n#FF6363\n#59D499\n#56C2FF\n#FFC531\nhttps://raycast.com\nhttps://github.com/raycast/extensions\nThe first Macintosh computer was introduced\nhello@raycast.com\nTwo Mangos (640×427)\nmagic.png (640×360)\nImage (842×420)\n#FF6363\n\nInformation\n\nSource\nVisual Studio Code\nType\nColor\nCopied\nToday at 13:35\nClipboard History\nCopy to Clipboard\nActions\nCtrl\nK\nClipboard History\nRemember Everything. Stop playing Clipboard ping pong - with Clipboard History you’ll never forget anything.\nIt’s not about saving time.\n\nIt’s about feeling like you’re never wasting it.\n\nDownload\nesc\nF1\nF2\nF3\nF4\nF5\nF6\nF7\nF8\nF9\nF10\nF11\nF12\n±\n§\n!\n1\n@\n2\n#\n3\n$\n4\n%\n5\n^\n6\n&\n7\n*\n8\n(\n9\n)\n0\n_\n-\n+\n=\ndelete\nFast. Think in "
+    }
+  },
+  {
+    "id": "framer",
+    "url": "https://www.framer.com/",
+    "screenshot": false,
+    "fetchedAt": "2026-12-08T16:21:50.930Z",
+    "status": 200,
+    "finalUrl": "https://www.framer.com/",
+    "bytes": 1843162,
+    "title": "Framer: Free website builder and AI design agent",
+    "stylesheets": [],
+    "browserStatus": 200,
+    "browserUrl": "https://www.framer.com/",
+    "dom": {
+      "title": "Framer: Free website builder and AI design agent",
+      "body": {
+        "tag": "BODY",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgb(0, 0, 0)",
+        "font": "sans-serif",
+        "position": "static",
+        "filter": "none"
+      },
+      "header": {
+        "tag": "HEADER",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "sans-serif",
+        "position": "relative",
+        "filter": "none"
+      },
+      "headings": [
+        "Framer is the pro website builder with a world-class design agent",
+        "The website builder for shipping standout sites",
+        "Start with the agent",
+        "Refine on the canvas",
+        "Publish complete sites instantly",
+        "Build your website together with agents",
+        "Design with an agent",
+        "Run your CMS with an agent",
+        "Code with an agent",
+        "Not just vibes, a full platform",
+        "Performance",
+        "CMS",
+        "SEO",
+        "Collaboration",
+        "Localization",
+        "Hosting",
+        "Security",
+        "Analytics",
+        "A/B Testing",
+        "Shipped with Framer",
+        "Trusted by teams shipping big sites",
+        "Explore the marketplace",
+        "Your next idea starts here"
+      ],
+      "nav": [
+        {
+          "text": "Framer",
+          "expanded": null
+        },
+        {
+          "text": "Platform",
+          "expanded": null
+        },
+        {
+          "text": "Solutions",
+          "expanded": null
+        },
+        {
+          "text": "Resources",
+          "expanded": null
+        },
+        {
+          "text": "Enterprise",
+          "expanded": null
+        },
+        {
+          "text": "Pricing",
+          "expanded": null
+        },
+        {
+          "text": "Log in",
+          "expanded": null
+        },
+        {
+          "text": "Sign up",
+          "expanded": null
+        },
+        {
+          "text": "Copy logo SVG",
+          "expanded": null
+        },
+        {
+          "text": "Brand guidelines",
+          "expanded": null
+        },
+        {
+          "text": "Get started for free",
+          "expanded": null
+        },
+        {
+          "text": "Connect with",
+          "expanded": null
+        },
+        {
+          "text": "New:Workspace Skills",
+          "expanded": null
+        },
+        {
+          "text": "Start with agents",
+          "expanded": null
+        },
+        {
+          "text": "See Framer sites",
+          "expanded": null
+        },
+        {
+          "text": "Read stories",
+          "expanded": null
+        },
+        {
+          "text": "Browse the marketplace",
+          "expanded": null
+        }
+      ],
+      "footer": "Product\n\nAI\n\nAgents\n\nMCP\n\nNEW\n\nAutomations\n\nNEW\n\nConnectors\n\nNEW\n\nSlack Agent\n\nNEW\n\nDesign\n\nCollaborate\n\nCMS\n\nHosting\n\nPerformance\n\nAnalytics\n\nSEO\n\nSkills\n\nNEW\n\nConvert\n\nPublish\n\nUpdates\n\nMarketplace\n\nTemplates\n\nComponents\n\nVectors\n\nPlugins\n\nGallery\n\nHire Experts\n\nBusiness\n\nSwitch\n\nNEW\n\nEnterprise\n\nAgencies\n\nStartups\n\nPricing\n\nResources\n\nAcademy\n\nDesktop App\n\nDevelopers\n\nAffiliates\n\nExperts\n\nNEW\n\nGuides\n\nBlog\n\nNewsletter\n\nStories\n\nSkills Index\n\nNEW\n\nStudents\n\nAmbassadors\n\nHelp Articles\n\nMeetups\n\nContact\n\nSolutions\n\nDesigners\n\nAgencies\n\nMarketers\n\nGrowth\n\nBuilders\n\nEngineers\n\nSite Teams\n\nFounders\n\nAI website builder\n\nAI design agent\n\nPro sites\n\nLanding pages\n\nPortfolio maker\n\nUI/UX design\n\nFigma to HTML\n\nNo-code\n\nCompare\n\nWebflow\n\nFigma\n\nWix\n\nSquarespace\n\nWordPress\n\nReadymag\n\nCeros\n\nUnbounce\n\nLovable\n\nClaude Code\n\nChatGPT\n\nCodex\n\nContentful\n\nSanity\n\nAEM\n\nReplit\n\nAstro\n\nv0\n\nCompany\n\nAbout\n\nNEW\n\nCareers\n\nSecurity\n\nBrand\n\nAbuse\n\nLegal\n\nTrust\n\nBy Framer\n\nMerch\n\nKeyboard\n\nStack Score\n\nFree domains\n\nCanvasBench\n\nState of Sites\n\nAEO scanner\n\nLink Preview\n\nSelect Language\nEnglish\nEnglish\n\nCCPA\n\nChecking status\n\nFramer",
+      "textSample": "Framer\n\nPlatform\n\nSolutions\n\nResources\n\nEnterprise\n\nPricing\n\nLog in\n\nSign up\n\nCopy logo SVG\n\nBrand guidelines\n\nFramer is the pro website builder with a world-class design agent\n\nBuild your website with agents and make it your own on an editable design canvas. \n\nGet started for free\n\nConnect with\n\nNew:\n\nWorkspace Skills\n\n0:36\n\nMeet our customers\n\nThe website builder for shipping standout sites\n\nCanvas\n\nHaus studio\n\n·\n\nmain\n\n12\n\nInvite\n\nPublish\n\nPages\n\nLayers\n\nAssets\n\nSearch…\n\nPages\n\nHome\n\n/work\n\nWork Pages\n\n/services\n\n/about\n\n/contact\n\n/news\n\n/legal\n\n/privacy\n\n/terms\n\nDesktop\n\n1200\n\nAgent\n\nStyle\n\nNew chat\n\nAdd a 3D image ticker to the hero section and write a short introduction about Haus studio.\n\nGPT 6.1 Sol\n\nStart with the agent\n\nDescribe what you need, and the design agent builds layouts, sections, and advanced components in seconds.\n\nRefine on the canvas\n\nEverything stays editable. Adjust type, components, breakpoints, and effects until it feels like yours.\n\nPublish complete sites instantly\n\nHosting, CMS, analytics, SEO, and AEO are already there, so you can go live without a sepa"
+    }
+  },
+  {
+    "id": "spline",
+    "url": "https://spline.design/",
+    "screenshot": false,
+    "fetchedAt": "2026-12-08T16:21:50.930Z",
+    "status": 200,
+    "finalUrl": "https://spline.design/",
+    "bytes": 141740,
+    "title": "Spline - Free 3D Design Tool in Your Browser",
+    "stylesheets": [
+      "/_next/static/immutable/chunks/2gkvirph9l50q.css",
+      "/_next/static/immutable/chunks/3vy5whib3nv17.css",
+      "/_next/static/immutable/chunks/2po-9-utv-eyp.css",
+      "/_next/static/immutable/chunks/3fedgslvr1id4.css"
+    ],
+    "browserStatus": 200,
+    "browserUrl": "https://spline.design/",
+    "dom": {
+      "title": "Spline - Free 3D Design Tool in Your Browser",
+      "body": {
+        "tag": "BODY",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(0, 0, 0)",
+        "font": "\"Spline Sans\", system-ui, -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "position": "static",
+        "filter": "none"
+      },
+      "header": {
+        "tag": "HEADER",
+        "color": "rgb(238, 238, 238)",
+        "background": "color(srgb 0 0 0 / 0.82)",
+        "font": "Geist, \"Geist Fallback\", \"Helvetica Neue\", Arial, sans-serif",
+        "position": "sticky",
+        "filter": "blur(12px)"
+      },
+      "headings": [
+        "The 3D design tool foryour team and agents",
+        "From prompt to production in one file",
+        "Your agent",
+        "Spline MCP",
+        "The editor",
+        "Everywhere",
+        "Where ideas becomeproduction-ready experiences",
+        "Mars Rover",
+        "Everything you need for 3D design",
+        "Agents build. Designers refine.",
+        "One scene. Web, Apple and Android.",
+        "WebWebGPU · WebGL",
+        "AppleMetal",
+        "AndroidVulkan",
+        "Why teams build with Spline",
+        "Start building in 3D"
+      ],
+      "nav": [
+        {
+          "text": "Spline",
+          "expanded": null
+        },
+        {
+          "text": "Products",
+          "expanded": "false"
+        },
+        {
+          "text": "Resources",
+          "expanded": "false"
+        },
+        {
+          "text": "Customers",
+          "expanded": null
+        },
+        {
+          "text": "Enterprise",
+          "expanded": null
+        },
+        {
+          "text": "Pricing",
+          "expanded": null
+        },
+        {
+          "text": "Talk to sales",
+          "expanded": null
+        },
+        {
+          "text": "Get started",
+          "expanded": null
+        },
+        {
+          "text": "",
+          "expanded": "false"
+        }
+      ],
+      "footer": "Spline\n\nThe 3D and 2D editor for teams and their agents. Ship to the web, iOS and Android.\n\nASK AI ABOUT SPLINE\nEnglish\nPRODUCTS\n3D Editor\nHana\nOmma\nAI 3D Generation\nSpline MCP\nSpline Arena\nPricing\nEnterprise\nRUNTIMES\nWeb\niOS\nAndroid\nAPPS\nDownload\nSpline Mirror\nDownload Spline Mirror\nLEARN\nDocs\nAcademy\nSpline API\nSolutions\nShowcase\nCompare\nCOMMUNITY\nSpline Community\nBlog\nChangelog\nEducation\nContra\nAffiliate\nCOMPANY\nCustomers\nCareers\nSecurity\nLEGAL\nTerms & Conditions\nPrivacy\nCONTACT\nhelp@spline.design\njobs@spline.design\n© 2026 - Spline, Inc.",
+      "textSample": "NEW SUBSCRIBER OFFER\n50% off your first 3 months on monthly plans, or 50% off your first year on yearly plans.\nSpline\nProducts\nResources\nCustomers\nEnterprise\nPricing\nTalk to sales\nGet started\nNew\nSpline Arena\nThe \n3D design\n tool for\nyour team\n and agents\n\nFree, in your browser. Create interactive 3D for your websites and apps with AI.\n\nGet started for free\nSet up agent\nlaunch-hero\nAgent\nObjects\nAssets\nv12\nBuild a minimalist city\nPlanning the blocks…\nType or use / for commands\nHigh\nPreview\nEdit\nCode\nA\nM\nY\nShare\nExport\nA\nAgent is editing\nPersonal Camera\nPosition\nX\n0\nY\n0\nZ\n0\nScale\nX\n1\nY\n1\nZ\n1\nRotation\nX\n-22\nY\n20\nZ\n0\nStates\nBase State\nGrown\nEvents\nStart\nScroll\nMaterial\n100\nLighting\n100\nColor\nF2C879\n100\nGradient\n60\nFresnel\n80\nHOW IT WORKS\nFrom prompt to production in one file\nPlanning the scene\n01 · PROMPT\nYour agent\n\nClaude, ChatGPT, Cursor, Codex, or one you built. Anything that speaks MCP.\n\n02 · CONNECT\nSpline MCP\n\nTools to read the scene, write to it, frame a view and look at the result. Read the setup guide.\n\nAgent\nAna\n03 · BUILD\nThe editor\n\nEvery change lands as an operation in a l"
+    }
+  },
+  {
+    "id": "rive",
+    "url": "https://rive.app/",
+    "screenshot": false,
+    "fetchedAt": "2026-12-08T16:21:50.931Z",
+    "status": 200,
+    "finalUrl": "https://rive.app/",
+    "bytes": 819391,
+    "title": "Rive: agent-native 2D and 3D engine for games, apps, and UI",
+    "stylesheets": [],
+    "browserStatus": 200,
+    "browserUrl": "https://rive.app/",
+    "dom": {
+      "title": "Rive: agent-native 2D and 3D engine for games, apps, and UI",
+      "body": {
+        "tag": "BODY",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgb(0, 0, 0)",
+        "font": "sans-serif",
+        "position": "static",
+        "filter": "none"
+      },
+      "header": null,
+      "headings": [
+        "Build games, apps, and interactive UI",
+        "Play. Make. Earn royalties.",
+        "Direct your agent. Then shape it by hand.",
+        "Start with a prompt",
+        "Watch it build",
+        "Give notes",
+        "Shape it by hand",
+        "Ship it anywhere",
+        "Pro tools to draw, rig, and animate",
+        "Rigging",
+        "State Machine",
+        "Data Binding",
+        "Graph Editor",
+        "Timeline",
+        "Layouts",
+        "Text",
+        "Text Input",
+        "Gamepad",
+        "Semantics (Accessibility)",
+        "Scrolling Lists",
+        "GPU Canvas",
+        "Localization",
+        "Scripting",
+        "Components",
+        "Joysticks",
+        "N-Slicing",
+        "Vector Feathering",
+        "Text Follow Path",
+        "Brush Tools",
+        "Libraries",
+        "Audio Events",
+        "Flash Import"
+      ],
+      "nav": [
+        {
+          "text": "Products",
+          "expanded": "false"
+        },
+        {
+          "text": "Use Cases",
+          "expanded": "false"
+        },
+        {
+          "text": "Resources",
+          "expanded": "false"
+        },
+        {
+          "text": "Pricing",
+          "expanded": null
+        },
+        {
+          "text": "Downloads",
+          "expanded": null
+        },
+        {
+          "text": "Rive RealmNew",
+          "expanded": null
+        },
+        {
+          "text": "01Start with a prompt",
+          "expanded": null
+        },
+        {
+          "text": "02Watch it build",
+          "expanded": null
+        },
+        {
+          "text": "03Give notes",
+          "expanded": null
+        },
+        {
+          "text": "04Shape it by hand",
+          "expanded": null
+        },
+        {
+          "text": "05Ship it anywhere",
+          "expanded": null
+        }
+      ],
+      "footer": "PRODUCT\n\nEditor\n\nCLI\n\nRuntimes\n\nRenderer\n\nGame Engine\n\nDownloads\n\nPricing\n\nChangelog\n\nCOMMUNITY\n\nMarketplace\n\nRive Realm\n\nCommunity\n\nBug Reports\n\nSupport\n\nVoyager Support\n\nFeature Requests\n\nDiscord\n\nExperts\n\nLEARN\n\nDocumentation\n\nBlog\n\nFeatures\n\nRive vs HTML\n\nRive vs Lottie\n\nRive vs After Effects\n\nRive vs Animate\n\nRive vs Spine\n\nFigma to Rive\n\nThe .riv Format\n\nllms.txt\n\nCOMPANY\n\nCareers\n\nEnterprise\n\nPress\n\nNewsletter\n\nContact\n\nMerch\n\nTerms\n\nPrivacy\n\nData Protection Addendum\n\nYour Privacy Choices\n\nUSE CASES\n\nAll Use Cases\n\nGames\n\nGame UI\n\nCharacters\n\nApps\n\nWebsites\n\nProduct Design\n\nVehicles\n\nBroadcast\n\nFilm & TV\n\nCASE STUDIES\n\nRive x Spotify\n\nRive x LinkedIn\n\nRive x Duolingo\n\nRive x Figma\n\nRive x Intercom\n\nRive x Pocketwatch\n\nAll Case Studies\n\nRive is an agent-native 2D and 3D engine for games, apps, and interactive UI. Build with your coding agent through the Rive CLI, or by hand with professional design and animation tools in the Rive Editor. Use Rive as your whole engine, or add it to the products you already have. Open-source runtimes, no royalties or runtime fees.\n\n© Rive, Inc. All rights reserved.\n\nAll trademarks, logos, and brand names are the property of their respective owners.",
+      "textSample": "PRODUCTS\nUSE CASES\nRESOURCES\nPRICING\nDOWNLOADS\nRIVE REALM\nNEW\nDOCS\nGET STARTED\n\nAGENT SPEED. AR6TTG >FCJ461H\n\nBUILD GAMES, APPS, AND INTERACTIVE UI\n\nMake the whole thing in Rive, or add Rive to the products you already have. Build with your coding agent, by hand in the Rive Editor, or both.\n\nSTART BUILDING FREE\nHave a coding agent? Copy a starter prompt\nCHK1 A=UZVVUV TO QZC >J<QS 94#NOGCJ2\nPS5\nXBOX\nSWITCH\nJ6 * /S  IK9 BVGP*YU\n/>YG <L*7\nBuilt with the Rive CLI. 3D and vector graphics in one scene.\nWU=4 SL\nWeb, iOS, Android, desktop, consoles\nLEK <NTN5\nGames, Game UI\nPLAY IT LIVE\nGET SOURCE\n\nRIVE REALM\n\nPLAY. MAKE. EARN ROYALTIES.\n\nThe Rive Realm completes the loop for Rive creators. Build with the Rive CLI and Rive Editor, then publish to the Rive Realm, where your work is free to play and you earn royalties by how much it’s played, the way artists do on music streaming platforms. Learn about monetization.\n\nPLAY NOW\n\nPUBLISH YOURS\n\nREALM BUSTER\nby Jerry Liu\nPLAY\nDEAD END DRIVE\nby Guido Rosso\nPLAY\nGHOUL TABLE\nby Ashley Best\nPLAY\nBAKUON RUSH\nby Jerry Liu\nPLAY\nAMOR AMOR\nby JcToon\nPLAY\nGE"
+    }
+  },
+  {
+    "id": "pinterest",
+    "url": "https://www.pinterest.com/search/pins/?q=dark%20green%20website%20design",
+    "screenshot": false,
+    "fetchedAt": "2026-12-08T16:21:50.932Z",
+    "status": 200,
+    "finalUrl": "https://www.pinterest.com/search/pins/?q=dark%20green%20website%20design",
+    "bytes": 1368065,
+    "title": "Pinterest",
+    "stylesheets": [
+      "https://s.pinimg.com/webapp/www/_client-8bbcc8c9f9ebf454.css",
+      "https://s.pinimg.com/webapp/UnauthPageWrapperHeader-83841efe270f5f6d.css"
+    ],
+    "browserStatus": 200,
+    "browserUrl": "https://br.pinterest.com/search/pins/?q=dark%20green%20website%20design",
+    "dom": {
+      "title": "Pinterest - Brasil",
+      "body": {
+        "tag": "BODY",
+        "color": "rgb(33, 25, 34)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "\"Pin Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen-Sans, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", Helvetica, \"ヒラギノ角ゴ Pro W3\", メイリオ, Meiryo, \"ＭＳ Ｐゴシック\", Arial, sans-serif",
+        "position": "relative",
+        "filter": "none"
+      },
+      "header": {
+        "tag": "HEADER",
+        "color": "rgb(33, 25, 34)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "\"Pin Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen-Sans, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", Helvetica, \"ヒラギノ角ゴ Pro W3\", メイリオ, Meiryo, \"ＭＳ Ｐゴシック\", Arial, sans-serif",
+        "position": "static",
+        "filter": "none"
+      },
+      "headings": [
+        "Pesquisar",
+        "Filtros",
+        "Você não entrou na conta",
+        "Que bom ter você no Pinterest"
+      ],
+      "nav": [
+        {
+          "text": "Pular para o conteúdo",
+          "expanded": null
+        },
+        {
+          "text": "",
+          "expanded": null
+        },
+        {
+          "text": "Explorar",
+          "expanded": null
+        },
+        {
+          "text": "",
+          "expanded": null
+        },
+        {
+          "text": "Entrar",
+          "expanded": null
+        },
+        {
+          "text": "Criar conta",
+          "expanded": null
+        },
+        {
+          "text": "",
+          "expanded": null
+        }
+      ],
+      "textSample": "Pular para o conteúdo\nExplorar\nEntrar\nCriar conta\nPesquisar\nMenos IA\nInspiration\nJewelry\nGold\nTheme\nLuxury\nBeige\nBlack\nBlue and\nWhite\nVocê não entrou na conta\nEntre para ter a melhor experiência\nContinuar com o email\nContinuar com o Google\nAo continuar, você concorda com os Termos de Serviço do Pinterest e confirma que leu nossa Política de Privacidade. Aviso na coleta de informações.\nQue bom ter você no Pinterest\nFaça login para descobrir mais ideias só para você\nE-mail\nSenha\nEsqueceu a senha?\nEntrar\nOU\nContinuar com o Google\nContinuar com código QR\nVocê é novo no Pinterest? Cadastre-se gratuitamente\nTermos de Serviço · Política de Privacidade · Aviso na coleta de informações"
+    }
+  },
+  {
+    "id": "behance",
+    "url": "https://www.behance.net/gallery/243119481/Aether-Luxury-Fintech-Web-Design-UI-Concept",
+    "screenshot": false,
+    "fetchedAt": "2026-12-08T16:21:50.932Z",
+    "status": 403,
+    "finalUrl": "https://www.behance.net/gallery/243119481/Aether-Luxury-Fintech-Web-Design-UI-Concept",
+    "bytes": 453,
+    "stylesheets": [],
+    "browserError": "page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://www.behance.net/gallery/243119481/Aether-Luxury-Fintech-Web-Design-UI-Concept\nCall log:\n\u001b[2m  - navigating to \"https://www.behance.net/gallery/243119481/Aether-Luxury-Fintech-Web-Design-UI-Concept\", waiting until \"domcontentloaded\"\u001b[22m\n"
+  },
+  {
+    "id": "dribbble",
+    "url": "https://dribbble.com/tags/dark_saas",
+    "screenshot": false,
+    "fetchedAt": "2026-12-08T16:21:50.933Z",
+    "status": 202,
+    "finalUrl": "https://dribbble.com/tags/dark_saas",
+    "bytes": 0,
+    "stylesheets": [],
+    "browserStatus": 202,
+    "browserUrl": "https://dribbble.com/tags/dark_saas",
+    "browserError": "page.evaluate: TypeError: Cannot read properties of null (reading 'innerText')\n    at eval (eval at evaluate (:370:30), <anonymous>:3:504)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+    "id": "awwwards",
+    "url": "https://www.awwwards.com/websites/dark/",
+    "screenshot": false,
+    "fetchedAt": "2026-12-08T16:21:50.933Z",
+    "status": 200,
+    "finalUrl": "https://www.awwwards.com/websites/dark/",
+    "bytes": 393103,
+    "title": "Awwwards Nominees",
+    "stylesheets": [],
+    "browserStatus": 200,
+    "browserUrl": "https://www.awwwards.com/websites/dark/",
+    "dom": {
+      "title": "Awwwards Nominees",
+      "body": {
+        "tag": "BODY",
+        "color": "rgb(34, 34, 34)",
+        "background": "rgb(248, 248, 248)",
+        "font": "\"Inter Tight\"",
+        "position": "static",
+        "filter": "none"
+      },
+      "header": {
+        "tag": "HEADER",
+        "color": "rgb(34, 34, 34)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "\"Inter Tight\"",
+        "position": "relative",
+        "filter": "none"
+      },
+      "headings": [
+        "Sukumar Swain",
+        "Create Designs",
+        "Studio K95",
+        "27b",
+        "Izhak",
+        "Handmade Digital",
+        "TRIARE",
+        "john-bisnar",
+        "Shakuro",
+        "UPQODE",
+        "Monks",
+        "Active Theory",
+        "Monks",
+        "ALK",
+        "voskhod.digital",
+        "Switch United",
+        "LIN3S"
+      ],
+      "nav": [
+        {
+          "text": "",
+          "expanded": null
+        },
+        {
+          "text": "Honor Mentions",
+          "expanded": null
+        },
+        {
+          "text": "Nominees",
+          "expanded": null
+        },
+        {
+          "text": "Sites of the Day",
+          "expanded": null
+        },
+        {
+          "text": "Sites of the Month",
+          "expanded": null
+        },
+        {
+          "text": "Sites of the Year",
+          "expanded": null
+        },
+        {
+          "text": "Honors\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tNew",
+          "expanded": null
+        },
+        {
+          "text": "Most Awarded Profiles",
+          "expanded": null
+        },
+        {
+          "text": "Jury 2026",
+          "expanded": null
+        },
+        {
+          "text": "Annual Awards",
+          "expanded": null
+        },
+        {
+          "text": "Portfolio Websites",
+          "expanded": null
+        },
+        {
+          "text": "Free fonts",
+          "expanded": null
+        },
+        {
+          "text": "Animated websites",
+          "expanded": null
+        },
+        {
+          "text": "Sites of the Day",
+          "expanded": null
+        },
+        {
+          "text": "Scrolling",
+          "expanded": null
+        },
+        {
+          "text": "One page design",
+          "expanded": null
+        },
+        {
+          "text": "UI design",
+          "expanded": null
+        },
+        {
+          "text": "E-commerce layouts",
+          "expanded": null
+        },
+        {
+          "text": "Architecture websites",
+          "expanded": null
+        },
+        {
+          "text": "Photography websites",
+          "expanded": null
+        },
+        {
+          "text": "E-commerce",
+          "expanded": null
+        },
+        {
+          "text": "Architecture",
+          "expanded": null
+        },
+        {
+          "text": "Restaurant & Hotel",
+          "expanded": null
+        },
+        {
+          "text": "Design Agencies",
+          "expanded": null
+        },
+        {
+          "text": "Business & Corporate",
+          "expanded": null
+        },
+        {
+          "text": "Fashion",
+          "expanded": null
+        },
+        {
+          "text": "Mobile & Apps",
+          "expanded": null
+        },
+        {
+          "text": "Interaction Design",
+          "expanded": null
+        },
+        {
+          "text": "Illustration",
+          "expanded": null
+        },
+        {
+          "text": "Header Design",
+          "expanded": null
+        },
+        {
+          "text": "CSS animations",
+          "expanded": null
+        },
+        {
+          "text": "Wordpress",
+          "expanded": null
+        },
+        {
+          "text": "Shopify",
+          "expanded": null
+        },
+        {
+          "text": "WebGL sites",
+          "expanded": null
+        },
+        {
+          "text": "React Websites",
+          "expanded": null
+        },
+        {
+          "text": "3D websites",
+          "expanded": null
+        },
+        {
+          "text": "Figma",
+          "expanded": null
+        },
+        {
+          "text": "Gsap",
+          "expanded": null
+        },
+        {
+          "text": "Framer",
+          "expanded": null
+        },
+        {
+          "text": "Webflow",
+          "expanded": null
+        },
+        {
+          "text": "Collections",
+          "expanded": null
+        },
+        {
+          "text": "Library",
+          "expanded": null
+        },
+        {
+          "text": "Directory",
+          "expanded": null
+        },
+        {
+          "text": "Academy\n\t\t\t\t\t\t\t\t\tNew",
+          "expanded": null
+        },
+        {
+          "text": "Jobs",
+          "expanded": null
+        },
+        {
+          "text": "Market",
+          "expanded": null
+        },
+        {
+          "text": "",
+          "expanded": null
+        },
+        {
+          "text": "",
+          "expanded": null
+        },
+        {
+          "text": "",
+          "expanded": null
+        },
+        {
+          "text": "",
+          "expanded": null
+        }
+      ],
+      "footer": "Websites\nCollections\nElements\nAcademy\nJobs\nMarket\nDirectory\nConferences\nBlog\nFAQs\nAbout Us\nContact Us\nCookies Policy\nCookie Settings\nLegal Terms\nPrivacy Policy\nConnect:\nInstagram\nLinkedIn\nTwitter\nFacebook\nYouTube\nTikTok\nPinterest",
+      "textSample": "The Creative Pass  Watch all courses for just $12/month\nThe Creative Pass  Watch all courses for just $12/month\nThe Creative Pass  Watch all courses for just $12/month\nThe Creative Pass  Watch all courses for just $12/month\nThe Creative Pass  Watch all courses for just $12/month\nThe Creative Pass  Watch all courses for just $12/month\nThe Creative Pass  Watch all courses for just $12/month\nThe Creative Pass  Watch all courses for just $12/month\nThe Creative Pass  Watch all courses for just $12/month\nThe Creative Pass  Watch all courses for just $12/month\nThe Creative Pass  Watch all courses for just $12/month\nExplore\nDirectory\nAcademy\nNew\nJobs\nMarket\nLog in\nSign Up\nBe Pro\nSubmit Website\nAwards\nCategory\nTag\nTechnology\nCountry\nFont\nColor\n1\nReset filters\nSukumar Swain\nCreate Designs PRO\nHM\nStudio K95\nHM\nPROMOTED\n27b\nHM\nIzhak PRO\nHM\nHandmade Digital\nHM\nTRIARE PRO\nHM\njohn-bisnar\nShakuro PRO\nHM\nUPQODE INT\nMonks PRO\nDEV\nSOTD\nActive Theory PRO\nDEV\nSOTD\nMonks PRO\nDEV\nSOTY\nALK\nHM\nvoskhod.digital\nDEV\nSOTD\nSwitch United\nHM\nLIN3S\n\nWebsites\nCollections\nElements\nAcademy\nJobs\nMarket\nDirectory\nConfere"
+    }
+  }
+]

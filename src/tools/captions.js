@@ -5,7 +5,7 @@
 // ============================================================
 import { slug } from '../lib/canvas.js';
 import { processVideo, probeVideo, showVideoResult, parseCaptions, audioToWav, fmtBytes } from '../lib/video.js';
-import { bindDrop, checkVideo, fileLine, outName } from '../lib/vtool.js';
+import { bindDrop, checkVideo, fileLine, outName, VIDEO_INPUT_HINT } from '../lib/vtool.js';
 
 const WHISPER_URL = import.meta.env.VITE_WHISPER_URL || '';
 
@@ -13,15 +13,15 @@ export function initCaptions(root, { toast }) {
   root.innerHTML = `
   <section class="card gated">
     <h2>Legendas <span class="badge-pro">PRO</span></h2>
-    <p class="sub">Cola um SRT (ou deixa a gente transcrever) e a legenda queima no vídeo — letra grande com fundo, posição certa pra retenção.</p>
+    <p class="sub">Vídeo + SRT colado ou importado → legendas queimadas localmente → MP4 ou WebM conforme o navegador. SRT local disponível sempre; transcrição automática somente com serviço Whisper configurado.</p>
     <div class="drop" id="cp-drop">🎬 <b>Arraste o vídeo aqui</b> ou clique para escolher<input type="file" id="cp-input" accept="video/*" hidden>
-      <small>MP4/MOV/WebM · 33 MB máx · 180 s máx</small></div>
+      <small>${VIDEO_INPUT_HINT}</small></div>
     <div id="cp-info"></div>
     <div id="cp-whisperrow" class="row" style="margin-top:12px" ${WHISPER_URL ? '' : 'hidden'}>
       <button class="btn" id="cp-ws">🎙 Transcrever áudio (Whisper)</button>
-      <span class="fdet">gera as legendas sozinhas a partir da fala</span>
+      <span class="fdet">Envia o áudio extraído ao serviço Whisper configurado. Só prossiga se concordar com esse envio.</span>
     </div>
-    ${WHISPER_URL ? '' : '<p class="note" style="margin-top:10px">Transcrição automática chega quando o servidor Whisper entrar no ar — por enquanto é colar o SRT.</p>'}
+    ${WHISPER_URL ? '' : '<p class="note" style="margin-top:10px">Transcrição automática indisponível neste build. Cole ou importe seu SRT para legendar localmente.</p>'}
     <label class="fld" style="margin-top:14px"><span>SRT / legendas (cole aqui ou envie o arquivo)</span>
       <textarea id="cp-srt" placeholder='1&#10;00:00:00,000 --> 00:00:02,500&#10;O segredo que ninguém te conta…&#10;&#10;2&#10;00:00:02,500 --> 00:00:05,000&#10;está na primeira tela' style="min-height:120px;font-family:ui-monospace,Consolas,monospace;font-size:12px"></textarea></label>
     <div class="row" style="margin-top:10px">
@@ -52,7 +52,7 @@ export function initCaptions(root, { toast }) {
       $('#cp-drop').style.display = 'none';
       $('#cp-info').innerHTML = `<div class="fileline" style="margin-top:14px">📎 <b>${f.name}</b><span class="fdet">${vMeta.w}×${vMeta.h} · ${fmtBytes(f.size)}</span></div>`;
       refreshRun();
-    } catch { toast('Não foi possível ler o vídeo', 'err'); }
+    } catch (e) { toast(e.message || 'Não foi possível ler o vídeo — tente MP4 ou WebM compatível', 'err'); }
   });
 
   const caps = () => parseCaptions(ta.value);
@@ -85,7 +85,9 @@ export function initCaptions(root, { toast }) {
 
   // Whisper (só com VITE_WHISPER_URL configurado no build)
   if (WHISPER_URL) $('#cp-ws').onclick = async () => {
-    if (!vFile || busy) return; busy = true; $('#cp-ws').disabled = true;
+    if (!vFile || busy) return;
+    if (!window.confirm('O áudio deste vídeo será enviado ao serviço Whisper configurado para transcrição. Deseja enviar?')) return;
+    busy = true; $('#cp-ws').disabled = true;
     $('#cp-prog').hidden = false; $('#cp-prog i').style.width = '5%';
     try {
       toast('Extraindo áudio…');

@@ -4,15 +4,15 @@
 // pro servidor (TTL 24h), aqui nada sai do aparelho.
 // ============================================================
 import { processVideo, probeVideo, showVideoResult, fmtBytes, fmtSec } from '../lib/video.js';
-import { bindDrop, checkVideo, fileLine, outName } from '../lib/vtool.js';
+import { bindDrop, checkVideo, fileLine, outName, VIDEO_INPUT_HINT } from '../lib/vtool.js';
 
 export function initTrim(root, { toast }) {
   root.innerHTML = `
   <section class="card gated">
     <h2>Cortar vídeo <span class="badge-pro">PRO</span></h2>
-    <p class="sub">Corta o início e o fim sem perder qualidade percebida — o novo corte já sai pronto pra subir no anúncio.</p>
+    <p class="sub">Vídeo → recodificação real do trecho entre início e fim → MP4 ou WebM conforme o navegador. Confira duração e qualidade do arquivo exportado.</p>
     <div class="drop" id="tr-drop">🎬 <b>Arraste o vídeo aqui</b> ou clique para escolher<input type="file" id="tr-input" accept="video/*" hidden>
-      <small>MP4/MOV/WebM · 33 MB máx · 180 s máx</small></div>
+      <small>${VIDEO_INPUT_HINT}</small></div>
     <div id="tr-info" hidden>
       <div id="tr-file" style="margin-top:14px"></div>
       <div class="row">
@@ -51,7 +51,7 @@ export function initTrim(root, { toast }) {
       $('#tr-dur').textContent = `Duração total: ${fmtSec(meta.dur)} · corte atual: ${(Math.min(meta.dur, +eIn.value) - +sIn.value).toFixed(1)}s`;
       runBtn.disabled = false;
       toast('Vídeo carregado', 'ok');
-    } catch { toast('Não foi possível ler o vídeo', 'err'); }
+    } catch (e) { toast(e.message || 'Não foi possível ler o vídeo — tente MP4 ou WebM compatível', 'err'); }
   });
 
   const sync = () => {

@@ -64,6 +64,6 @@ export function download(canvas, name, type = 'image/png', quality = 0.92) {
 }
 
 /** Nome de arquivo limpo a partir do nome original */
-export function slug(name, ratio) {
-  return `${String(name || 'criativo').replace(/\.[^.]+$/, '').replace(/[^\w\-]+/g, '-').slice(0, 40)}_${ratio.replace(':', 'x')}`;
+export function slug(name, ratio = '') {
+  return `${String(name || 'criativo').replace(/\.[^.]+$/, '').replace(/[^\w\-]+/g, '-').slice(0, 40)}${ratio ? '_' + ratio.replace(':', 'x') : ''}`;
 }

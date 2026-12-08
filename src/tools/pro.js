@@ -8,9 +8,11 @@
 // Fallback antigo: Pix copia-e-cola EMV no cliente, só se VITE_PIX_CHAVE existir.
 // ============================================================
 import { activateRemote } from '../lib/plan.js';
+import { getPrecoPro, fmtPreco, SUPPORT_WA } from '../lib/offer.js';
+import { getSession, createDemoOrder } from '../auth/session.js';
 
-const PRECO_NUM = (import.meta.env.VITE_PRECO_PRO || '29.99').toString().replace(',', '.'); // p/ payload EMV
-const PRECO = PRECO_NUM.replace('.', ','); // p/ exibição
+const PRECO_NUM = getPrecoPro();
+const PRECO = fmtPreco();
 // default = checkout direto da plataforma (paga na hora, sem tela de vendas)
 const CHECKOUT = import.meta.env.VITE_SHARK_CHECKOUT || 'https://pay.sharkautomacoes.com/03a3b37c';
 const CHAVE = import.meta.env.VITE_PIX_CHAVE || '';
@@ -42,21 +44,22 @@ function emvPix({ chave, nome, cidade, valor }) {
   return p + '6304' + crc16(p + '6304');
 }
 
-export function initPro(root, { toast, renderChip }) {
+export function initPro(root, { toast, renderChip, requireCheckout }) {
   const payload = CHAVE ? emvPix({ chave: CHAVE, nome: NOME, cidade: CIDADE, valor: PRECO_NUM }) : '';
 
   root.innerHTML = `
   <div class="pro-grid">
     <section class="card">
-      <h2>Estúdio Pro <span class="badge-pro">R$ ${PRECO} / 30 dias</span></h2>
+      <h2>Estúdio Pro <span class="badge-pro">${PRECO} / 30 dias</span></h2>
       <p class="sub">Pagamento único via Pix. Sem mensalidade escondida, sem recorrência automática — renova só se quiser, na mão.</p>
       <ul class="ticks">
-        <li><b>Discrição total</b>: tudo roda no seu aparelho — nada é enviado a servidor nenhum</li>
-        <li>Print → Texto <b>ilimitado</b> (grátis é 5/dia)</li>
-        <li>Lote: edite e baixe várias imagens de uma vez</li>
-        <li>Ferramentas de vídeo (legendas automáticas e corte) incluídas</li>
-        <li>Suporte direto pelo WhatsApp pra dúvidas de criativo</li>
+        <li>Edição de mídia no aparelho; OCR usa rede para carregar modelos. Ativação e uso podem sincronizar quando configurados.</li>
+        <li>Print → Texto <b>sem cota diária no Pro</b> (grátis: 5 leituras com texto/dia; até 20 MiB por imagem)</li>
+        <li>Lote: até 5 vídeos por receita → um ZIP; imagens e formatos têm ZIP no redimensionador grátis.</li>
+        <li>Corte com recodificação e legendas SRT locais. Transcrição automática exige Whisper configurado e confirmação antes de enviar áudio.</li>
+        <li>${SUPPORT_WA ? 'Suporte pelo WhatsApp para dúvidas de criativo' : 'Suporte pelo atendimento da compra/FAQ'}</li>
       </ul>
+      ${SUPPORT_WA ? `<a class="btn" href="${SUPPORT_WA}" target="_blank" rel="noopener noreferrer">Falar com suporte pelo WhatsApp ↗</a>` : '<a href="#faq">Consultar FAQ e atendimento da compra →</a>'}
       <div id="pr-status" class="plan-status" hidden></div>
       <div class="row" style="margin-top:18px">
         <label class="fld grow" style="margin-left:auto">Código de ativação
@@ -69,15 +72,15 @@ export function initPro(root, { toast, renderChip }) {
 
     <section class="card">
       <h2>Pagar via Pix</h2>
-      <p class="sub">Pagamento único, sem cadastro e sem recorrência. Depois que o Pix confirma, o código de ativação é liberado pra você.</p>
+      <p class="sub">Entre antes de continuar ao pagamento. Pagamento único, sem recorrência. O acesso por sessão não comprova pagamento; a ativação por código continua disponível.</p>
       ${payload ? `
         <ol class="steps">
-          <li>Toque em <b>Pagar agora</b> abaixo e finalize o Pix no app do seu banco (${PRECO} reais)</li>
-          <li>Após a confirmação, você recebe o código <b>EC-XXXXXX</b> (apoio: WhatsApp do suporte)</li>
+          <li>Toque em <b>Pagar agora</b> abaixo e finalize o Pix no app do seu banco (${PRECO})</li>
+          <li>Após a confirmação, obtenha o código <b>EC-XXXXXX</b> pelo atendimento da compra${SUPPORT_WA ? ' (apoio: WhatsApp do suporte)' : '/FAQ'}</li>
           <li>Cole o código no campo ao lado → Pro ativo por 30 dias</li>
         </ol>
         <div class="row" style="margin-top:14px">
-          <a class="btn acc" id="pr-checkout" href="${CHECKOUT}" target="_blank" rel="noopener">Pagar R$ ${PRECO} agora →</a>
+          <a class="btn acc" id="pr-checkout" href="${CHECKOUT}" target="_blank" rel="noopener">Pagar ${PRECO} agora →</a>
         </div>
         <details style="margin-top:14px">
           <summary style="cursor:pointer;color:var(--mut);font-size:13px">Checkout fora do ar? Pague direto no Pix copia-e-cola</summary>
@@ -86,12 +89,12 @@ export function initPro(root, { toast, renderChip }) {
         </details>`
       : `
         <ol class="steps">
-          <li>Toque em <b>Pagar agora</b> abaixo e finalize o Pix no app do seu banco (${PRECO} reais)</li>
-          <li>Após a confirmação, você recebe o código <b>EC-XXXXXX</b> (apoio: WhatsApp do suporte)</li>
+          <li>Toque em <b>Pagar agora</b> abaixo e finalize o Pix no app do seu banco (${PRECO})</li>
+          <li>Após a confirmação, obtenha o código <b>EC-XXXXXX</b> pelo atendimento da compra${SUPPORT_WA ? ' (apoio: WhatsApp do suporte)' : '/FAQ'}</li>
           <li>Cole o código no campo ao lado → Pro ativo por 30 dias</li>
         </ol>
         <div class="row" style="margin-top:14px">
-          <a class="btn acc" id="pr-checkout" href="${CHECKOUT}" target="_blank" rel="noopener">Pagar R$ ${PRECO} agora →</a>
+          <a class="btn acc" id="pr-checkout" href="${CHECKOUT}" target="_blank" rel="noopener">Pagar ${PRECO} agora →</a>
         </div>`}
     </section>
 
@@ -100,6 +103,23 @@ export function initPro(root, { toast, renderChip }) {
 
   const $ = (s) => root.querySelector(s);
   const actBtn = $('#pr-activate');
+  $('#pr-checkout').addEventListener('click', requireCheckout);
+  const demo = document.createElement('button');
+  demo.className = 'auth-link'; demo.id = 'pr-demo-order';
+  demo.textContent = 'Simular pedido local · sem cobrança';
+  $('#pr-checkout').parentElement.after(demo);
+  const demoResult = document.createElement('p');
+  demoResult.id = 'pr-demo-result'; demoResult.setAttribute('role', 'status');
+  demo.after(demoResult);
+  demo.onclick = event => {
+    if (!getSession()) { requireCheckout(event); return; }
+    try {
+      const order = createDemoOrder();
+      demoResult.replaceChildren(document.createTextNode(`Demo local · pedido ${order.id} aguardando pagamento simulado. Nenhuma cobrança foi criada. `));
+      const link = document.createElement('a'); link.href = '#conta'; link.textContent = 'Ver em meus pedidos →'; demoResult.append(link);
+      toast('Pedido demo local criado. Nenhum pagamento realizado.');
+    } catch { toast('Não foi possível salvar o pedido local neste navegador.', 'err'); }
+  };
   // ativação remota: o código precisa existir na tabela `activations` (RPC vincula ao aparelho).
   // fallback local só se o Supabase não estiver configurado no build.
   if (actBtn) actBtn.onclick = async () => {
@@ -115,6 +135,7 @@ export function initPro(root, { toast, renderChip }) {
   };
   const cp = $('#pr-copy');
   if (cp) cp.onclick = async () => {
+    if (!getSession()) { requireCheckout(); return; }
     try { await navigator.clipboard.writeText(payload); toast('Pix copiado — cola no banco', 'ok'); }
     catch { toast('Não deu pra copiar — selecione manualmente', 'err'); }
   };

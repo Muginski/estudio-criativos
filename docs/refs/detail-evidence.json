@@ -1,0 +1,263 @@
+{
+  "at": "2026-12-08T16:28:59.869Z",
+  "environment": "Chromium headless; dark emulado; no-preference emulado; sessão isolada",
+  "menus": [
+    {
+      "id": "supabase",
+      "expanded": "true",
+      "hoverExpanded": "true",
+      "trigger": "<button id=\"radix-_R_iqebstalb_-trigger-Product\" data-state=\"open\" aria-expanded=\"true\" aria-controls=\"radix-_R_iqebstalb_-content-Product\" class=\"group relative inline-flex items-center justify-center cursor-pointer space-x-2 text-center font-medium ease-[cubic-bezier(0.22,1,0.36,1)] duration-200 transition-[background-color,border-color,color,scale] [&amp;:not([aria-haspopup],.raised-control-group&gt;*)]:motion-safe:active:scale-[0.97] focus-ring border control-surface-shadows text-foreground hover:bg-accent shadow-none data-[state=open]:bg-accent border-transparent text-sm leading-4 py-2 rounded-[calc(var(--radius-md)*(1+(34/26-1)*0.35))] bg-transparent! hover:text-primary data-open:text-primary! focus-ring focus-visible:text-foreground px-2.5 h-full\" data-radix-collection-item=\"\">Product<!-- --> <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down relative top-px ml-1 h-3 w-3 transition duration-200 group-data-[state=open]:rotate-180\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg></button>"
+    },
+    {
+      "id": "vercel",
+      "expanded": "true",
+      "hoverExpanded": "true",
+      "trigger": "<button type=\"button\" class=\"group flex cursor-pointer items-center border-none bg-transparent text-copy-14 text-gray-900 outline-none data-[highlighted]:text-gray-1000 data-[open]:text-gray-1000\" data-nav-id=\"products\" aria-expanded=\"true\" aria-controls=\"nav-panel-products\" data-highlighted=\"\" data-open=\"true\"><span class=\"flex items-center gap-0.75 py-1.5 pr-2 pl-3 group-focus-visible:!text-gray-1000 group-focus-visible:![box-shadow:var(--ds-focus-ring)]\">Products<span aria-hidden=\"true\" class=\"pointer-events-none transition-none data-[open]:rotate-180\" data-open=\"true\"><svg viewBox=\"0 0 16 16\" height=\"14\" width=\"14\" data-slot=\"geist-icon\" style=\"color:currentColor\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M8.7 10.1a1 1 0 0 1-1.4 0L3.93 6.75 5 5.69l3 3 3-3 1.06 1.06z\"></path></svg></span></span></button>"
+    }
+  ],
+  "anata": {
+    "images": [
+      {
+        "src": "https://muginski.github.io/estudio-criativos/assets/moeda-neon.webp",
+        "complete": true,
+        "naturalWidth": 1254
+      },
+      {
+        "src": "https://muginski.github.io/assets/moeda-neon.webp",
+        "complete": true,
+        "naturalWidth": 0
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Anybody",
+        "status": "loaded"
+      }
+    ],
+    "headerHeight": 82,
+    "reducedMotion": false,
+    "failedRequests": [
+      {
+        "url": "https://muginski.github.io/assets/moeda-neon.webp",
+        "status": 404
+      }
+    ]
+  },
+  "assets": [
+    {
+      "url": "https://muginski.github.io/assets/moeda-neon.webp",
+      "status": 404
+    },
+    {
+      "url": "https://muginski.github.io/estudio-criativos/assets/moeda-neon.webp",
+      "status": 200
+    },
+    {
+      "url": "https://muginski.github.io/assets/fonts/Anybody-VF.ttf",
+      "status": 404
+    },
+    {
+      "url": "https://muginski.github.io/estudio-criativos/assets/fonts/Anybody-VF.ttf",
+      "status": 200
+    }
+  ],
+  "rateioButtons": [
+    {
+      "text": "Loja do Hot",
+      "label": null,
+      "title": null,
+      "id": ""
+    },
+    {
+      "text": "Comprar engajamento\nNovo",
+      "label": null,
+      "title": null,
+      "id": ""
+    },
+    {
+      "text": "Recolher",
+      "label": "Recolher",
+      "title": null,
+      "id": ""
+    },
+    {
+      "text": "",
+      "label": "Rever guia da plataforma",
+      "title": null,
+      "id": ""
+    },
+    {
+      "text": "",
+      "label": "Abrir redes sociais",
+      "title": null,
+      "id": "rh-links-btn"
+    },
+    {
+      "text": "FLUXOS\nHOTFLIX\nR$ 59,90",
+      "label": "Ver HOTFLIX",
+      "title": null,
+      "id": ""
+    },
+    {
+      "text": "Comprar",
+      "label": null,
+      "title": null,
+      "id": ""
+    },
+    {
+      "text": "CRIATIVOS\n13 CRIATIVOS DE VAZADOS 3\nR$ 24,90",
+      "label": "Ver 13 CRIATIVOS DE VAZADOS 3",
+      "title": null,
+      "id": ""
+    },
+    {
+      "text": "Comprar",
+      "label": null,
+      "title": null,
+      "id": ""
+    },
+    {
+      "text": "ENTREGÁVEIS\nENTREGÁVEIS DE VAZADOS\nR$ 29,90",
+      "label": "Ver ENTREGÁVEIS DE VAZADOS",
+      "title": null,
+      "id": ""
+    },
+    {
+      "text": "Comprar",
+      "label": null,
+      "title": null,
+      "id": ""
+    },
+    {
+      "text": "Brasil",
+      "label": null,
+      "title": null,
+      "id": ""
+    },
+    {
+      "text": "Colômbia",
+      "label": null,
+      "title": null,
+      "id": ""
+    },
+    {
+      "text": "",
+      "label": "Reproduzir amostra",
+      "title": null,
+      "id": ""
+    },
+    {
+      "text": "Inter",
+      "label": null,
+      "title": null,
+      "id": ""
+    },
+    {
+      "text": "Merriweather",
+      "label": null,
+      "title": null,
+      "id": ""
+    },
+    {
+      "text": "Poppins",
+      "label": null,
+      "title": null,
+      "id": ""
+    },
+    {
+      "text": "",
+      "label": "Copiar texto extraído",
+      "title": null,
+      "id": ""
+    },
+    {
+      "text": "",
+      "label": "Fechar guia",
+      "title": null,
+      "id": ""
+    },
+    {
+      "text": "Voltar",
+      "label": null,
+      "title": null,
+      "id": ""
+    },
+    {
+      "text": "Próximo",
+      "label": null,
+      "title": null,
+      "id": ""
+    }
+  ],
+  "rateioNotificationsDismissed": true,
+  "rateioFooterVisible": false,
+  "rateioFooterLimitation": "Footer #rh-footer não visível nesta sessão; captura registra somente tentativa/região final.",
+  "rateioGuideClosed": true,
+  "contrasts": [
+    {
+      "role": "text",
+      "foreground": "#edf6ef",
+      "background": "#0f1622",
+      "ratio": 16.43
+    },
+    {
+      "role": "muted",
+      "foreground": "#a6b2c2",
+      "background": "#0f1622",
+      "ratio": 8.43
+    },
+    {
+      "role": "subtle",
+      "foreground": "#8795a9",
+      "background": "#0f1622",
+      "ratio": 5.96
+    },
+    {
+      "role": "accent",
+      "foreground": "#35ff8f",
+      "background": "#0f1622",
+      "ratio": 13.69
+    },
+    {
+      "role": "on-accent",
+      "foreground": "#05130b",
+      "background": "#35ff8f",
+      "ratio": 14.35
+    },
+    {
+      "role": "silver",
+      "foreground": "#c4cedd",
+      "background": "#0f1622",
+      "ratio": 11.41
+    },
+    {
+      "role": "control-border",
+      "foreground": "#596b83",
+      "background": "#0f1622",
+      "ratio": 3.33
+    },
+    {
+      "role": "old-footer",
+      "foreground": "#52685b",
+      "background": "#05070c",
+      "ratio": 3.35
+    },
+    {
+      "role": "old-footer-link",
+      "foreground": "#8da596",
+      "background": "#05070c",
+      "ratio": 7.63
+    },
+    {
+      "role": "old-card-label",
+      "foreground": "#65806f",
+      "background": "#0a0f0d",
+      "ratio": 4.48
+    }
+  ],
+  "sourceUnchanged": {
+    "index.html": true,
+    "src/main.js": true,
+    "src/styles.css": true
+  }
+}

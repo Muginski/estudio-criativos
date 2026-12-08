@@ -113,7 +113,7 @@ export function initFonts(root, { toast }) {
         <p class="sub">Cole sua copy e toque num estilo — 18 estilos Unicode mais o cloaker invisível (o texto fica visualmente igual com bytes diferentes, cada clique gera variação nova). Cola direto na legenda.</p>
       </div>
     </div>
-    <label class="fld grow"><span> Sua copy</span><textarea id="ft-in" placeholder="Ex.: O método que dobrou minha audiência em 14 dias…" style="min-height:110px"></textarea></label>
+    <label class="fld grow"><span>Sua copy · fontes e cloaker sem limite de tamanho declarado; textos grandes dependem da memória do aparelho</span><textarea id="ft-in" placeholder="Ex.: O método que dobrou minha audiência em 14 dias…" style="min-height:110px"></textarea></label>
     <div class="opts" id="ft-styles" style="margin-top:12px"></div>
     <div id="ft-outwrap" hidden>
       <div class="row" style="margin-top:16px;justify-content:space-between">

@@ -3,6 +3,7 @@
 // Mantém as dimensões originais da imagem — pronto pra subir no anúncio
 // ============================================================
 import { loadImage, download } from '../lib/canvas.js';
+import { bindFileButton, checkMedia, fileLimit } from '../lib/vtool.js';
 
 const MAX_BYTES = 25 * 1024 * 1024, OUT_CAP = 2160;
 const POS = { bl: 'baixo-esq', bc: 'baixo-centro', br: 'baixo-dir', tl: 'topo-esq', tc: 'topo-centro', tr: 'topo-dir' };
@@ -19,8 +20,8 @@ export function initWatermark(root, { toast }) {
   root.innerHTML = `
   <section class="card">
     <h2>Legenda &amp; marca d’água</h2>
-    <p class="sub">Texto na posição certa pra retenção de atenção — ou sua marca repetida contra print solto.</p>
-    <div class="drop" id="wm-drop">🖼️ <b>Arraste a imagem aqui</b> ou clique para escolher<input type="file" id="wm-input" accept="image/*" hidden>
+    <p class="sub">Imagem + texto → legenda em seis posições ou marca repetida com opacidade ajustável → PNG/JPG. Exportação com até ${OUT_CAP} px no maior lado, sem ampliar imagens menores.</p>
+    <div class="drop" id="wm-drop">🖼️ <b>Arraste a imagem aqui</b> ou clique para escolher<input type="file" id="wm-input" accept="image/*" hidden><small>1 imagem · ${fileLimit(MAX_BYTES)} · formato legível pelo navegador</small>
     </div>
     <div class="row" style="margin-top:14px">
       <div class="opts" id="wm-kind">
@@ -29,7 +30,7 @@ export function initWatermark(root, { toast }) {
       </div>
     </div>
     <div class="row" id="wm-leg">
-      <label class="fld grow">Texto da legenda <input type="text" id="wm-text" maxlength="80" value="${state.text}"></label>
+      <label class="fld grow">Legenda (até 80 unidades UTF-16; emoji pode contar 2) <input type="text" id="wm-text" maxlength="80" value="${state.text}"></label>
       <label class="fld">Posição
         <select id="wm-pos">${Object.entries(POS).map(([k, v]) => `<option value="${k}" ${k === state.pos ? 'selected' : ''}>${v}</option>`).join('')}</select>
       </label>
@@ -38,7 +39,7 @@ export function initWatermark(root, { toast }) {
       <label class="fld" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="wm-bar" checked style="accent-color:var(--acc)"> Faixa de fundo</label>
     </div>
     <div class="row" id="wm-marca" hidden>
-      <label class="fld grow">Texto da marca <input type="text" id="wm-wm" maxlength="40" value="${state.wm}"></label>
+      <label class="fld grow">Marca (até 40 unidades UTF-16; emoji pode contar 2) <input type="text" id="wm-wm" maxlength="40" value="${state.wm}"></label>
       <label class="fld">Opacidade <span id="wm-opv">16%</span><input type="range" id="wm-op" min="4" max="60" step="1" value="16"></label>
       <label class="fld">Tamanho <span id="wm-wmsizev">2.6%</span><input type="range" id="wm-wmsize" min="1" max="6" step="0.1" value="2.6"></label>
       <label class="fld">Ângulo <span id="wm-angv">-45°</span><input type="range" id="wm-angle" min="-90" max="90" step="5" value="-45"></label>
@@ -55,13 +56,17 @@ export function initWatermark(root, { toast }) {
   const pngBtn = $('#wm-dl-png'), jpgBtn = $('#wm-dl-jpg');
 
   // ---------- carregar imagem ----------
-  drop.onclick = () => input.click();
+  bindFileButton(drop, input);
   input.onchange = async () => {
     const f = input.files[0];
     if (!f) return;
-    if (!f.type.startsWith('image/')) return toast('Arquivo precisa ser imagem', 'err');
-    if (f.size > MAX_BYTES) return toast('Imagem acima de 25 MB', 'err');
-    try { job = await loadImage(f); job.file = f; } catch (e) { return toast(e.message, 'err'); }
+    const err = checkMedia(f, 'image', MAX_BYTES);
+    if (err) return toast(err, 'err');
+    try {
+      const next = await loadImage(f);
+      if (job) URL.revokeObjectURL(job.url);
+      job = { ...next, file: f };
+    } catch (e) { return toast(e.message, 'err'); }
     input.value = '';
     pngBtn.disabled = jpgBtn.disabled = false;
     render();

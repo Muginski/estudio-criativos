@@ -5,6 +5,7 @@
 // e liberar Pro via webhook do pagamento.
 // ============================================================
 
+import { getSession } from '../auth/session.js';
 const LS_KEY = 'ec_state_v1';
 /** Limite grátis por dia (decisão de produto: fontes ilimitadas + 5 prints/dia) */
 export const FREE_DAILY = { prints: 5 };
@@ -23,7 +24,7 @@ function save(s) { localStorage.setItem(LS_KEY, JSON.stringify(s)); }
 let S = load();
 if (S.usage.date !== day()) { S.usage = { date: day(), prints: 0 }; save(S); }
 
-export function isPro() { return (S.pro.active && Date.now() < S.pro.until) || isStudio(); }
+export function isPro() { return (S.pro.active && Date.now() < S.pro.until) || isStudio() || !!getSession(); }
 export function proUntil() { return S.pro.until; }
 
 /** Arredonda para cima para não mostrar zero antes de o acesso vencer. */

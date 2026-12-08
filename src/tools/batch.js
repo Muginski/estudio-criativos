@@ -6,7 +6,7 @@
 import { slug } from '../lib/canvas.js';
 import { processVideo, probeVideo, parseCaptions, VIDEO_LIMITS, fmtBytes } from '../lib/video.js';
 import { makeZip, downloadBlob } from '../lib/zip.js';
-import { bindDrop, checkVideo, isImageFile, outName } from '../lib/vtool.js';
+import { bindDrop, checkVideo, isImageFile, outName, VIDEO_INPUT_HINT } from '../lib/vtool.js';
 
 const FORMATS = [
   { id: 'auto', n: 'Auto', wh: null }, { id: '916', n: '9:16', wh: { w: 1080, h: 1920 } },
@@ -18,19 +18,19 @@ export function initBatch(root, { toast }) {
   root.innerHTML = `
   <section class="card gated">
     <h2>Lote <span class="badge-pro">PRO</span></h2>
-    <p class="sub">O mesmo tratamento em vários vídeos de uma vez — formato, marca e legenda iguais em todos. Sai um único ZIP pronto pra subir.</p>
+    <p class="sub">Até cinco vídeos → mesma receita de formato, cobertura, texto e SRT → um único ZIP com um vídeo por entrada. Recodificação local em MP4 ou WebM, conforme o navegador.</p>
     <div class="drop" id="bt-drop">🎬 <b>Arraste até 5 vídeos aqui</b> ou clique para escolher<input type="file" id="bt-input" accept="video/*" multiple hidden>
-      <small>até 5 arquivos · 33 MB e 180 s cada</small></div>
+      <small>Até ${VIDEO_LIMITS.files} vídeos no lote. Por arquivo: ${VIDEO_INPUT_HINT}</small></div>
     <div id="bt-list" class="klist"></div>
     <div class="row" style="margin-top:14px;gap:14px;flex-wrap:wrap">
       <label class="fld grow"><span>Formato (todos)</span>
         <select id="bt-fmt">${FORMATS.map((f) => `<option value="${f.id}"${f.id === 'auto' ? ' selected' : ''}>${f.n}</option>`).join('')}</select></label>
       <div style="flex:1;min-width:220px">
-        <div class="drop sm2" id="bt-imgdrop">🖼️ <b>Cobertura p/ todos</b> <small>(opcional)</small></div>
+        <div class="drop sm2" id="bt-imgdrop">🖼️ <b>Cobertura p/ todos</b> <small>(imagem opcional · sem teto de bytes declarado; depende da memória)</small></div>
       </div>
     </div>
     <input type="file" id="bt-imginput" accept="image/*" hidden>
-    <label class="fld" style="margin-top:12px"><span>Marca/legenda queimada em todos (texto simples, opcional)</span>
+    <label class="fld" style="margin-top:12px"><span>Marca/legenda (opcional · até 40 unidades UTF-16; emoji pode contar 2)</span>
       <input type="text" id="bt-wm" maxlength="40" placeholder="Ex.: @seuperfil"></label>
     <label class="fld" style="margin-top:10px"><span>Legendas SRT usadas em todos (opcional)</span>
       <textarea id="bt-srt" placeholder="Cole um SRT…" style="min-height:70px;font-family:ui-monospace,Consolas,monospace;font-size:12px"></textarea></label>
@@ -46,7 +46,7 @@ export function initBatch(root, { toast }) {
   bindDrop(root, $('#bt-drop'), $('#bt-input'), (files) => {
     const rest = [];
     for (const f of files) {
-      if (jobs.length >= VIDEO_LIMITS.files) { toast(`Máximo ${VIDEO_LIMITS.files} vídeos por lote`, 'err'); break; }
+      if (jobs.length + rest.length >= VIDEO_LIMITS.files) { toast(`Máximo ${VIDEO_LIMITS.files} vídeos por lote`, 'err'); break; }
       const err = checkVideo(f); if (err) { toast(`${f.name}: ${err}`, 'err'); continue; }
       rest.push({ file: f });
     }
@@ -81,7 +81,6 @@ export function initBatch(root, { toast }) {
       // valida duração de tudo antes de começar
       for (const j of jobs) {
         const m = await probeVideo(j.file); j.meta = m;
-        if (m.dur > VIDEO_LIMITS.sec + 0.5) throw new Error(`"${j.file.name}" passa de 180 s`);
       }
       const fmt = FORMATS.find((x) => x.id === $('#bt-fmt').value);
       const wmTxt = $('#bt-wm').value.trim();

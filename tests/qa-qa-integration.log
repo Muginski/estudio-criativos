@@ -1,0 +1,1012 @@
+PASS home contract 390
+PASS hero asset 390
+PASS overflow home 390 {"viewport":390,"content":390}
+PASS overflow catalogo 390 {"viewport":390,"content":390}
+PASS visible focus catalog 390 []
+PASS catalog 15 cards keyboard 390 ["ocr","fonts","resizer","watermark","clean","cloaker","captions","compress","audio","vresize","trim","vm","preview","batch","pro"]
+PASS catalog touch ocr 390
+PASS catalog touch fonts 390
+PASS catalog touch resizer 390
+PASS catalog touch watermark 390
+PASS catalog touch cloaker 390
+PASS catalog touch clean 390
+PASS catalog touch captions 390
+PASS catalog touch compress 390
+PASS catalog touch audio 390
+PASS catalog touch vresize 390
+PASS catalog touch trim 390
+PASS catalog touch vm 390
+PASS catalog touch preview 390
+PASS catalog touch batch 390
+PASS catalog touch pro 390
+PASS catalog Enter opens 390
+PASS catalog tap opens 390
+PASS direct route ocr 390
+PASS route errors ocr 390 []
+PASS free ocr 390
+FAIL upload keyboard ocr/oc-drop 390 {"id":"oc-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit ocr/oc-drop 390
+PASS control horizontal bounds ocr 390 []
+PASS native keyboard controls ocr 390 []
+PASS overflow ocr 390 {"viewport":390,"content":390}
+PASS touch OCR chooser 390
+FAIL tab reaches OCR 390 ["A:#view","A:#","menu-toggle","nav-back","BODY:Pular para o conteúdo\n  \n   \n    \n "]
+PASS visible focus OCR 390 []
+PASS direct route fonts 390
+PASS route errors fonts 390 []
+PASS free fonts 390
+PASS control horizontal bounds fonts 390 []
+PASS native keyboard controls fonts 390 []
+PASS overflow fonts 390 {"viewport":390,"content":390}
+PASS direct route resizer 390
+PASS route errors resizer 390 []
+PASS free resizer 390
+FAIL upload keyboard resizer/rz-drop 390 {"id":"rz-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit resizer/rz-drop 390
+PASS control horizontal bounds resizer 390 []
+PASS native keyboard controls resizer 390 []
+PASS overflow resizer 390 {"viewport":390,"content":390}
+PASS direct route watermark 390
+PASS route errors watermark 390 []
+PASS free watermark 390
+FAIL upload keyboard watermark/wm-drop 390 {"id":"wm-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit watermark/wm-drop 390
+PASS control horizontal bounds watermark 390 []
+PASS native keyboard controls watermark 390 []
+PASS overflow watermark 390 {"viewport":390,"content":390}
+PASS direct route cloaker 390
+PASS route errors cloaker 390 []
+PASS gate cloaker 390
+PASS overflow cloaker 390 {"viewport":390,"content":390}
+PASS direct route clean 390
+PASS route errors clean 390 []
+PASS gate clean 390
+PASS overflow clean 390 {"viewport":390,"content":390}
+PASS direct route captions 390
+PASS route errors captions 390 []
+PASS gate captions 390
+PASS overflow captions 390 {"viewport":390,"content":390}
+PASS gate CTA 390
+PASS direct route compress 390
+PASS route errors compress 390 []
+PASS gate compress 390
+PASS overflow compress 390 {"viewport":390,"content":390}
+PASS direct route audio 390
+PASS route errors audio 390 []
+PASS gate audio 390
+PASS overflow audio 390 {"viewport":390,"content":390}
+PASS direct route vresize 390
+PASS route errors vresize 390 []
+PASS gate vresize 390
+PASS overflow vresize 390 {"viewport":390,"content":390}
+PASS direct route trim 390
+PASS route errors trim 390 []
+PASS gate trim 390
+PASS overflow trim 390 {"viewport":390,"content":390}
+PASS direct route vm 390
+PASS route errors vm 390 []
+PASS gate vm 390
+PASS overflow vm 390 {"viewport":390,"content":390}
+PASS direct route preview 390
+PASS route errors preview 390 []
+PASS gate preview 390
+PASS overflow preview 390 {"viewport":390,"content":390}
+PASS direct route batch 390
+PASS route errors batch 390 []
+PASS gate batch 390
+PASS overflow batch 390 {"viewport":390,"content":390}
+PASS direct route pro 390
+PASS route errors pro 390 []
+PASS overflow pro 390 {"viewport":390,"content":390}
+PASS tab reaches Pro 390 ["A:#view","A:#","menu-toggle","nav-back","pr-code","pr-activate","pr-checkout","BODY:Pular para o conteúdo\n  \n   \n    \n "]
+PASS visible focus Pro 390 [{"token":850,"key":"pr-code","id":"pr-code","tag":"INPUT","outline":"none","width":"3px","shadow":"rgba(53, 255, 143, 0.35) 0px 0px 0px 1px","border":"rgb(53, 255, 143)","visible":true,"inDrawer":false}]
+PASS unlocked cloaker 390
+PASS overflow cloaker unlocked 390 {"viewport":390,"content":390}
+FAIL upload keyboard cloaker/cl-drop 390 {"id":"cl-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit cloaker/cl-drop 390
+FAIL upload keyboard cloaker/cl-imgdrop 390 {"id":"cl-imgdrop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit cloaker/cl-imgdrop 390
+PASS control horizontal bounds cloaker 390 []
+PASS native keyboard controls cloaker 390 []
+PASS unlocked clean 390
+PASS overflow clean unlocked 390 {"viewport":390,"content":390}
+FAIL upload keyboard clean/cn-drop 390 {"id":"cn-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit clean/cn-drop 390
+PASS control horizontal bounds clean 390 []
+PASS native keyboard controls clean 390 []
+PASS unlocked captions 390
+PASS overflow captions unlocked 390 {"viewport":390,"content":390}
+FAIL upload keyboard captions/cp-drop 390 {"id":"cp-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit captions/cp-drop 390
+PASS control horizontal bounds captions 390 []
+PASS native keyboard controls captions 390 []
+PASS unlocked compress 390
+PASS overflow compress unlocked 390 {"viewport":390,"content":390}
+FAIL upload keyboard compress/cc-drop 390 {"id":"cc-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit compress/cc-drop 390
+PASS control horizontal bounds compress 390 []
+PASS native keyboard controls compress 390 []
+PASS unlocked audio 390
+PASS overflow audio unlocked 390 {"viewport":390,"content":390}
+FAIL upload keyboard audio/au-vdrop 390 {"id":"au-vdrop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit audio/au-vdrop 390
+FAIL upload keyboard audio/au-odrop 390 {"id":"au-odrop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit audio/au-odrop 390
+PASS control horizontal bounds audio 390 []
+PASS native keyboard controls audio 390 []
+PASS unlocked vresize 390
+PASS overflow vresize unlocked 390 {"viewport":390,"content":390}
+FAIL upload keyboard vresize/vr-drop 390 {"id":"vr-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit vresize/vr-drop 390
+PASS control horizontal bounds vresize 390 []
+PASS native keyboard controls vresize 390 []
+PASS unlocked trim 390
+PASS overflow trim unlocked 390 {"viewport":390,"content":390}
+FAIL upload keyboard trim/tr-drop 390 {"id":"tr-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit trim/tr-drop 390
+PASS control horizontal bounds trim 390 []
+PASS native keyboard controls trim 390 []
+PASS unlocked vm 390
+PASS overflow vm unlocked 390 {"viewport":390,"content":390}
+FAIL upload keyboard vm/vm-drop 390 {"id":"vm-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit vm/vm-drop 390
+PASS control horizontal bounds vm 390 []
+PASS native keyboard controls vm 390 []
+PASS unlocked preview 390
+PASS overflow preview unlocked 390 {"viewport":390,"content":390}
+FAIL upload keyboard preview/pv-drop 390 {"id":"pv-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit preview/pv-drop 390
+PASS control horizontal bounds preview 390 []
+PASS native keyboard controls preview 390 []
+PASS unlocked batch 390
+PASS overflow batch unlocked 390 {"viewport":390,"content":390}
+FAIL upload keyboard batch/bt-drop 390 {"id":"bt-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit batch/bt-drop 390
+PASS control horizontal bounds batch 390 []
+PASS native keyboard controls batch 390 []
+PASS locks hidden cards 390
+PASS locks restored cards 390
+PASS history back 390
+PASS history forward 390
+PASS anchor ferramentas 390
+PASS anchor como-funciona 390
+PASS unknown home 390
+PASS mobile modal 390
+PASS mobile disclosure 390
+PASS single accordion 390
+PASS mobile active item 390
+PASS visible focus drawer 390 []
+PASS drawer tab contained 390
+PASS mobile Esc disclosure 390
+PASS mobile Esc drawer 390
+PASS mobile focus return 390
+PASS mobile route closes 390
+PASS mobile keyboard first image 390
+PASS mobile keyboard navigates 390
+PASS FAQ keyboard 1 390
+PASS FAQ keyboard 2 390
+PASS FAQ keyboard 3 390
+PASS FAQ keyboard 4 390
+PASS FAQ keyboard 5 390
+PASS FAQ keyboard 6 390
+PASS FAQ keyboard 7 390
+PASS FAQ keyboard 8 390
+PASS FAQ keyboard 9 390
+PASS overflow faq 390 {"viewport":390,"content":390}
+PASS overflow footer 390 {"viewport":390,"content":390}
+PASS zero runtime errors 390 []
+PASS home contract 768
+PASS hero asset 768
+PASS overflow home 768 {"viewport":768,"content":768}
+PASS overflow catalogo 768 {"viewport":768,"content":768}
+PASS visible focus catalog 768 []
+PASS catalog 15 cards keyboard 768 ["ocr","fonts","resizer","watermark","clean","cloaker","captions","compress","audio","vresize","trim","vm","preview","batch","pro"]
+PASS catalog touch ocr 768
+PASS catalog touch fonts 768
+PASS catalog touch resizer 768
+PASS catalog touch watermark 768
+PASS catalog touch cloaker 768
+PASS catalog touch clean 768
+PASS catalog touch captions 768
+PASS catalog touch compress 768
+PASS catalog touch audio 768
+PASS catalog touch vresize 768
+PASS catalog touch trim 768
+PASS catalog touch vm 768
+PASS catalog touch preview 768
+PASS catalog touch batch 768
+PASS catalog touch pro 768
+PASS catalog Enter opens 768
+PASS catalog tap opens 768
+PASS direct route ocr 768
+PASS route errors ocr 768 []
+PASS free ocr 768
+FAIL upload keyboard ocr/oc-drop 768 {"id":"oc-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit ocr/oc-drop 768
+PASS control horizontal bounds ocr 768 []
+PASS native keyboard controls ocr 768 []
+PASS overflow ocr 768 {"viewport":768,"content":768}
+PASS touch OCR chooser 768
+FAIL tab reaches OCR 768 ["A:#view","A:#","menu-toggle","nav-back","BODY:Pular para o conteúdo\n  \n   \n    \n "]
+PASS visible focus OCR 768 []
+PASS direct route fonts 768
+PASS route errors fonts 768 []
+PASS free fonts 768
+PASS control horizontal bounds fonts 768 []
+PASS native keyboard controls fonts 768 []
+PASS overflow fonts 768 {"viewport":768,"content":768}
+PASS direct route resizer 768
+PASS route errors resizer 768 []
+PASS free resizer 768
+FAIL upload keyboard resizer/rz-drop 768 {"id":"rz-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit resizer/rz-drop 768
+PASS control horizontal bounds resizer 768 []
+PASS native keyboard controls resizer 768 []
+PASS overflow resizer 768 {"viewport":768,"content":768}
+PASS direct route watermark 768
+PASS route errors watermark 768 []
+PASS free watermark 768
+FAIL upload keyboard watermark/wm-drop 768 {"id":"wm-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit watermark/wm-drop 768
+PASS control horizontal bounds watermark 768 []
+PASS native keyboard controls watermark 768 []
+PASS overflow watermark 768 {"viewport":768,"content":768}
+PASS direct route cloaker 768
+PASS route errors cloaker 768 []
+PASS gate cloaker 768
+PASS overflow cloaker 768 {"viewport":768,"content":768}
+PASS direct route clean 768
+PASS route errors clean 768 []
+PASS gate clean 768
+PASS overflow clean 768 {"viewport":768,"content":768}
+PASS direct route captions 768
+PASS route errors captions 768 []
+PASS gate captions 768
+PASS overflow captions 768 {"viewport":768,"content":768}
+PASS gate CTA 768
+PASS direct route compress 768
+PASS route errors compress 768 []
+PASS gate compress 768
+PASS overflow compress 768 {"viewport":768,"content":768}
+PASS direct route audio 768
+PASS route errors audio 768 []
+PASS gate audio 768
+PASS overflow audio 768 {"viewport":768,"content":768}
+PASS direct route vresize 768
+PASS route errors vresize 768 []
+PASS gate vresize 768
+PASS overflow vresize 768 {"viewport":768,"content":768}
+PASS direct route trim 768
+PASS route errors trim 768 []
+PASS gate trim 768
+PASS overflow trim 768 {"viewport":768,"content":768}
+PASS direct route vm 768
+PASS route errors vm 768 []
+PASS gate vm 768
+PASS overflow vm 768 {"viewport":768,"content":768}
+PASS direct route preview 768
+PASS route errors preview 768 []
+PASS gate preview 768
+PASS overflow preview 768 {"viewport":768,"content":768}
+PASS direct route batch 768
+PASS route errors batch 768 []
+PASS gate batch 768
+PASS overflow batch 768 {"viewport":768,"content":768}
+PASS direct route pro 768
+PASS route errors pro 768 []
+PASS overflow pro 768 {"viewport":768,"content":768}
+PASS tab reaches Pro 768 ["A:#view","A:#","menu-toggle","nav-back","pr-code","pr-activate","pr-checkout","BODY:Pular para o conteúdo\n  \n   \n    \n "]
+PASS visible focus Pro 768 [{"token":850,"key":"pr-code","id":"pr-code","tag":"INPUT","outline":"none","width":"3px","shadow":"rgba(53, 255, 143, 0.35) 0px 0px 0px 1px","border":"rgb(53, 255, 143)","visible":true,"inDrawer":false}]
+PASS unlocked cloaker 768
+PASS overflow cloaker unlocked 768 {"viewport":768,"content":768}
+FAIL upload keyboard cloaker/cl-drop 768 {"id":"cl-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit cloaker/cl-drop 768
+FAIL upload keyboard cloaker/cl-imgdrop 768 {"id":"cl-imgdrop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit cloaker/cl-imgdrop 768
+PASS control horizontal bounds cloaker 768 []
+PASS native keyboard controls cloaker 768 []
+PASS unlocked clean 768
+PASS overflow clean unlocked 768 {"viewport":768,"content":768}
+FAIL upload keyboard clean/cn-drop 768 {"id":"cn-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit clean/cn-drop 768
+PASS control horizontal bounds clean 768 []
+PASS native keyboard controls clean 768 []
+PASS unlocked captions 768
+PASS overflow captions unlocked 768 {"viewport":768,"content":768}
+FAIL upload keyboard captions/cp-drop 768 {"id":"cp-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit captions/cp-drop 768
+PASS control horizontal bounds captions 768 []
+PASS native keyboard controls captions 768 []
+PASS unlocked compress 768
+PASS overflow compress unlocked 768 {"viewport":768,"content":768}
+FAIL upload keyboard compress/cc-drop 768 {"id":"cc-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit compress/cc-drop 768
+PASS control horizontal bounds compress 768 []
+PASS native keyboard controls compress 768 []
+PASS unlocked audio 768
+PASS overflow audio unlocked 768 {"viewport":768,"content":768}
+FAIL upload keyboard audio/au-vdrop 768 {"id":"au-vdrop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit audio/au-vdrop 768
+FAIL upload keyboard audio/au-odrop 768 {"id":"au-odrop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit audio/au-odrop 768
+PASS control horizontal bounds audio 768 []
+PASS native keyboard controls audio 768 []
+PASS unlocked vresize 768
+PASS overflow vresize unlocked 768 {"viewport":768,"content":768}
+FAIL upload keyboard vresize/vr-drop 768 {"id":"vr-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit vresize/vr-drop 768
+PASS control horizontal bounds vresize 768 []
+PASS native keyboard controls vresize 768 []
+PASS unlocked trim 768
+PASS overflow trim unlocked 768 {"viewport":768,"content":768}
+FAIL upload keyboard trim/tr-drop 768 {"id":"tr-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit trim/tr-drop 768
+PASS control horizontal bounds trim 768 []
+PASS native keyboard controls trim 768 []
+PASS unlocked vm 768
+PASS overflow vm unlocked 768 {"viewport":768,"content":768}
+FAIL upload keyboard vm/vm-drop 768 {"id":"vm-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit vm/vm-drop 768
+PASS control horizontal bounds vm 768 []
+PASS native keyboard controls vm 768 []
+PASS unlocked preview 768
+PASS overflow preview unlocked 768 {"viewport":768,"content":768}
+FAIL upload keyboard preview/pv-drop 768 {"id":"pv-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit preview/pv-drop 768
+PASS control horizontal bounds preview 768 []
+PASS native keyboard controls preview 768 []
+PASS unlocked batch 768
+PASS overflow batch unlocked 768 {"viewport":768,"content":768}
+FAIL upload keyboard batch/bt-drop 768 {"id":"bt-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit batch/bt-drop 768
+PASS control horizontal bounds batch 768 []
+PASS native keyboard controls batch 768 []
+PASS locks hidden cards 768
+PASS locks restored cards 768
+PASS history back 768
+PASS history forward 768
+PASS anchor ferramentas 768
+PASS anchor como-funciona 768
+PASS unknown home 768
+PASS mobile modal 768
+PASS mobile disclosure 768
+PASS single accordion 768
+PASS mobile active item 768
+PASS visible focus drawer 768 []
+PASS drawer tab contained 768
+PASS mobile Esc disclosure 768
+PASS mobile Esc drawer 768
+PASS mobile focus return 768
+PASS mobile route closes 768
+PASS mobile keyboard first image 768
+PASS mobile keyboard navigates 768
+PASS FAQ keyboard 1 768
+PASS FAQ keyboard 2 768
+PASS FAQ keyboard 3 768
+PASS FAQ keyboard 4 768
+PASS FAQ keyboard 5 768
+PASS FAQ keyboard 6 768
+PASS FAQ keyboard 7 768
+PASS FAQ keyboard 8 768
+PASS FAQ keyboard 9 768
+PASS overflow faq 768 {"viewport":768,"content":768}
+PASS overflow footer 768 {"viewport":768,"content":768}
+PASS zero runtime errors 768 []
+PASS home contract 1440
+PASS hero asset 1440
+PASS overflow home 1440 {"viewport":1440,"content":1440}
+PASS overflow catalogo 1440 {"viewport":1440,"content":1440}
+PASS visible focus catalog 1440 []
+PASS catalog 15 cards keyboard 1440 ["ocr","fonts","resizer","watermark","clean","cloaker","captions","compress","audio","vresize","trim","vm","preview","batch","pro"]
+PASS catalog touch ocr 1440
+PASS catalog touch fonts 1440
+PASS catalog touch resizer 1440
+PASS catalog touch watermark 1440
+PASS catalog touch cloaker 1440
+PASS catalog touch clean 1440
+PASS catalog touch captions 1440
+PASS catalog touch compress 1440
+PASS catalog touch audio 1440
+PASS catalog touch vresize 1440
+PASS catalog touch trim 1440
+PASS catalog touch vm 1440
+PASS catalog touch preview 1440
+PASS catalog touch batch 1440
+PASS catalog touch pro 1440
+PASS catalog Enter opens 1440
+PASS catalog tap opens 1440
+PASS direct route ocr 1440
+PASS route errors ocr 1440 []
+PASS free ocr 1440
+FAIL upload keyboard ocr/oc-drop 1440 {"id":"oc-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit ocr/oc-drop 1440
+PASS control horizontal bounds ocr 1440 []
+PASS native keyboard controls ocr 1440 []
+PASS overflow ocr 1440 {"viewport":1440,"content":1440}
+PASS touch OCR chooser 1440
+FAIL tab reaches OCR 1440 ["A:#view","A:#","tools-trigger","A:#como-funciona","A:#faq","A:#pro","nav-back","BODY:Pular para o conteúdo\n  \n   \n    \n "]
+PASS visible focus OCR 1440 []
+PASS direct route fonts 1440
+PASS route errors fonts 1440 []
+PASS free fonts 1440
+PASS control horizontal bounds fonts 1440 []
+PASS native keyboard controls fonts 1440 []
+PASS overflow fonts 1440 {"viewport":1440,"content":1440}
+PASS direct route resizer 1440
+PASS route errors resizer 1440 []
+PASS free resizer 1440
+FAIL upload keyboard resizer/rz-drop 1440 {"id":"rz-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit resizer/rz-drop 1440
+PASS control horizontal bounds resizer 1440 []
+PASS native keyboard controls resizer 1440 []
+PASS overflow resizer 1440 {"viewport":1440,"content":1440}
+PASS direct route watermark 1440
+PASS route errors watermark 1440 []
+PASS free watermark 1440
+FAIL upload keyboard watermark/wm-drop 1440 {"id":"wm-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit watermark/wm-drop 1440
+PASS control horizontal bounds watermark 1440 []
+PASS native keyboard controls watermark 1440 []
+PASS overflow watermark 1440 {"viewport":1440,"content":1440}
+PASS direct route cloaker 1440
+PASS route errors cloaker 1440 []
+PASS gate cloaker 1440
+PASS overflow cloaker 1440 {"viewport":1440,"content":1440}
+PASS direct route clean 1440
+PASS route errors clean 1440 []
+PASS gate clean 1440
+PASS overflow clean 1440 {"viewport":1440,"content":1440}
+PASS direct route captions 1440
+PASS route errors captions 1440 []
+PASS gate captions 1440
+PASS overflow captions 1440 {"viewport":1440,"content":1440}
+PASS gate CTA 1440
+PASS direct route compress 1440
+PASS route errors compress 1440 []
+PASS gate compress 1440
+PASS overflow compress 1440 {"viewport":1440,"content":1440}
+PASS direct route audio 1440
+PASS route errors audio 1440 []
+PASS gate audio 1440
+PASS overflow audio 1440 {"viewport":1440,"content":1440}
+PASS direct route vresize 1440
+PASS route errors vresize 1440 []
+PASS gate vresize 1440
+PASS overflow vresize 1440 {"viewport":1440,"content":1440}
+PASS direct route trim 1440
+PASS route errors trim 1440 []
+PASS gate trim 1440
+PASS overflow trim 1440 {"viewport":1440,"content":1440}
+PASS direct route vm 1440
+PASS route errors vm 1440 []
+PASS gate vm 1440
+PASS overflow vm 1440 {"viewport":1440,"content":1440}
+PASS direct route preview 1440
+PASS route errors preview 1440 []
+PASS gate preview 1440
+PASS overflow preview 1440 {"viewport":1440,"content":1440}
+PASS direct route batch 1440
+PASS route errors batch 1440 []
+PASS gate batch 1440
+PASS overflow batch 1440 {"viewport":1440,"content":1440}
+PASS direct route pro 1440
+PASS route errors pro 1440 []
+PASS overflow pro 1440 {"viewport":1440,"content":1440}
+PASS tab reaches Pro 1440 ["A:#view","A:#","tools-trigger","A:#como-funciona","A:#faq","A:#pro","nav-back","pr-code","pr-activate","pr-checkout","BODY:Pular para o conteúdo\n  \n   \n    \n "]
+PASS visible focus Pro 1440 [{"token":850,"key":"pr-code","id":"pr-code","tag":"INPUT","outline":"none","width":"3px","shadow":"rgba(53, 255, 143, 0.35) 0px 0px 0px 1px","border":"rgb(53, 255, 143)","visible":true,"inDrawer":false}]
+PASS unlocked cloaker 1440
+PASS overflow cloaker unlocked 1440 {"viewport":1440,"content":1440}
+FAIL upload keyboard cloaker/cl-drop 1440 {"id":"cl-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit cloaker/cl-drop 1440
+FAIL upload keyboard cloaker/cl-imgdrop 1440 {"id":"cl-imgdrop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit cloaker/cl-imgdrop 1440
+PASS control horizontal bounds cloaker 1440 []
+PASS native keyboard controls cloaker 1440 []
+PASS unlocked clean 1440
+PASS overflow clean unlocked 1440 {"viewport":1440,"content":1440}
+FAIL upload keyboard clean/cn-drop 1440 {"id":"cn-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit clean/cn-drop 1440
+PASS control horizontal bounds clean 1440 []
+PASS native keyboard controls clean 1440 []
+PASS unlocked captions 1440
+PASS overflow captions unlocked 1440 {"viewport":1440,"content":1440}
+FAIL upload keyboard captions/cp-drop 1440 {"id":"cp-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit captions/cp-drop 1440
+PASS control horizontal bounds captions 1440 []
+PASS native keyboard controls captions 1440 []
+PASS unlocked compress 1440
+PASS overflow compress unlocked 1440 {"viewport":1440,"content":1440}
+FAIL upload keyboard compress/cc-drop 1440 {"id":"cc-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit compress/cc-drop 1440
+PASS control horizontal bounds compress 1440 []
+PASS native keyboard controls compress 1440 []
+PASS unlocked audio 1440
+PASS overflow audio unlocked 1440 {"viewport":1440,"content":1440}
+FAIL upload keyboard audio/au-vdrop 1440 {"id":"au-vdrop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit audio/au-vdrop 1440
+FAIL upload keyboard audio/au-odrop 1440 {"id":"au-odrop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit audio/au-odrop 1440
+PASS control horizontal bounds audio 1440 []
+PASS native keyboard controls audio 1440 []
+PASS unlocked vresize 1440
+PASS overflow vresize unlocked 1440 {"viewport":1440,"content":1440}
+FAIL upload keyboard vresize/vr-drop 1440 {"id":"vr-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit vresize/vr-drop 1440
+PASS control horizontal bounds vresize 1440 []
+PASS native keyboard controls vresize 1440 []
+PASS unlocked trim 1440
+PASS overflow trim unlocked 1440 {"viewport":1440,"content":1440}
+FAIL upload keyboard trim/tr-drop 1440 {"id":"tr-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit trim/tr-drop 1440
+PASS control horizontal bounds trim 1440 []
+PASS native keyboard controls trim 1440 []
+PASS unlocked vm 1440
+PASS overflow vm unlocked 1440 {"viewport":1440,"content":1440}
+FAIL upload keyboard vm/vm-drop 1440 {"id":"vm-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit vm/vm-drop 1440
+PASS control horizontal bounds vm 1440 []
+PASS native keyboard controls vm 1440 []
+PASS unlocked preview 1440
+PASS overflow preview unlocked 1440 {"viewport":1440,"content":1440}
+FAIL upload keyboard preview/pv-drop 1440 {"id":"pv-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit preview/pv-drop 1440
+PASS control horizontal bounds preview 1440 []
+PASS native keyboard controls preview 1440 []
+PASS unlocked batch 1440
+PASS overflow batch unlocked 1440 {"viewport":1440,"content":1440}
+FAIL upload keyboard batch/bt-drop 1440 {"id":"bt-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit batch/bt-drop 1440
+PASS control horizontal bounds batch 1440 []
+PASS native keyboard controls batch 1440 []
+PASS locks hidden cards 1440
+PASS locks restored cards 1440
+PASS history back 1440
+PASS history forward 1440
+PASS anchor ferramentas 1440
+PASS anchor como-funciona 1440
+PASS unknown home 1440
+PASS hover intent waits 1440
+PASS hover opens 1440
+PASS active item 1440
+PASS hover closes 1440
+PASS arrow first link 1440
+PASS Esc focus trigger 1440
+PASS desktop complete tab order 1440 ["#ocr","#fonts","#resizer","#watermark","#clean","#cloaker","#captions","#compress","#audio","#vresize","#trim","#vm","#preview","#batch","#ferramentas","#pro"]
+PASS desktop keyboard navigates 1440
+PASS FAQ keyboard 1 1440
+PASS FAQ keyboard 2 1440
+PASS FAQ keyboard 3 1440
+PASS FAQ keyboard 4 1440
+PASS FAQ keyboard 5 1440
+PASS FAQ keyboard 6 1440
+PASS FAQ keyboard 7 1440
+PASS FAQ keyboard 8 1440
+PASS FAQ keyboard 9 1440
+PASS overflow faq 1440 {"viewport":1440,"content":1440}
+PASS overflow footer 1440 {"viewport":1440,"content":1440}
+PASS link ANATA DO HOT
+PASS link Conheça o estúdio ↗
+PASS link Todas as ferramentas
+PASS link Texto
+PASS link Imagem
+PASS link Vídeo
+PASS link Lote
+PASS link Plano e ativação
+PASS link Pagar R$ 29,99 / 30 dias ↗ 200
+PASS link Como funciona
+PASS link Dúvidas frequentes
+PASS link Atendimento da compra ↗ 200
+PASS link Privacidade e uso
+PASS link Voltar ao início ↑
+PASS JSON-LD types
+PASS FAQ schema copy
+PASS canonical and OG absolute
+PASS public robots.txt "User-agent: *\nAllow: /\nSitemap: https://estudio-criativos.vercel.app/sitemap.xml\n"
+PASS public sitemap.xml "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://estudio-criativos.vercel.app/</loc></url></urlset>\n"
+PASS Pages subpath coin
+PASS zero runtime errors 1440 []
+PASS home contract 320
+PASS hero asset 320
+PASS overflow home 320 {"viewport":320,"content":320}
+PASS overflow catalogo 320 {"viewport":320,"content":320}
+PASS visible focus catalog 320 []
+PASS catalog 15 cards keyboard 320 ["ocr","fonts","resizer","watermark","clean","cloaker","captions","compress","audio","vresize","trim","vm","preview","batch","pro"]
+PASS catalog touch ocr 320
+PASS catalog touch fonts 320
+PASS catalog touch resizer 320
+PASS catalog touch watermark 320
+PASS catalog touch cloaker 320
+PASS catalog touch clean 320
+PASS catalog touch captions 320
+PASS catalog touch compress 320
+PASS catalog touch audio 320
+PASS catalog touch vresize 320
+PASS catalog touch trim 320
+PASS catalog touch vm 320
+PASS catalog touch preview 320
+PASS catalog touch batch 320
+PASS catalog touch pro 320
+PASS catalog Enter opens 320
+PASS catalog tap opens 320
+PASS direct route ocr 320
+PASS route errors ocr 320 []
+PASS free ocr 320
+FAIL upload keyboard ocr/oc-drop 320 {"id":"oc-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit ocr/oc-drop 320
+PASS control horizontal bounds ocr 320 []
+PASS native keyboard controls ocr 320 []
+PASS overflow ocr 320 {"viewport":320,"content":320}
+PASS touch OCR chooser 320
+FAIL tab reaches OCR 320 ["A:#view","A:#","menu-toggle","nav-back","BODY:Pular para o conteúdo\n  \n   \n    \n "]
+PASS visible focus OCR 320 []
+PASS direct route fonts 320
+PASS route errors fonts 320 []
+PASS free fonts 320
+PASS control horizontal bounds fonts 320 []
+PASS native keyboard controls fonts 320 []
+PASS overflow fonts 320 {"viewport":320,"content":320}
+PASS direct route resizer 320
+PASS route errors resizer 320 []
+PASS free resizer 320
+FAIL upload keyboard resizer/rz-drop 320 {"id":"rz-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit resizer/rz-drop 320
+PASS control horizontal bounds resizer 320 []
+PASS native keyboard controls resizer 320 []
+PASS overflow resizer 320 {"viewport":320,"content":320}
+PASS direct route watermark 320
+PASS route errors watermark 320 []
+PASS free watermark 320
+FAIL upload keyboard watermark/wm-drop 320 {"id":"wm-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit watermark/wm-drop 320
+PASS control horizontal bounds watermark 320 []
+PASS native keyboard controls watermark 320 []
+PASS overflow watermark 320 {"viewport":320,"content":320}
+PASS direct route cloaker 320
+PASS route errors cloaker 320 []
+PASS gate cloaker 320
+PASS overflow cloaker 320 {"viewport":320,"content":320}
+PASS direct route clean 320
+PASS route errors clean 320 []
+PASS gate clean 320
+PASS overflow clean 320 {"viewport":320,"content":320}
+PASS direct route captions 320
+PASS route errors captions 320 []
+PASS gate captions 320
+PASS overflow captions 320 {"viewport":320,"content":320}
+PASS direct route compress 320
+PASS route errors compress 320 []
+PASS gate compress 320
+PASS overflow compress 320 {"viewport":320,"content":320}
+PASS direct route audio 320
+PASS route errors audio 320 []
+PASS gate audio 320
+PASS overflow audio 320 {"viewport":320,"content":320}
+PASS direct route vresize 320
+PASS route errors vresize 320 []
+PASS gate vresize 320
+PASS overflow vresize 320 {"viewport":320,"content":320}
+PASS direct route trim 320
+PASS route errors trim 320 []
+PASS gate trim 320
+PASS overflow trim 320 {"viewport":320,"content":320}
+PASS direct route vm 320
+PASS route errors vm 320 []
+PASS gate vm 320
+PASS overflow vm 320 {"viewport":320,"content":320}
+PASS direct route preview 320
+PASS route errors preview 320 []
+PASS gate preview 320
+PASS overflow preview 320 {"viewport":320,"content":320}
+PASS direct route batch 320
+PASS route errors batch 320 []
+PASS gate batch 320
+PASS overflow batch 320 {"viewport":320,"content":320}
+PASS direct route pro 320
+PASS route errors pro 320 []
+PASS overflow pro 320 {"viewport":320,"content":320}
+PASS tab reaches Pro 320 ["A:#view","A:#","menu-toggle","nav-back","pr-code","pr-activate","pr-checkout","BODY:Pular para o conteúdo\n  \n   \n    \n "]
+PASS visible focus Pro 320 [{"token":1154,"key":"pr-code","id":"pr-code","tag":"INPUT","outline":"none","width":"3px","shadow":"rgba(53, 255, 143, 0.35) 0px 0px 0px 1px","border":"rgb(53, 255, 143)","visible":true,"inDrawer":false}]
+PASS unlocked cloaker 320
+PASS overflow cloaker unlocked 320 {"viewport":320,"content":320}
+FAIL upload keyboard cloaker/cl-drop 320 {"id":"cl-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit cloaker/cl-drop 320
+FAIL upload keyboard cloaker/cl-imgdrop 320 {"id":"cl-imgdrop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit cloaker/cl-imgdrop 320
+PASS control horizontal bounds cloaker 320 []
+PASS native keyboard controls cloaker 320 []
+PASS unlocked clean 320
+PASS overflow clean unlocked 320 {"viewport":320,"content":320}
+FAIL upload keyboard clean/cn-drop 320 {"id":"cn-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit clean/cn-drop 320
+PASS control horizontal bounds clean 320 []
+PASS native keyboard controls clean 320 []
+PASS unlocked captions 320
+PASS overflow captions unlocked 320 {"viewport":320,"content":320}
+FAIL upload keyboard captions/cp-drop 320 {"id":"cp-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit captions/cp-drop 320
+PASS control horizontal bounds captions 320 []
+PASS native keyboard controls captions 320 []
+PASS unlocked compress 320
+FAIL overflow compress unlocked 320 {"viewport":320,"content":364}
+FAIL upload keyboard compress/cc-drop 320 {"id":"cc-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit compress/cc-drop 320
+FAIL control horizontal bounds compress 320 [{"id":"cc-tgt","tag":"SELECT","x":30,"right":364}]
+PASS native keyboard controls compress 320 []
+PASS unlocked audio 320
+PASS overflow audio unlocked 320 {"viewport":320,"content":320}
+FAIL upload keyboard audio/au-vdrop 320 {"id":"au-vdrop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit audio/au-vdrop 320
+FAIL upload keyboard audio/au-odrop 320 {"id":"au-odrop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit audio/au-odrop 320
+PASS control horizontal bounds audio 320 []
+PASS native keyboard controls audio 320 []
+PASS unlocked vresize 320
+FAIL overflow vresize unlocked 320 {"viewport":320,"content":387}
+FAIL upload keyboard vresize/vr-drop 320 {"id":"vr-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit vresize/vr-drop 320
+FAIL control horizontal bounds vresize 320 [{"id":"vr-fmt","tag":"SELECT","x":30,"right":387}]
+PASS native keyboard controls vresize 320 []
+PASS unlocked trim 320
+PASS overflow trim unlocked 320 {"viewport":320,"content":320}
+FAIL upload keyboard trim/tr-drop 320 {"id":"tr-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit trim/tr-drop 320
+PASS control horizontal bounds trim 320 []
+PASS native keyboard controls trim 320 []
+PASS unlocked vm 320
+PASS overflow vm unlocked 320 {"viewport":320,"content":320}
+FAIL upload keyboard vm/vm-drop 320 {"id":"vm-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit vm/vm-drop 320
+PASS control horizontal bounds vm 320 []
+PASS native keyboard controls vm 320 []
+PASS unlocked preview 320
+PASS overflow preview unlocked 320 {"viewport":320,"content":320}
+FAIL upload keyboard preview/pv-drop 320 {"id":"pv-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit preview/pv-drop 320
+PASS control horizontal bounds preview 320 []
+PASS native keyboard controls preview 320 []
+PASS unlocked batch 320
+PASS overflow batch unlocked 320 {"viewport":320,"content":320}
+FAIL upload keyboard batch/bt-drop 320 {"id":"bt-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit batch/bt-drop 320
+PASS control horizontal bounds batch 320 []
+PASS native keyboard controls batch 320 []
+PASS locks hidden cards 320
+PASS locks restored cards 320
+PASS history back 320
+PASS history forward 320
+PASS anchor ferramentas 320
+PASS anchor como-funciona 320
+PASS unknown home 320
+PASS mobile modal 320
+PASS mobile disclosure 320
+PASS single accordion 320
+PASS mobile active item 320
+PASS visible focus drawer 320 []
+PASS drawer tab contained 320
+PASS mobile Esc disclosure 320
+PASS mobile Esc drawer 320
+PASS mobile focus return 320
+PASS mobile route closes 320
+PASS mobile keyboard first image 320
+PASS mobile keyboard navigates 320
+PASS FAQ keyboard 1 320
+PASS FAQ keyboard 2 320
+PASS FAQ keyboard 3 320
+PASS FAQ keyboard 4 320
+PASS FAQ keyboard 5 320
+PASS FAQ keyboard 6 320
+PASS FAQ keyboard 7 320
+PASS FAQ keyboard 8 320
+PASS FAQ keyboard 9 320
+PASS overflow faq 320 {"viewport":320,"content":320}
+PASS overflow footer 320 {"viewport":320,"content":320}
+PASS zero runtime errors 320 []
+PASS home contract 1024
+PASS hero asset 1024
+PASS overflow home 1024 {"viewport":1024,"content":1024}
+PASS overflow catalogo 1024 {"viewport":1024,"content":1024}
+PASS visible focus catalog 1024 []
+PASS catalog 15 cards keyboard 1024 ["ocr","fonts","resizer","watermark","clean","cloaker","captions","compress","audio","vresize","trim","vm","preview","batch","pro"]
+PASS catalog touch ocr 1024
+PASS catalog touch fonts 1024
+PASS catalog touch resizer 1024
+PASS catalog touch watermark 1024
+PASS catalog touch cloaker 1024
+PASS catalog touch clean 1024
+PASS catalog touch captions 1024
+PASS catalog touch compress 1024
+PASS catalog touch audio 1024
+PASS catalog touch vresize 1024
+PASS catalog touch trim 1024
+PASS catalog touch vm 1024
+PASS catalog touch preview 1024
+PASS catalog touch batch 1024
+PASS catalog touch pro 1024
+PASS catalog Enter opens 1024
+PASS catalog tap opens 1024
+PASS direct route ocr 1024
+PASS route errors ocr 1024 []
+PASS free ocr 1024
+FAIL upload keyboard ocr/oc-drop 1024 {"id":"oc-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit ocr/oc-drop 1024
+PASS control horizontal bounds ocr 1024 []
+PASS native keyboard controls ocr 1024 []
+PASS overflow ocr 1024 {"viewport":1024,"content":1024}
+PASS touch OCR chooser 1024
+FAIL tab reaches OCR 1024 ["A:#view","A:#","tools-trigger","A:#como-funciona","A:#faq","A:#pro","nav-back","BODY:Pular para o conteúdo\n  \n   \n    \n "]
+PASS visible focus OCR 1024 []
+PASS direct route fonts 1024
+PASS route errors fonts 1024 []
+PASS free fonts 1024
+PASS control horizontal bounds fonts 1024 []
+PASS native keyboard controls fonts 1024 []
+PASS overflow fonts 1024 {"viewport":1024,"content":1024}
+PASS direct route resizer 1024
+PASS route errors resizer 1024 []
+PASS free resizer 1024
+FAIL upload keyboard resizer/rz-drop 1024 {"id":"rz-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit resizer/rz-drop 1024
+PASS control horizontal bounds resizer 1024 []
+PASS native keyboard controls resizer 1024 []
+PASS overflow resizer 1024 {"viewport":1024,"content":1024}
+PASS direct route watermark 1024
+PASS route errors watermark 1024 []
+PASS free watermark 1024
+FAIL upload keyboard watermark/wm-drop 1024 {"id":"wm-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit watermark/wm-drop 1024
+PASS control horizontal bounds watermark 1024 []
+PASS native keyboard controls watermark 1024 []
+PASS overflow watermark 1024 {"viewport":1024,"content":1024}
+PASS direct route cloaker 1024
+PASS route errors cloaker 1024 []
+PASS gate cloaker 1024
+PASS overflow cloaker 1024 {"viewport":1024,"content":1024}
+PASS direct route clean 1024
+PASS route errors clean 1024 []
+PASS gate clean 1024
+PASS overflow clean 1024 {"viewport":1024,"content":1024}
+PASS direct route captions 1024
+PASS route errors captions 1024 []
+PASS gate captions 1024
+PASS overflow captions 1024 {"viewport":1024,"content":1024}
+PASS direct route compress 1024
+PASS route errors compress 1024 []
+PASS gate compress 1024
+PASS overflow compress 1024 {"viewport":1024,"content":1024}
+PASS direct route audio 1024
+PASS route errors audio 1024 []
+PASS gate audio 1024
+PASS overflow audio 1024 {"viewport":1024,"content":1024}
+PASS direct route vresize 1024
+PASS route errors vresize 1024 []
+PASS gate vresize 1024
+PASS overflow vresize 1024 {"viewport":1024,"content":1024}
+PASS direct route trim 1024
+PASS route errors trim 1024 []
+PASS gate trim 1024
+PASS overflow trim 1024 {"viewport":1024,"content":1024}
+PASS direct route vm 1024
+PASS route errors vm 1024 []
+PASS gate vm 1024
+PASS overflow vm 1024 {"viewport":1024,"content":1024}
+PASS direct route preview 1024
+PASS route errors preview 1024 []
+PASS gate preview 1024
+PASS overflow preview 1024 {"viewport":1024,"content":1024}
+PASS direct route batch 1024
+PASS route errors batch 1024 []
+PASS gate batch 1024
+PASS overflow batch 1024 {"viewport":1024,"content":1024}
+PASS direct route pro 1024
+PASS route errors pro 1024 []
+PASS overflow pro 1024 {"viewport":1024,"content":1024}
+PASS tab reaches Pro 1024 ["A:#view","A:#","tools-trigger","A:#como-funciona","A:#faq","A:#pro","nav-back","pr-code","pr-activate","pr-checkout","BODY:Pular para o conteúdo\n  \n   \n    \n "]
+PASS visible focus Pro 1024 [{"token":1154,"key":"pr-code","id":"pr-code","tag":"INPUT","outline":"none","width":"3px","shadow":"rgba(53, 255, 143, 0.35) 0px 0px 0px 1px","border":"rgb(53, 255, 143)","visible":true,"inDrawer":false}]
+PASS unlocked cloaker 1024
+PASS overflow cloaker unlocked 1024 {"viewport":1024,"content":1024}
+FAIL upload keyboard cloaker/cl-drop 1024 {"id":"cl-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit cloaker/cl-drop 1024
+FAIL upload keyboard cloaker/cl-imgdrop 1024 {"id":"cl-imgdrop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit cloaker/cl-imgdrop 1024
+PASS control horizontal bounds cloaker 1024 []
+PASS native keyboard controls cloaker 1024 []
+PASS unlocked clean 1024
+PASS overflow clean unlocked 1024 {"viewport":1024,"content":1024}
+FAIL upload keyboard clean/cn-drop 1024 {"id":"cn-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit clean/cn-drop 1024
+PASS control horizontal bounds clean 1024 []
+PASS native keyboard controls clean 1024 []
+PASS unlocked captions 1024
+PASS overflow captions unlocked 1024 {"viewport":1024,"content":1024}
+FAIL upload keyboard captions/cp-drop 1024 {"id":"cp-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit captions/cp-drop 1024
+PASS control horizontal bounds captions 1024 []
+PASS native keyboard controls captions 1024 []
+PASS unlocked compress 1024
+PASS overflow compress unlocked 1024 {"viewport":1024,"content":1024}
+FAIL upload keyboard compress/cc-drop 1024 {"id":"cc-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit compress/cc-drop 1024
+PASS control horizontal bounds compress 1024 []
+PASS native keyboard controls compress 1024 []
+PASS unlocked audio 1024
+PASS overflow audio unlocked 1024 {"viewport":1024,"content":1024}
+FAIL upload keyboard audio/au-vdrop 1024 {"id":"au-vdrop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit audio/au-vdrop 1024
+FAIL upload keyboard audio/au-odrop 1024 {"id":"au-odrop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit audio/au-odrop 1024
+PASS control horizontal bounds audio 1024 []
+PASS native keyboard controls audio 1024 []
+PASS unlocked vresize 1024
+PASS overflow vresize unlocked 1024 {"viewport":1024,"content":1024}
+FAIL upload keyboard vresize/vr-drop 1024 {"id":"vr-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit vresize/vr-drop 1024
+PASS control horizontal bounds vresize 1024 []
+PASS native keyboard controls vresize 1024 []
+PASS unlocked trim 1024
+PASS overflow trim unlocked 1024 {"viewport":1024,"content":1024}
+FAIL upload keyboard trim/tr-drop 1024 {"id":"tr-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit trim/tr-drop 1024
+PASS control horizontal bounds trim 1024 []
+PASS native keyboard controls trim 1024 []
+PASS unlocked vm 1024
+PASS overflow vm unlocked 1024 {"viewport":1024,"content":1024}
+FAIL upload keyboard vm/vm-drop 1024 {"id":"vm-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit vm/vm-drop 1024
+PASS control horizontal bounds vm 1024 []
+PASS native keyboard controls vm 1024 []
+PASS unlocked preview 1024
+PASS overflow preview unlocked 1024 {"viewport":1024,"content":1024}
+FAIL upload keyboard preview/pv-drop 1024 {"id":"pv-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit preview/pv-drop 1024
+PASS control horizontal bounds preview 1024 []
+PASS native keyboard controls preview 1024 []
+PASS unlocked batch 1024
+PASS overflow batch unlocked 1024 {"viewport":1024,"content":1024}
+FAIL upload keyboard batch/bt-drop 1024 {"id":"bt-drop","tabIndex":-1,"role":null,"file":true}
+PASS upload touch hit batch/bt-drop 1024
+PASS control horizontal bounds batch 1024 []
+PASS native keyboard controls batch 1024 []
+PASS locks hidden cards 1024
+PASS locks restored cards 1024
+PASS history back 1024
+PASS history forward 1024
+PASS anchor ferramentas 1024
+PASS anchor como-funciona 1024
+PASS unknown home 1024
+PASS hover intent waits 1024
+PASS hover opens 1024
+PASS active item 1024
+PASS hover closes 1024
+PASS arrow first link 1024
+PASS Esc focus trigger 1024
+PASS desktop complete tab order 1024 ["#ocr","#fonts","#resizer","#watermark","#clean","#cloaker","#captions","#compress","#audio","#vresize","#trim","#vm","#preview","#batch","#ferramentas","#pro"]
+PASS desktop keyboard navigates 1024
+PASS FAQ keyboard 1 1024
+PASS FAQ keyboard 2 1024
+PASS FAQ keyboard 3 1024
+PASS FAQ keyboard 4 1024
+PASS FAQ keyboard 5 1024
+PASS FAQ keyboard 6 1024
+PASS FAQ keyboard 7 1024
+PASS FAQ keyboard 8 1024
+PASS FAQ keyboard 9 1024
+PASS overflow faq 1024 {"viewport":1024,"content":1024}
+PASS overflow footer 1024 {"viewport":1024,"content":1024}
+PASS zero runtime errors 1024 []
+PASS coin static reduce 390 {"a":{"transform":"matrix(0.987688, -0.156434, 0.156434, 0.987688, 0, 0)","animation":"none","x":14.800658226013184,"y":520.4881591796875},"b":{"transform":"matrix(0.987688, -0.156434, 0.156434, 0.987688, 0, 0)","animation":"none","x":14.800658226013184,"y":520.4881591796875}}
+PASS reduce no running animation 390
+PASS drawer motion reduce [{"transform":"none","animation":"none","running":false},{"transform":"none","animation":"none","running":false},{"transform":"none","animation":"none","running":false},{"transform":"none","animation":"none","running":false},{"transform":"none","animation":"none","running":false}]
+PASS coin static no-preference 390 {"a":{"transform":"matrix(0.987688, -0.156434, 0.156434, 0.987688, 0, 0)","animation":"none","x":14.800658226013184,"y":520.4881591796875},"b":{"transform":"matrix(0.987688, -0.156434, 0.156434, 0.987688, 0, 0)","animation":"none","x":14.800658226013184,"y":520.4881591796875}}
+PASS drawer motion no-preference [{"transform":"matrix(1, 0, 0, 1, 336.403, 0)","animation":"drawer-in","running":true},{"transform":"matrix(1, 0, 0, 1, 51.6432, 0)","animation":"drawer-in","running":true},{"transform":"matrix(1, 0, 0, 1, 1.65953, 0)","animation":"drawer-in","running":true},{"transform":"none","animation":"drawer-in","running":false},{"transform":"none","animation":"drawer-in","running":false}]
+PASS coin static reduce 1440 {"a":{"transform":"matrix(0.987688, -0.156434, 0.156434, 0.987688, 0, 0)","animation":"none","x":784.9261474609375,"y":148.19175720214844},"b":{"transform":"matrix(0.987688, -0.156434, 0.156434, 0.987688, 0, 0)","animation":"none","x":784.9261474609375,"y":148.19175720214844}}
+PASS reduce no running animation 1440
+PASS coin static no-preference 1440 {"a":{"transform":"matrix(0.987688, -0.156434, 0.156434, 0.987688, 0, 0)","animation":"none","x":784.9261474609375,"y":148.19175720214844},"b":{"transform":"matrix(0.987688, -0.156434, 0.156434, 0.987688, 0, 0)","animation":"none","x":784.9261474609375,"y":148.19175720214844}}
+PASS price consistency 5205 {"port":5205,"shell":"ACESSO POR 30 DIASR$29,99Renovação manual · sem recorrênciaPagar R$ 29,99 ↗Já tem código? Ative seu Pro →","schema":"29.99","offer":"R$ 29,99 / 30 dias","checkout":"Pagar R$ 29,99 agora →","whatsappClaim":true,"whatsappLinks":0,"pix":null}
+FAIL WhatsApp channel 5205 {"port":5205,"shell":"ACESSO POR 30 DIASR$29,99Renovação manual · sem recorrênciaPagar R$ 29,99 ↗Já tem código? Ative seu Pro →","schema":"29.99","offer":"R$ 29,99 / 30 dias","checkout":"Pagar R$ 29,99 agora →","whatsappClaim":true,"whatsappLinks":0,"pix":null}
+FAIL price consistency 5206 {"port":5206,"shell":"ACESSO POR 30 DIASR$29,99Renovação manual · sem recorrênciaPagar R$ 29,99 ↗Já tem código? Ative seu Pro →","schema":"29.99","offer":"R$ 37,50 / 30 dias","checkout":"Pagar R$ 37,50 agora →","whatsappClaim":true,"whatsappLinks":0,"pix":null}
+FAIL WhatsApp channel 5206 {"port":5206,"shell":"ACESSO POR 30 DIASR$29,99Renovação manual · sem recorrênciaPagar R$ 29,99 ↗Já tem código? Ative seu Pro →","schema":"29.99","offer":"R$ 37,50 / 30 dias","checkout":"Pagar R$ 37,50 agora →","whatsappClaim":true,"whatsappLinks":0,"pix":null}
+FAIL price consistency 5209 {"port":5209,"shell":"ACESSO POR 30 DIASR$29,99Renovação manual · sem recorrênciaPagar R$ 29,99 ↗Já tem código? Ative seu Pro →","schema":"29.99","offer":"R$ 37,50 / 30 dias","checkout":"Pagar R$ 37,50 agora →","whatsappClaim":true,"whatsappLinks":0,"pix":"00020101021226370014br.gov.bcb.pix0115qa@example.test520400005303986540537.505802BR5920Estudio de Criativos6009SAO PAULO62070503***6304E7ED"}
+FAIL WhatsApp channel 5209 {"port":5209,"shell":"ACESSO POR 30 DIASR$29,99Renovação manual · sem recorrênciaPagar R$ 29,99 ↗Já tem código? Ative seu Pro →","schema":"29.99","offer":"R$ 37,50 / 30 dias","checkout":"Pagar R$ 37,50 agora →","whatsappClaim":true,"whatsappLinks":0,"pix":"00020101021226370014br.gov.bcb.pix0115qa@example.test520400005303986540537.505802BR5920Estudio de Criativos6009SAO PAULO62070503***6304E7ED"}
+TOTAL 920/1009; runtime errors 0
+
+EXIT=1

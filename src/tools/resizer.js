@@ -1,9 +1,9 @@
 // ============================================================
 // Tool 1 — Redimensionar criativos para formatos de anúncio
-// (referência rateiohot.com: "redimensionar" era vídeo-first;
-//  aqui foca imagem, que é o uso real de quem roda tráfego)
+// Foco em imagem; o redimensionamento de vídeo tem ferramenta própria.
 // ============================================================
 import { RATIOS, loadImage, drawCover, drawContained, download, slug } from '../lib/canvas.js';
+import { bindFileButton, checkMedia, fileLimit } from '../lib/vtool.js';
 
 // ---- zip mínimo (sem compressão, "store") ----
 const CRC = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -40,8 +40,8 @@ export function initResizer(root, { toast }) {
   root.innerHTML = `
   <section class="card">
     <h2>Redimensionar criativos</h2>
-    <p class="sub">Exporte no tamanho exato do destino — sem esticar, sem surpresa no anúncio.</p>
-    <div class="drop" id="rz-drop">📁 <b>Arraste imagens aqui</b> ou clique para escolher<br><small>até ${MAX_FILES} imagens · 25 MB cada · JPG/PNG/WebP</small>
+    <p class="sub">Imagens → recorte central ou encaixe com fundo → PNG/JPG nas dimensões escolhidas. Baixe o formato atual ou um ZIP com os formatos marcados por imagem.</p>
+    <div class="drop" id="rz-drop">📁 <b>Arraste imagens aqui</b> ou clique para escolher<br><small>Até ${MAX_FILES} imagens · ${fileLimit(MAX_BYTES)} cada · formato legível pelo navegador</small>
       <input type="file" id="rz-input" accept="image/*" multiple hidden>
     </div>
     <div class="row" style="margin-top:14px"><div class="opts" id="rz-ratios"></div></div>
@@ -88,11 +88,11 @@ export function initResizer(root, { toast }) {
   }
 
   // ---------- controles ----------
-  modeSel.onchange = () => { $('#rz-colorwrap').hidden = modeSel.value !== 'solid'; renderPreviews(); };
+  modeSel.onchange = () => { state.mode = modeSel.value; $('#rz-colorwrap').hidden = modeSel.value !== 'solid'; renderPreviews(); };
   colorIn.oninput = () => { state.color = colorIn.value; renderPreviews(); };
   typeSel.onchange = () => { state.out = typeSel.value; };
 
-  drop.onclick = () => input.click();
+  bindFileButton(drop, input);
   drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('over'); };
   drop.ondragleave = () => drop.classList.remove('over');
   drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('over'); addFiles(e.dataTransfer.files); };
@@ -131,8 +131,8 @@ export function initResizer(root, { toast }) {
   async function addFiles(list) {
     for (const f of [...list]) {
       if (jobs.length >= MAX_FILES) { toast(`Máximo de ${MAX_FILES} imagens por vez`, 'err'); break; }
-      if (!f.type.startsWith('image/')) continue;
-      if (f.size > MAX_BYTES) { toast('Imagem acima de 25 MB pulada', 'err'); continue; }
+      const err = checkMedia(f, 'image', MAX_BYTES);
+      if (err) { toast(err, 'err'); continue; }
       try {
         const L = await loadImage(f);
         jobs.push({ ...L, file: f, formats: new Set([state.ratio]) });

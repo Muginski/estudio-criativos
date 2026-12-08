@@ -4,7 +4,7 @@
 // tilé diagonal queimados no frame, com prévia ao vivo por seek.
 // ============================================================
 import { processVideo, probeVideo, showVideoResult, framePreview, fmtBytes } from '../lib/video.js';
-import { bindDrop, checkVideo, fileLine, outName } from '../lib/vtool.js';
+import { bindDrop, checkVideo, fileLine, outName, VIDEO_INPUT_HINT } from '../lib/vtool.js';
 
 const POS = { bl: 'baixo-esq', bc: 'baixo-centro', br: 'baixo-dir', tl: 'topo-esq', tc: 'topo-centro', tr: 'topo-dir' };
 
@@ -12,9 +12,9 @@ export function initVM(root, { toast }) {
   root.innerHTML = `
   <section class="card gated">
     <h2>Marca em vídeo <span class="badge-pro">PRO</span></h2>
-    <p class="sub">Legenda queimada na posição certa — ou sua marca repetida em tilé contra print solto do seu material.</p>
+    <p class="sub">Vídeo + texto → legenda em uma das seis posições ou marca repetida → vídeo recodificado em MP4 ou WebM conforme o navegador.</p>
     <div class="drop" id="vm-drop">🎬 <b>Arraste o vídeo aqui</b> ou clique para escolher<input type="file" id="vm-input" accept="video/*" hidden>
-      <small>MP4/MOV/WebM · 33 MB máx · 180 s máx</small></div>
+      <small>${VIDEO_INPUT_HINT}</small></div>
     <div id="vm-info"></div>
     <div id="vm-edit" hidden>
       <div class="stage" style="margin-top:14px"><video id="vm-src" controls playsinline style="max-height:380px"></video></div>
@@ -23,7 +23,7 @@ export function initVM(root, { toast }) {
         <button class="opt" data-k="tile">Marca tilé</button>
       </div>
       <div class="row" style="margin-top:10px">
-        <label class="fld grow"><span>Texto</span><input type="text" id="vm-text" value="SEU TEXTO AQUI" maxlength="40"></label>
+        <label class="fld grow"><span>Texto (até 40 unidades UTF-16; emoji pode contar 2)</span><input type="text" id="vm-text" value="SEU TEXTO AQUI" maxlength="40"></label>
         <label class="fld"><span>Tamanho <b id="vm-size-v">4%</b></span><input type="range" id="vm-size" min="1.5" max="9" step="0.25" value="4"></label>
       </div>
       <div class="row" style="margin-top:4px" id="vm-posrow">
@@ -55,7 +55,7 @@ export function initVM(root, { toast }) {
       $('#vm-edit').hidden = false;
       $('#vm-run').disabled = false;
       drawPrev();
-    } catch { toast('Não foi possível ler o vídeo', 'err'); }
+    } catch (e) { toast(e.message || 'Não foi possível ler o vídeo — tente MP4 ou WebM compatível', 'err'); }
   });
 
   $('#vm-mode').querySelectorAll('.opt').forEach((o) => o.onclick = () => {

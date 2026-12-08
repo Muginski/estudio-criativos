@@ -4,7 +4,7 @@
 // troca o formato pra outra rede sem regravar na mão.
 // ============================================================
 import { processVideo, probeVideo, showVideoResult, targetSize, fmtBytes, fmtSec } from '../lib/video.js';
-import { bindDrop, checkVideo, fileLine, outName } from '../lib/vtool.js';
+import { bindDrop, checkVideo, fileLine, outName, VIDEO_INPUT_HINT } from '../lib/vtool.js';
 
 const FORMATS = [
   { id: 'auto', n: 'Auto (recomendado)', small: 'mantém formato, escala até 1440', wh: null },
@@ -24,9 +24,9 @@ export function initVresize(root, { toast }) {
   root.innerHTML = `
   <section class="card gated">
     <h2>Redimensionar vídeo <span class="badge-pro">PRO</span></h2>
-    <p class="sub">Um vídeo gravado em um formato, pronto pra todas as redes. Roda no aparelho — nada vai pro servidor.</p>
+    <p class="sub">Vídeo → recodificação em um formato escolhido, com recorte ou fundo → MP4 ou WebM conforme o navegador. Exporte cada formato separadamente.</p>
     <div class="drop" id="vr-drop">🎬 <b>Arraste o vídeo aqui</b> ou clique para escolher<input type="file" id="vr-input" accept="video/*" hidden>
-      <small>MP4/MOV/WebM · 33 MB máx · 180 s máx</small></div>
+      <small>${VIDEO_INPUT_HINT}</small></div>
     <div class="row" style="margin-top:14px" id="vr-opts">
       <label class="fld grow"><span>Formato de saída</span>
         <select id="vr-fmt">${FORMATS.map((f) => `<option value="${f.id}">${f.n} — ${f.small}</option>`).join('')}</select></label>
@@ -51,7 +51,7 @@ export function initVresize(root, { toast }) {
       drop.classList.add('hasfile');
       runBtn.disabled = false;
       toast('Vídeo carregado', 'ok');
-    } catch { toast('Não foi possível ler o vídeo', 'err'); }
+    } catch (e) { toast(e.message || 'Não foi possível ler o vídeo — tente MP4 ou WebM compatível', 'err'); }
   });
 
   runBtn.onclick = async () => {

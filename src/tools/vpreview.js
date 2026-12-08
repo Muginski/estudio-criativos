@@ -5,15 +5,15 @@
 // Prévia ao vivo: arrasta o play e vê o efeito em tempo real.
 // ============================================================
 import { processVideo, probeVideo, showVideoResult, framePreview, fmtBytes } from '../lib/video.js';
-import { bindDrop, checkVideo, fileLine, outName } from '../lib/vtool.js';
+import { bindDrop, checkVideo, fileLine, outName, VIDEO_INPUT_HINT } from '../lib/vtool.js';
 
 export function initPreview(root, { toast }) {
   root.innerHTML = `
   <section class="card gated">
     <h2>Gerador de preview <span class="badge-pro">PRO</span></h2>
-    <p class="sub">Envia o vídeo pro parceiro com a parte sensível borrada — ou pixelada — no todo, ou só até você deixar ele ver. O efeito aparece ao vivo enquanto arrasta o tempo.</p>
+    <p class="sub">Vídeo → borrão ou pixels na região e no intervalo escolhidos → vídeo recodificado em MP4 ou WebM conforme o navegador. Confira a saída: o efeito não garante ocultar informações sensíveis.</p>
     <div class="drop" id="pv-drop">🎬 <b>Arraste o vídeo aqui</b> ou clique para escolher<input type="file" id="pv-input" accept="video/*" hidden>
-      <small>MP4/MOV/WebM · 33 MB máx · 180 s máx</small></div>
+      <small>${VIDEO_INPUT_HINT}</small></div>
     <div id="pv-info"></div>
     <div id="pv-edit" hidden>
       <div class="stage" style="margin-top:14px"><video id="pv-src" controls playsinline style="max-height:380px"></video></div>
@@ -56,7 +56,7 @@ export function initPreview(root, { toast }) {
       $('#pv-until').max = Math.round(vMeta.dur);
       $('#pv-run').disabled = false;
       drawPrev();
-    } catch { toast('Não foi possível ler o vídeo', 'err'); }
+    } catch (e) { toast(e.message || 'Não foi possível ler o vídeo — tente MP4 ou WebM compatível', 'err'); }
   });
 
   $('#pv-mode').querySelectorAll('.opt').forEach((o) => o.onclick = () => {

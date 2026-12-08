@@ -1,0 +1,75 @@
+[
+  {
+    "state": "default",
+    "expected": "29,99",
+    "home": "ACESSO POR 30 DIASR$ 29,99Renovação manual · sem recorrênciaPagar R$ 29,99 ↗Já tem código? Ative seu Pro →",
+    "chip": "Plano gratuito · Pro R$ 29,99 / 30 dias",
+    "card": "R$ 29,99Plano ProR$ 29,99 / 30 dias via Pix. Renovação manual, nunca recorrência automática.CONHECER PLANO↗",
+    "schema": "29.99",
+    "meta": [
+      "Prepare texto, imagem e vídeo no navegador. 14 ferramentas, edição de mídia no aparelho e Pro por R$ 29,99 por 30 dias, com renovação manual.",
+      "Texto, imagem e vídeo em um só estúdio. Comece grátis. Pro por R$ 29,99 por 30 dias, sem renovação automática."
+    ],
+    "faq": "04 / ANTES DE COMEÇARSem dúvidas.Mais criação.O que está incluído, como ativar e o que acontece com seus arquivos.O que posso usar grátis?Print → Texto permite 5 extrações com texto por dia. Fontes & Cloaker de Texto, Redimensionar imagem e Legenda & marca em imagem são gratuitos. O Pro libera as dez ferramentas Pro e OCR ilimitado durante a validade.Quanto custa o Pro? A renovação é automática?O Pro custa R$ 29,99 por 30 dias. A renovação é manual: não há cobrança recorrente automática. O pagamento é feito no checkout Shark, fora do estúdio.Como ativo meu acesso?Após a confirmação do pagamento, obtenha seu código pelo atendimento indicado na compra. Abra Plano Pro e cole o código no campo de ativação. A liberação automática por webhook não é uma garantia deste estúdio.Quais são os limites dos arquivos?Cada ferramenta informa seus limites de tipo, tamanho e quantidade na tela. Lote aceita até 5 vídeos. O tempo de processamento depende do arquivo, do navegador e da memória disponível no aparelho.Quais formatos posso baixar?As ferramentas de imagem oferecem saídas conforme a operação, como PNG e JPEG; o lote pode gerar ZIP. Vídeo usa MP4 quando o navegador suporta o codec necessário e WebM como alternativa. Confira o formato indicado antes de baixar.Meus arquivos são enviados para um servidor?A edição de imagem e vídeo processa no aparelho. OCR baixa biblioteca e modelos pela rede. Uso e ativação podem consultar um serviço configurado; pagamento ocorre na Shark. Se a transcrição remota estiver habilitada e você a solicitar, o áudio será enviado ao serviço de transcrição.Legendas SRT são o mesmo que transcrição automática?Não. Importar ou colar um SRT está disponível na ferramenta de legendas do Pro. Gerar legendas a partir da fala exige um serviço de transcrição configurado no estúdio (VITE_WHISPER_URL); sem ele, use um SRT pronto.O plano e o uso ficam salvos?Este navegador guarda o estado de uso e do plano no aparelho. Limpar dados do site ou trocar de navegador pode afetar esse estado. A validação remota de códigos e o espelho de uso dependem da configuração do serviço.Onde encontro suporte e contato?Para pagamento e código, use o canal de atendimento indicado na sua compra no checkout Shark. Os canais sociais oficiais do estúdio ainda não foram informados; nenhum perfil de terceiros é apresentado como suporte.",
+    "footer": "ANATA DO HOTTexto, imagem e vídeo.Um estúdio no seu navegador.Conheça o estúdio ↗ProdutoTodas as ferramentasTextoImagemVídeoLoteEstúdio ProPlano e ativaçãoPagar R$ 29,99 / 30 dias ↗Renovação manual.Sem recorrência automática.Como funcionaSuporte e contatoDúvidas frequentesAtendimento da compra ↗Privacidade e usoUse o canal indicado na compra para pagamento e código. Canais sociais oficiais ainda não informados.© 2026 ANATA DO HOTFerramentas para criadores adultos. Discrição no seu fluxo; use mídia própria ou autorizada.Voltar ao início ↑",
+    "pro": "R$ 29,99 / 30 dias",
+    "pix": "00020101021226370014br.gov.bcb.pix0115qa@example.test520400005303986540529.995802BR5920Estudio de Criativos6009SAO PAULO62070503***63048AD3",
+    "wa": [],
+    "support": "\n  \n    \n      Estúdio Pro R$ 29,99 / 30 dias\n      Pagamento único via Pix. Sem mensalidade escondida, sem recorrência automática — renova só se quiser, na mão.\n      \n        Edição de mídia no aparelho; OCR usa rede para carregar modelos. Ativação e uso podem sincronizar quando configurados.\n        Print → Texto sem cota diária no Pro (grátis: 5 leituras com texto/dia; até 20 MiB por imagem)\n        Lote: até 5 vídeos por receita → um ZIP; imagens e formatos têm ZIP no redimensionador grátis.\n        Corte com recodificação e legendas SRT locais. Transcrição automática exige Whisper configurado e confirmação antes de enviar áudio.\n        Suporte pelo atendimento da compra/FAQ\n      \n      Consultar FAQ e atendimento da compra →\n      Seu Pro expirou. Ative um novo código para renovar por 30 dias. Sem cobrança automática.\n      \n        Código de ativação\n          \n        \n        Ativar\n      \n      Pro ativado por 30 dias. Bom trabalho! 🚀\n    \n\n    \n      Pagar via Pix\n      Pagamento único, sem cadastro e sem recorrência. Depois que o Pix confirma, o código de ativação é liberado pra você.\n      \n        \n          Toque em Pagar agora abaixo e finalize o Pix no app do seu banco (R$ 29,99)\n          Após a confirmação, obtenha o código EC-XXXXXX pelo atendimento da compra/FAQ\n          Cole o código no campo ao lado → Pro ativo por 30 dias\n        \n        \n          Pagar R$ 29,99 agora →\n        \n        \n          Checkout fora do ar? Pague direto no Pix copia-e-cola\n          00020101021226370014br.gov.bcb.pix0115qa@example.test520400005303986540529.995802BR5920Estudio de Criativos6009SAO PAULO62070503***63048AD3\n          ⧉ Copiar Pix\n        \n    \n\n    \n  ",
+    "pass": true
+  },
+  {
+    "route": "ocr",
+    "reached": true,
+    "focus": {
+      "visible": true,
+      "outline": "2px solid rgb(53, 255, 143)",
+      "shadow": "none"
+    },
+    "dndLoaded": false,
+    "chooserControl": true
+  },
+  {
+    "route": "vresize",
+    "reached": true,
+    "focus": {
+      "visible": true,
+      "outline": "2px solid rgb(53, 255, 143)",
+      "shadow": "none"
+    },
+    "dndLoaded": false,
+    "chooserControl": null
+  },
+  {
+    "route": "compress",
+    "width": 320,
+    "scrollWidth": 320
+  },
+  {
+    "route": "vresize",
+    "width": 320,
+    "scrollWidth": 320
+  },
+  {
+    "state": "override",
+    "expected": "37,50",
+    "home": "ACESSO POR 30 DIASR$ 37,50Renovação manual · sem recorrênciaPagar R$ 37,50 ↗Já tem código? Ative seu Pro →",
+    "chip": "Plano gratuito · Pro R$ 37,50 / 30 dias",
+    "card": "R$ 37,50Plano ProR$ 37,50 / 30 dias via Pix. Renovação manual, nunca recorrência automática.CONHECER PLANO↗",
+    "schema": "37.50",
+    "meta": [
+      "Prepare texto, imagem e vídeo no navegador. 14 ferramentas, edição de mídia no aparelho e Pro por R$ 37,50 por 30 dias, com renovação manual.",
+      "Texto, imagem e vídeo em um só estúdio. Comece grátis. Pro por R$ 37,50 por 30 dias, sem renovação automática."
+    ],
+    "faq": "04 / ANTES DE COMEÇARSem dúvidas.Mais criação.O que está incluído, como ativar e o que acontece com seus arquivos.O que posso usar grátis?Print → Texto permite 5 extrações com texto por dia. Fontes & Cloaker de Texto, Redimensionar imagem e Legenda & marca em imagem são gratuitos. O Pro libera as dez ferramentas Pro e OCR ilimitado durante a validade.Quanto custa o Pro? A renovação é automática?O Pro custa R$ 37,50 por 30 dias. A renovação é manual: não há cobrança recorrente automática. O pagamento é feito no checkout Shark, fora do estúdio.Como ativo meu acesso?Após a confirmação do pagamento, obtenha seu código pelo atendimento indicado na compra. Abra Plano Pro e cole o código no campo de ativação. A liberação automática por webhook não é uma garantia deste estúdio.Quais são os limites dos arquivos?Cada ferramenta informa seus limites de tipo, tamanho e quantidade na tela. Lote aceita até 5 vídeos. O tempo de processamento depende do arquivo, do navegador e da memória disponível no aparelho.Quais formatos posso baixar?As ferramentas de imagem oferecem saídas conforme a operação, como PNG e JPEG; o lote pode gerar ZIP. Vídeo usa MP4 quando o navegador suporta o codec necessário e WebM como alternativa. Confira o formato indicado antes de baixar.Meus arquivos são enviados para um servidor?A edição de imagem e vídeo processa no aparelho. OCR baixa biblioteca e modelos pela rede. Uso e ativação podem consultar um serviço configurado; pagamento ocorre na Shark. Se a transcrição remota estiver habilitada e você a solicitar, o áudio será enviado ao serviço de transcrição.Legendas SRT são o mesmo que transcrição automática?Não. Importar ou colar um SRT está disponível na ferramenta de legendas do Pro. Gerar legendas a partir da fala exige um serviço de transcrição configurado no estúdio (VITE_WHISPER_URL); sem ele, use um SRT pronto.O plano e o uso ficam salvos?Este navegador guarda o estado de uso e do plano no aparelho. Limpar dados do site ou trocar de navegador pode afetar esse estado. A validação remota de códigos e o espelho de uso dependem da configuração do serviço.Onde encontro suporte e contato?Para pagamento e código, use o canal de atendimento indicado na sua compra no checkout Shark. Os canais sociais oficiais do estúdio ainda não foram informados; nenhum perfil de terceiros é apresentado como suporte.",
+    "footer": "ANATA DO HOTTexto, imagem e vídeo.Um estúdio no seu navegador.Conheça o estúdio ↗ProdutoTodas as ferramentasTextoImagemVídeoLoteEstúdio ProPlano e ativaçãoPagar R$ 37,50 / 30 dias ↗Renovação manual.Sem recorrência automática.Como funcionaSuporte e contatoDúvidas frequentesSuporte pelo WhatsApp ↗Privacidade e usoUse o canal indicado na compra para pagamento e código. Canais sociais oficiais ainda não informados.© 2026 ANATA DO HOTFerramentas para criadores adultos. Discrição no seu fluxo; use mídia própria ou autorizada.Voltar ao início ↑",
+    "pro": "R$ 37,50 / 30 dias",
+    "pix": "00020101021226370014br.gov.bcb.pix0115qa@example.test520400005303986540537.505802BR5920Estudio de Criativos6009SAO PAULO62070503***6304E7ED",
+    "wa": [
+      "https://wa.me/5511999990000",
+      "https://wa.me/5511999990000"
+    ],
+    "support": "\n  \n    \n      Estúdio Pro R$ 37,50 / 30 dias\n      Pagamento único via Pix. Sem mensalidade escondida, sem recorrência automática — renova só se quiser, na mão.\n      \n        Edição de mídia no aparelho; OCR usa rede para carregar modelos. Ativação e uso podem sincronizar quando configurados.\n        Print → Texto sem cota diária no Pro (grátis: 5 leituras com texto/dia; até 20 MiB por imagem)\n        Lote: até 5 vídeos por receita → um ZIP; imagens e formatos têm ZIP no redimensionador grátis.\n        Corte com recodificação e legendas SRT locais. Transcrição automática exige Whisper configurado e confirmação antes de enviar áudio.\n        Suporte pelo WhatsApp para dúvidas de criativo\n      \n      Falar com suporte pelo WhatsApp ↗\n      Seu Pro expirou. Ative um novo código para renovar por 30 dias. Sem cobrança automática.\n      \n        Código de ativação\n          \n        \n        Ativar\n      \n      Pro ativado por 30 dias. Bom trabalho! 🚀\n    \n\n    \n      Pagar via Pix\n      Pagamento único, sem cadastro e sem recorrência. Depois que o Pix confirma, o código de ativação é liberado pra você.\n      \n        \n          Toque em Pagar agora abaixo e finalize o Pix no app do seu banco (R$ 37,50)\n          Após a confirmação, obtenha o código EC-XXXXXX pelo atendimento da compra (apoio: WhatsApp do suporte)\n          Cole o código no campo ao lado → Pro ativo por 30 dias\n        \n        \n          Pagar R$ 37,50 agora →\n        \n        \n          Checkout fora do ar? Pague direto no Pix copia-e-cola\n          00020101021226370014br.gov.bcb.pix0115qa@example.test520400005303986540537.505802BR5920Estudio de Criativos6009SAO PAULO62070503***6304E7ED\n          ⧉ Copiar Pix\n        \n    \n\n    \n  ",
+    "pass": true
+  }
+]

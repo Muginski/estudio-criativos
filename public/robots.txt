@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://estudio-criativos.vercel.app/sitemap.xml

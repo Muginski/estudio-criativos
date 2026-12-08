@@ -4,7 +4,7 @@
 // com o comparativo antes/depois na tela.
 // ============================================================
 import { processVideo, probeVideo, showVideoResult, fmtBytes, fmtSec } from '../lib/video.js';
-import { bindDrop, checkVideo, fileLine, outName } from '../lib/vtool.js';
+import { bindDrop, checkVideo, fileLine, outName, VIDEO_INPUT_HINT } from '../lib/vtool.js';
 
 const TARGETS = [
   { id: 'tiny', n: 'Pequeno (~0.9 Mbps)', bps: 900_000, small: 'prévia / story rascunho' },
@@ -17,9 +17,9 @@ export function initCompress(root, { toast }) {
   root.innerHTML = `
   <section class="card gated">
     <h2>Comprimir vídeo <span class="badge-pro">PRO</span></h2>
-    <p class="sub">Menos MB com a mesma cara — pronto pra subir onde o limite de upload apertar. O comparativo sai na hora.</p>
+    <p class="sub">Vídeo → recodificação no bitrate escolhido → MP4 ou WebM conforme o navegador. Compare o tamanho real: pode ficar maior e a qualidade pode mudar.</p>
     <div class="drop" id="cc-drop">🎬 <b>Arraste o vídeo aqui</b> ou clique para escolher<input type="file" id="cc-input" accept="video/*" hidden>
-      <small>MP4/MOV/WebM · 33 MB máx · 180 s máx</small></div>
+      <small>${VIDEO_INPUT_HINT}</small></div>
     <div class="row" style="margin-top:14px">
       <label class="fld grow"><span>Nível de compressão</span>
         <select id="cc-tgt">${TARGETS.map((t) => `<option value="${t.id}"${t.id === 'mid' ? ' selected' : ''}>${t.n} — ${t.small}</option>`).join('')}</select></label>
@@ -40,7 +40,7 @@ export function initCompress(root, { toast }) {
       $('#cc-drop').innerHTML = fileLine(f.name, `${meta.w}×${meta.h} · ${fmtSec(meta.dur)} · ${fmtBytes(f.size)}`);
       $('#cc-drop').classList.add('hasfile');
       $('#cc-run').disabled = false;
-    } catch { toast('Não foi possível ler o vídeo', 'err'); }
+    } catch (e) { toast(e.message || 'Não foi possível ler o vídeo — tente MP4 ou WebM compatível', 'err'); }
   });
 
   $('#cc-run').onclick = async () => {

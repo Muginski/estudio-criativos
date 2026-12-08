@@ -4,6 +4,9 @@
 // Obs: o "main" do tesseract carrega do mesmo CDN dos worker/modelos —
 // embutido pelo Vite o recognize voltava texto vazio (QA 2026-11-29).
 // ============================================================
+import { bindDrop, checkMedia, fileLimit } from '../lib/vtool.js';
+import { fmtPreco } from '../lib/offer.js';
+
 const TESS_VER = 'v6.0.1';
 let tessPromise = null;
 function loadTesseract() {
@@ -42,10 +45,10 @@ export function initOcr(root, { toast, plan, renderChip }) {
     <div class="row" style="justify-content:space-between">
       <div>
         <h2>Print → Texto <span class="badge-free" id="ocr-left"></span></h2>
-        <p class="sub">Transforme screenshot/ print de copy em texto editável. OCR roda no seu aparelho — nada vai pro servidor.</p>
+        <p class="sub">Imagem → OCR PT/EN no aparelho → texto editável para copiar. Requer rede para carregar Tesseract e modelos; a imagem não é enviada ao OCR remoto. Grátis: 5 leituras com texto por dia; sem texto ou com erro não consome cota.</p>
       </div>
     </div>
-    <div class="drop" id="oc-drop">📸 <b>Arraste o print aqui</b> ou clique para escolher<br><small>JPG/PNG · 20 MB máx · melhor resultado com texto nítido</small>
+    <div class="drop" id="oc-drop">📸 <b>Arraste o print aqui</b> ou clique para escolher<br><small>1 imagem · ${fileLimit(MAX_BYTES)} · formato legível pelo navegador · melhor com texto nítido</small>
       <input type="file" id="oc-input" accept="image/*" hidden>
     </div>
     <div class="row" style="margin-top:14px">
@@ -64,7 +67,7 @@ export function initOcr(root, { toast, plan, renderChip }) {
       <div class="card" style="background:var(--bg-3)">
         <div class="row" style="justify-content:space-between">
           <div><b>Limite grátis esgotado</b><div style="color:var(--mut);font-size:13px;margin-top:4px">Você usou os 5 prints de hoje. Renova amanhã — ou desbloqueia tudo com o Pro.</div></div>
-          <button class="btn acc" id="oc-unlock">Ver Pro · R$ 29,99</button>
+          <button class="btn acc" id="oc-unlock">Ver Pro · ${fmtPreco()}</button>
         </div>
       </div>
     </div>
@@ -86,12 +89,10 @@ export function initOcr(root, { toast, plan, renderChip }) {
   }
   refreshLeft();
 
-  drop.onclick = () => !busy && input.click();
-  input.onchange = async () => {
-    const f = input.files[0];
-    if (!f) return;
-    if (!f.type.startsWith('image/')) return toast('Arquivo precisa ser imagem', 'err');
-    if (f.size > MAX_BYTES) return toast('Print acima de 20 MB', 'err');
+  bindDrop(root, drop, input, async ([f]) => {
+    if (!f || busy) return;
+    const err = checkMedia(f, 'image', MAX_BYTES);
+    if (err) return toast(err, 'err');
     if (job) URL.revokeObjectURL(job.url);
     try {
       const url = URL.createObjectURL(f);
@@ -101,8 +102,8 @@ export function initOcr(root, { toast, plan, renderChip }) {
       outWrap.hidden = true;
       runBtn.disabled = false;
     } catch (e) { toast(e.message, 'err'); }
-    input.value = '';
-  };
+  });
+  drop.onclick = () => !busy && input.click();
 
   $('#oc-unlock').onclick = () => window.__ecGo ? window.__ecGo('pro') : (location.hash = 'pro'); // vai de verdade pra tela Pro
 
