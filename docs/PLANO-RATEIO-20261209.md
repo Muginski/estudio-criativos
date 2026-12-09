@@ -9,7 +9,7 @@ Regra da casa: cada linha abaixo vira ação com prova por comando; o que já es
 | # | Lição comprovada no Rateio (08/12) | Estado no app hoje | Ação | Fatia |
 |---|---|---|---|---|
 | 1 | Plano cobrado no SERVIDOR: sessão sem licença → `access_until=null`, creates Pro → 403; ativação tem expiração | Gate client-side `ec_state_v1` (resetável); migração 0001 já tem `activations(codigo, until)` + RPC `activate` | Entitlement de servidor: com Supabase configurado, gate consulta ativação (`until > now`); sem Supabase, fallback local honesto e rotulado; reset local não destrava | **R1** |
-| 2 | APPROVED só via webhook interno (Transfeera/CentralPay); poll anônimo só lê PENDING | Checkout Shark direto; código por atendimento; webhook/entitlement "precisam ser validados" | Webhook/confirmação → ativação idempotente (código → activations, com until); prova com stub local | **R2** (depende gateway: manter Shark ou Yampi — falta CNPJ/CPF do Muginski) |
+| 2 | APPROVED só via webhook interno (Transfeera/CentralPay); poll anônimo só lê PENDING | Checkout Shark direto; código por atendimento; webhook/entitlement "precisam ser validados" | Webhook/confirmação → ativação idempotente (código → activations, com until); prova com stub local | **R2** (gateway DECIDIDO 09/12: **manter Shark**; Yampi descartado por ora) |
 | 3 | Pedido anônimo ↔ conta vinculados por MESMO e-mail (brecha de 28/11 não se reproduziu); biblioteca mostra a compra | `#conta` tem pedidos demo por e-mail (`ec_orders_v1`) + consulta remota `/order_status/:id`, sem vínculo automático | Vínculo pedido↔conta OTP quando `VITE_WEBSTORE_URL` configurado; biblioteca = pedidos reais do e-mail | **R3** |
 | 4 | Isolamento entre contas comprovado (pedido de outra conta → "Acesso restrito") | Sem teste de isolamento | Teste de isolamento: sessão A não vê/edita pedido da sessão B | **R3** |
 | 5 | Três portas grátis comprováveis (Fontes, Cloaker Texto, Print OCR) antes do plano | App tem 4+ grátis (Print→Texto, Fontes&Cloaker, resize imagem, legenda/marca imagem) | Já coberto — manter | ✓ |
@@ -27,7 +27,7 @@ Regra da casa: cada linha abaixo vira ação com prova por comando; o que já es
 - Executor: codex gpt-6.1-sol/high (entitlement toca RPC/RLS e é coração do produto). Revisão: maestro reexecuta as provas + lê o diff; codex não commita.
 
 ### R2 — Pagamento → liberação automática (webhook/idempotência)
-- Depende de decisão de gateway (Shark vigente vs Yampi recomendado ~0,99% Pix — pendente CNPJ/CPF do Muginski). Sem decisão: implementar o fluxo de ativação idempotente com stub (contrato documentado) e manter Shark como provider.
+- Gateway: **Shark confirmado pelo Muginski em 09/12** ("continua no shark mesmo"); Yampi (~0,99% Pix) fica na manga se a taxa do Shark doer. Sem decisão nova: implementar o fluxo de ativação idempotente com stub do contrato Shark (código → activations) e manter o checkout direto vigente.
 - Prova: testes de idempotência (mesmo código 2× → 1 ativação), expiração `until = used_at + days`, erro não consome código.
 
 ### R3 — Pedido ↔ conta + isolamento
@@ -41,3 +41,4 @@ Regra da casa: cada linha abaixo vira ação com prova por comando; o que já es
 
 ## Registro
 - 09/12: plano escrito; R1 despachada (codex sol/high, headless). Maestro confere provas e commita.
+- 09/12: gateway do R2 decidido pelo Muginski — **Shark continua**; Yampi sem onboarding por ora.
