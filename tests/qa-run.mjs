@@ -25,7 +25,7 @@ try {
     const server = await createServer({ envFile:false, define, server:{host:'127.0.0.1',port,open:false,strictPort:true}, logLevel:'error' });
     await server.listen(); servers.push(server);
   }
-  const files = process.argv.slice(2).length ? process.argv.slice(2) : ['landing-ui.cjs','pro-ui.cjs','qa-integration.cjs'];
+  const files = process.argv.slice(2).length ? process.argv.slice(2) : ['landing-ui.cjs','pro-ui.cjs','qa-integration.cjs','order-link-ui.cjs'];
   for (const file of files) {
     const output = [];
     const child = spawn(process.execPath, ['tests/' + file], { env:{...process.env, QA_URL:'http://127.0.0.1:5205/'}, stdio:['ignore','pipe','pipe'] });

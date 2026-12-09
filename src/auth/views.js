@@ -1,4 +1,4 @@
-import { authConfigured, sendCode, verifyCode, getSession, signOut, localOrders, orderStatus } from './session.js';
+import { authConfigured, sendCode, verifyCode, getSession, signOut, localOrders, orderStatus, orderLabel } from './session.js';
 
 const identity = s => s.mode === 'demo' ? 'Demo local · identidade não verificada' : 'Sessão remota';
 export function initLogin(root, { toast }) {
@@ -115,29 +115,35 @@ export function initLogin(root, { toast }) {
 
 export function initAccount(root, { toast }) {
   root.classList.add('account-page');
-  root.innerHTML = `<div class="account-heading"><p class="landing-section-label">SEU ESTÚDIO</p><h1>Minha conta<span>.</span></h1><p id="account-identity"></p><div class="row"><a class="btn acc" href="#login" id="account-login">Entrar / criar acesso →</a><button class="btn" id="account-logout" hidden>Sair</button><a class="btn" href="#pro">Plano e pagamento</a></div></div><div class="account-grid"><section class="auth-card"><h2>Meus pedidos</h2><p>Consulte um pedido pelo ID. Quando configurada, a API da sua loja permite consulta anônima; login não comprova pagamento.</p><form id="account-order-form" novalidate><label for="account-order-id">ID do pedido</label><input id="account-order-id" required maxlength="80" placeholder="Cole o ID recebido na compra" autocomplete="off"><button class="btn acc" type="submit">Consultar pedido →</button></form><p id="account-order-result" role="status" aria-live="polite"></p><p class="auth-fineprint">O serviço de pedidos depende da configuração da sua loja. O checkout Shark tem consulta própria no atendimento da compra. Pedidos demo existem só neste aparelho.</p></section><section class="auth-card"><h2>Neste aparelho</h2><p id="account-local-note"></p><ul id="account-orders"></ul><p class="auth-fineprint">Não há biblioteca de compras sincronizada. O histórico local não é recibo e nunca confirma pagamento.</p><a href="#pro">Continuar para o Pro ↗</a></section></div>`;
+  root.innerHTML = `<div class="account-heading"><p class="landing-section-label">SEU ESTÚDIO</p><h1>Minha conta<span>.</span></h1><p id="account-identity"></p><div class="row"><a class="btn acc" href="#login" id="account-login">Entrar / criar acesso →</a><button class="btn" id="account-logout" hidden>Sair</button><a class="btn" href="#pro">Plano e pagamento</a></div></div><div class="account-grid"><section class="auth-card"><h2>Meus pedidos</h2><p>Consulte um pedido pelo ID. Com sessão, a consulta fica salva neste e-mail, neste aparelho; sem sessão, não é salva. Login não comprova pagamento.</p><form id="account-order-form" novalidate><label for="account-order-id">ID do pedido</label><input id="account-order-id" required maxlength="80" placeholder="Cole o ID recebido na compra" autocomplete="off"><button class="btn acc" type="submit">Consultar pedido →</button></form><p id="account-order-result" role="status" aria-live="polite"></p><p class="auth-fineprint">O serviço de pedidos depende da configuração da sua loja. O checkout Shark tem consulta própria no atendimento da compra. Pedidos demo existem só neste aparelho.</p></section><section class="auth-card"><h2>Neste aparelho</h2><p id="account-local-note"></p><ul id="account-orders"></ul><p class="auth-fineprint">Consultas salvas por e-mail neste aparelho; não há sincronização de compras. O histórico local não é recibo e nunca confirma pagamento.</p><a href="#pro">Continuar para o Pro ↗</a></section></div>`;
   const $ = s => root.querySelector(s);
+  let revision = 0;
   root.refresh = () => {
+    revision++;
+    $('#account-order-result').textContent = '';
+    $('#account-order-id').value = '';
     const s = getSession();
     $('#account-identity').textContent = s ? `${s.email} · ${identity(s)}` : 'Você está sem sessão. Entre para continuar no pagamento; consultas por ID continuam disponíveis.';
     $('#account-login').hidden = !!s; $('#account-logout').hidden = !s;
-    $('#account-local-note').textContent = !s ? 'Entre para ver os pedidos demo deste e-mail.' : 'Pedidos simulados por você no checkout Pro:';
+    $('#account-local-note').textContent = !s ? 'Entre para ver os pedidos e consultas deste e-mail.' : 'Pedidos e consultas salvos por este e-mail:';
     $('#account-orders').replaceChildren();
     localOrders().forEach(order => {
-      const li = document.createElement('li'); const button = document.createElement('button'); button.className = 'auth-link'; button.textContent = `${order.id} · Pendente · demo local`;
+      const li = document.createElement('li'); const button = document.createElement('button'); button.className = 'auth-link'; button.textContent = `${order.id} · ${orderLabel(order.status)} · ${order.mode === 'demo' ? 'demo local' : 'consulta webstore salva'}`;
       button.onclick = () => { $('#account-order-id').value = order.id; $('#account-order-form').requestSubmit(); };
       li.append(button); $('#account-orders').append(li);
     });
-    if (s && !localOrders().length) $('#account-local-note').textContent = 'Nenhum pedido demo neste aparelho. Você pode simular um pedido no Plano Pro.';
+    if (s && !localOrders().length) $('#account-local-note').textContent = 'Nenhum pedido ou consulta salvo para este e-mail neste aparelho.';
   };
   $('#account-logout').onclick = () => { signOut(); root.refresh(); $('#account-login').focus(); toast('Você saiu deste acesso.'); };
   $('#account-order-form').onsubmit = async event => {
-    event.preventDefault(); const button = event.submitter; button.disabled = true;
+    event.preventDefault(); const button = event.submitter || $('#account-order-form button'); button.disabled = true;
+    const started = revision;
     $('#account-order-result').textContent = 'Consultando pedido…';
     try {
       const result = await orderStatus($('#account-order-id').value);
-      const labels = { PENDING: 'Aguardando pagamento', APPROVED: 'Pagamento aprovado', PAID: 'Pago', CANCELLED: 'Cancelado', EXPIRED: 'Expirado' };
-      $('#account-order-result').textContent = result.ok ? `${result.order.id} · ${labels[result.order.status] || result.order.status} · ${result.source}. ${result.source === 'demo local' ? 'Simulação, nenhum pagamento realizado.' : 'Status informado pela API; não ativa licença automaticamente.'}` : result.error;
+      if (started !== revision) return;
+      root.refresh();
+      $('#account-order-result').textContent = result.ok ? `${result.order.id} · ${orderLabel(result.order.status)} · ${result.source}. ${result.source === 'demo local' ? 'Simulação, nenhum pagamento realizado.' : 'Status informado pela API; não ativa licença automaticamente.'}` : result.error;
     } finally { button.disabled = false; }
   };
   root.refresh();

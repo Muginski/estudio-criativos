@@ -79,30 +79,54 @@ export async function verifyCode(value) {
   return { ok: true, session };
 }
 export function localOrders() {
+  const email = getSession()?.email;
+  return email ? readOrders().filter(o => o.email === email) : [];
+}
+function readOrders() {
   try {
     const rows = JSON.parse(localStorage.getItem(ORDERS) || '[]');
-    return Array.isArray(rows) ? rows.filter(o => o.email === getSession()?.email) : [];
+    if (!Array.isArray(rows)) throw new Error('Histórico inválido.');
+    return rows.filter(o => o && typeof o.email === 'string' && typeof o.id === 'string');
   } catch { return []; }
 }
+function saveOrder(order) {
+  // Não sobrescreve um histórico ilegível nem apaga pedidos de outro e-mail.
+  const rows = JSON.parse(localStorage.getItem(ORDERS) || '[]');
+  if (!Array.isArray(rows)) throw new Error('Histórico inválido.');
+  localStorage.setItem(ORDERS, JSON.stringify([order, ...rows.filter(o => o?.id !== order.id || o?.email !== order.email)]));
+}
+const restricted = () => ({ ok: false, error: 'Acesso restrito.' });
+const statusLabels = { PENDING: 'Aguardando pagamento', APPROVED: 'Pagamento aprovado', PAID: 'Pago', CANCELLED: 'Cancelado', EXPIRED: 'Expirado' };
+export const orderLabel = status => statusLabels[status] || 'Status desconhecido';
 export function createDemoOrder() {
   const s = getSession();
   if (!s) return null;
   const order = { id: 'demo-' + crypto.randomUUID().slice(0, 8), email: s.email, status: 'PENDING', mode: 'demo', createdAt: Date.now() };
   // Pedidos locais são comprovantes de simulação, nunca liberam compra paga.
-  const rows = JSON.parse(localStorage.getItem(ORDERS) || '[]');
-  localStorage.setItem(ORDERS, JSON.stringify([order, ...(Array.isArray(rows) ? rows : [])].slice(0, 50)));
+  saveOrder(order);
   return order;
 }
 export async function orderStatus(value) {
   const id = String(value || '').trim();
   if (!/^[a-zA-Z0-9_-]{4,80}$/.test(id)) return { ok: false, error: 'Informe um ID de pedido válido (4 a 80 letras, números, _ ou -).' };
+  const session = getSession();
+  const denied = () => readOrders().some(o => o.id === id && o.email !== session?.email);
+  if (denied()) return restricted();
   const local = localOrders().find(o => o.id === id);
-  if (local) return { ok: true, order: local, source: 'demo local' };
   const base = env.VITE_WEBSTORE_URL?.trim();
+  if (local && (local.mode === 'demo' || !base)) return { ok: true, order: local, source: local.mode === 'demo' ? 'demo local' : 'API webstore · salvo neste aparelho' };
   if (!base) return { ok: false, configured: false, error: 'Serviço de pedidos não configurado. Os pedidos demo deste aparelho continuam disponíveis.' };
   try {
     const data = await request(base.replace(/\/$/, '') + '/order_status/' + encodeURIComponent(id));
-    if (typeof data?.status !== 'string') throw new Error('Status ausente.');
-    return { ok: true, order: { id, status: data.status.slice(0, 80) }, source: 'API webstore · consulta anônima' };
+    if (!Object.hasOwn(statusLabels, data?.status)) throw new Error('Status não reconhecido.');
+    const current = getSession();
+    if (current?.email !== session?.email || current?.expiresAt !== session?.expiresAt || current?.mode !== session?.mode || denied()) return restricted();
+    // shortcut: consulta pública não prova titularidade, exigir contrato autenticado para sincronizar compras.
+    const order = { id, status: data.status, ...(session ? { email: session.email, mode: 'remote', createdAt: local?.createdAt || Date.now() } : {}) };
+    if (session) {
+      try { saveOrder(order); }
+      catch { return { ok: false, error: 'Não foi possível salvar o pedido nesta conta. Permita o armazenamento e tente novamente.' }; }
+    }
+    return { ok: true, order, source: session ? 'API webstore · consulta salva neste e-mail' : 'API webstore · consulta anônima' };
   } catch { return { ok: false, error: 'Não foi possível consultar este pedido. Confira o ID e a conexão. Nenhum pagamento foi confirmado.' }; }
 }

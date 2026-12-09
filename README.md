@@ -29,6 +29,12 @@ Checkout direto vigente: **https://pay.sharkautomacoes.com/03a3b37c**. Obtenha o
 
 Falha de rede/HTTP/contrato (timeout 8 s): usa o último prazo remoto em memória/cache deste aparelho, sem estender a validade; sem cache, usa o acesso local anterior. Com servidor indisponível, a UI rotula **local/demo**. Reset só de `ec_state_v1` recupera a licença no servidor pelo `ec_device_v1`; apagar todos os dados perde esse identificador e não cria licença. O ID é uma credencial local do aparelho, não identidade autenticada. Os gates e o fallback continuam no navegador e são alteráveis; isso não protege operações em backend. Contratos simulados não provam RPC/RLS em Supabase real; implantação remota e proteção de recursos de servidor seguem pendentes.
 
+## Conta e pedidos
+
+`#login` usa OTP remoto configurável ou demo local identificada. Em `#conta`, pedidos demo e consultas por ID ficam em `ec_orders_v1`, separados pelo e-mail da sessão, neste aparelho; reaparecem após reload/relogin. Com `VITE_WEBSTORE_URL`, GET `/order_status/:id` salva somente ID e status reconhecido na biblioteca do e-mail que consultou; deslogado, consulta sem salvar. IDs já vinculados a outro e-mail neste aparelho retornam “Acesso restrito”. Campos pessoais da API são descartados. Sem webstore, pedidos demo continuam funcionando.
+
+Esse vínculo registra uma consulta, não comprova titularidade ou pagamento. A API pública por ID não oferece lista por e-mail nem isolamento autenticado entre aparelhos; localStorage é alterável. A biblioteca não libera Pro. Contrato e limites em [docs/AUTH.md](docs/AUTH.md). Provas: `node tests/order-link.mjs` e `node tests/qa-run.mjs` (inclui `order-link-ui.cjs` headless).
+
 ## Configuração opcional (requer novo build)
 
 Valores `VITE_` entram no bundle público; nunca incluir segredos.
