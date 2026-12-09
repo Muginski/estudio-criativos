@@ -42,13 +42,17 @@ function renderChip() {
   const el = document.getElementById('plan-chip');
   const usage = plan.todayUsage();
   const session = getSession();
+  const access = plan.getEntitlement();
+  const studioAccess = access.source === 'local' && plan.isStudio();
+  const sessionAccess = access.source === 'local' && session;
+  const fallback = plan.entitlementConfigured && access.mode === 'local/demo' ? ' · local/demo' : '';
   const sessionIdentity = session ? `${session.mode}:${session.email}:${session.expiresAt}` : '';
   const sessionChanged = sessionIdentity !== lastSessionIdentity;
   lastSessionIdentity = sessionIdentity;
-  if (plan.isStudio()) {
+  if (studioAccess) {
     el.textContent = 'ESTÚDIO · ilimitado';
     el.classList.add('pro');
-  } else if (session) {
+  } else if (sessionAccess) {
     el.textContent = session.mode === 'demo' ? 'DEMO LOCAL · acesso simulado' : 'SESSÃO · acesso neste navegador';
     el.classList.add('pro');
   } else if (plan.isPro()) {
@@ -58,18 +62,21 @@ function renderChip() {
     el.textContent = `Grátis · ${usage.left}/5 prints hoje`;
     el.classList.remove('pro');
   }
-  el.title = plan.isStudio() ? 'Acesso de estúdio sem vencimento'
-    : session ? 'Gate client-side por sessão. Não comprova compra ou assinatura.'
+  el.title = studioAccess ? 'Acesso de estúdio sem vencimento'
+    : sessionAccess ? 'Gate client-side por sessão. Não comprova compra ou assinatura.'
     : plan.isPro() ? `Válido até ${new Date(plan.proUntil()).toLocaleString('pt-BR')}. Renovação manual.`
     : `Plano gratuito · Pro ${fmtPreco()} / 30 dias`;
+  el.textContent += fallback;
+  el.title += fallback ? ' · local/demo (servidor indisponível)' : access.source === 'checking' ? ' · Consultando ativação no servidor.' : '';
   const status = document.getElementById('pr-status');
   if (status) {
     status.hidden = !plan.isPro() && !plan.proUntil();
     status.classList.toggle('expired', !plan.isPro());
-    status.textContent = plan.isStudio() ? 'Acesso de estúdio · ilimitado, sem vencimento'
-      : session ? 'Acesso por sessão neste navegador. Não comprova pagamento. ' + (session.mode === 'demo' ? 'Demo local: nenhuma conta real criada.' : 'Sessão confirmada pelo serviço remoto.')
+    status.textContent = studioAccess ? 'Acesso de estúdio · ilimitado, sem vencimento'
+      : sessionAccess ? 'Acesso por sessão neste navegador. Não comprova pagamento. ' + (session.mode === 'demo' ? 'Demo local: nenhuma conta real criada.' : 'Sessão confirmada pelo serviço remoto.')
       : plan.isPro() ? `Tempo restante: ${plan.proTimeLeft()}. Válido até ${new Date(plan.proUntil()).toLocaleString('pt-BR')}.`
       : 'Seu Pro expirou. Ative um novo código para renovar por 30 dias. Sem cobrança automática.';
+    status.textContent += fallback;
   }
   // Uma ativação concluída bloqueia o código usado; o vencimento libera a renovação.
   const activate = document.getElementById('pr-activate');
@@ -82,6 +89,7 @@ function renderChip() {
     document.getElementById('pr-note').hidden = true;
   }
   applyGates();
+  document.getElementById('sec-ocr')?.refresh?.();
   const account = document.getElementById('account-chip');
   if (account) {
     account.dataset.session = session?.mode || 'guest';
@@ -458,12 +466,16 @@ window.__ecGo = go; // navegação pra tools que precisam levar o usuário a out
 paint(curId()); // entrada inicial: respeita o hash já presente na URL
 
 renderChip();
+const refreshEntitlement = () => plan.refreshEntitlement().then(renderChip);
+refreshEntitlement();
+setInterval(() => { if (!document.hidden) refreshEntitlement(); }, 60000);
 // Revalida o prazo também ao voltar de uma aba suspensa ou ativar em outra aba.
 setInterval(() => { if (!document.hidden) renderChip(); }, 1000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) renderChip(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderChip(); refreshEntitlement(); } });
 window.addEventListener('storage', (event) => {
-  if (['ec_state_v1', 'ec_session_v1', null].includes(event.key)) {
+  if (['ec_state_v1', 'ec_session_v1', 'ec_device_v1', 'ec_entitlement_v1', null].includes(event.key)) {
     renderChip();
+    refreshEntitlement();
     if (['login', 'conta'].includes(current)) document.getElementById('sec-' + current)?.refresh?.();
   }
 });

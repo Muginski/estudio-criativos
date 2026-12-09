@@ -1,11 +1,10 @@
 // ============================================================
-// Estado de plano + uso diário (localStorage)
-// MVP sem servidor: o contador vive no aparelho do usuário.
-// Pendência (back): espelhar no banco para impedir reset de localStorage
-// e liberar Pro via webhook do pagamento.
+// Estado de plano + uso diário; entitlement remoto quando configurado.
 // ============================================================
 
 import { getSession } from '../auth/session.js';
+import { entitlement, acceptRemoteUntil, deviceId, sbHeaders, entitlementConfigured } from './entitlement.js';
+export { refreshEntitlement, entitlementConfigured } from './entitlement.js';
 const LS_KEY = 'ec_state_v1';
 /** Limite grátis por dia (decisão de produto: fontes ilimitadas + 5 prints/dia) */
 export const FREE_DAILY = { prints: 5 };
@@ -24,12 +23,15 @@ function save(s) { localStorage.setItem(LS_KEY, JSON.stringify(s)); }
 let S = load();
 if (S.usage.date !== day()) { S.usage = { date: day(), prints: 0 }; save(S); }
 
-export function isPro() { return (S.pro.active && Date.now() < S.pro.until) || isStudio() || !!getSession(); }
-export function proUntil() { return S.pro.until; }
+export function getEntitlement() {
+  return entitlement({ pro: !!((S.pro?.active && Date.now() < S.pro.until) || isStudio() || getSession()), until: S.pro?.until || 0 });
+}
+export function isPro() { return getEntitlement().pro; }
+export function proUntil() { return getEntitlement().until; }
 
 /** Arredonda para cima para não mostrar zero antes de o acesso vencer. */
 export function proTimeLeft(now = Date.now()) {
-  const until = Number(S.pro.until);
+  const until = Number(proUntil());
   const total = Number.isFinite(until) ? Math.max(0, Math.ceil((until - now) / 1000)) : 0;
   const days = Math.floor(total / 86400);
   const hours = Math.floor(total % 86400 / 3600);
@@ -54,6 +56,7 @@ export function bumpPrint() {
 
 /** Ativação manual do Pro (código gerado pelo dono após confirmar Pix) — 30 dias */
 export function activatePro(code) {
+  if (entitlementConfigured) return { ok: false, err: 'Ative o código pelo servidor.' };
   const c = String(code || '').trim().toUpperCase();
   if (c.length < 6) return { ok: false, err: 'Código muito curto.' };
   S.pro = { active: true, until: Date.now() + 30 * 86400000 };
@@ -66,13 +69,6 @@ export function refreshState() { S = load(); }
 // ---------- Espelho Supabase free (opcional; ativo se VITE_SUPABASE_URL/ANON_KEY) ----------
 const SB_URL = import.meta.env?.VITE_SUPABASE_URL;
 const SB_KEY = import.meta.env?.VITE_SUPABASE_ANON_KEY;
-const sbHeaders = () => ({ apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' });
-
-function deviceId() {
-  let id = localStorage.getItem('ec_device_v1');
-  if (!id) { id = crypto.randomUUID(); localStorage.setItem('ec_device_v1', id); }
-  return id;
-}
 
 /** Espelha o uso de hoje no Supabase (upsert). Falha silenciosa. */
 export async function syncUsage() {
@@ -101,13 +97,19 @@ export async function activateRemote(code) {
   const c = String(code || '').trim().toUpperCase();
   if (c.length < 6) return { ok: false, err: 'Código muito curto.' };
   if (!SB_URL || !SB_KEY) return activatePro(c);
+  const device = deviceId();
   try {
     const r = await fetch(`${SB_URL}/rest/v1/rpc/activate`, {
       method: 'POST', headers: sbHeaders(),
-      body: JSON.stringify({ codigo: c, p_device: deviceId() }),
+      body: JSON.stringify({ codigo: c, p_device: device }), signal: AbortSignal.timeout(8000),
     });
     if (!r.ok) return { ok: false, err: 'Código inválido ou já usado.' };
-    S.pro = { active: true, until: Date.parse(await r.json()) }; save(S);
+    const value = await r.json();
+    if (typeof value !== 'string' || !Number.isFinite(Date.parse(value))) return { ok: false, err: 'Prazo de ativação inválido.' };
+    if (device !== deviceId()) return { ok: false, err: 'O aparelho mudou. Consulte a ativação novamente.' };
+    const until = acceptRemoteUntil(value, device);
+    S.pro = { active: until > Date.now(), until }; save(S);
+    if (!S.pro.active) return { ok: false, err: 'Código expirado. Ative um novo código para renovar.' };
     return { ok: true };
   } catch { return { ok: false, err: 'Sem conexão.' }; }
 }

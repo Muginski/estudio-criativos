@@ -25,7 +25,9 @@ Quatro ferramentas grátis: Print → Texto (5 resultados com texto/dia; erro/va
 
 Pro: **R$ 29,99 por 30 dias**, renovação manual, sem cobrança recorrente automática; libera OCR sem cota diária e dez ferramentas: cloaker de criativo, limpar metadados, legendas SRT, comprimir, áudio, redimensionar vídeo, cortar, marca em vídeo, preview e lote. Vídeo já funciona localmente; corte e efeitos recodificam, com saída MP4/WebM conforme codecs disponíveis. Lote exporta até cinco vídeos num ZIP. Redimensionar vídeo exporta um formato por execução. Não há garantia de hash único, ausência absoluta de rastros ou qualidade inalterada.
 
-Checkout direto vigente: **https://pay.sharkautomacoes.com/03a3b37c**. Obtenha o código de ativação pelo atendimento da compra após confirmação. Webhook automático e entitlement de servidor não estão validados; o gate atual é **client-side**, com estado `ec_state_v1` no navegador. Limpar/editar dados locais afeta plano/uso; o espelho de uso não garante proteção contra reset.
+Checkout direto vigente: **https://pay.sharkautomacoes.com/03a3b37c**. Obtenha o código de ativação pelo atendimento da compra após confirmação. Webhook automático segue pendente. Com Supabase configurado e migrações `0001` + `0002_entitlement.sql` aplicadas, os gates consultam o prazo da ativação do aparelho: só `until > agora` libera, mesmo com sessão OTP/estúdio ou `ec_state_v1` alterado. Consulta na abertura, a cada minuto visível e ao retornar à aba; durante a consulta inicial, Pro bloqueado. Sem Supabase, preserva o acesso local anterior (`local/demo` no estado).
+
+Falha de rede/HTTP/contrato (timeout 8 s): usa o último prazo remoto em memória/cache deste aparelho, sem estender a validade; sem cache, usa o acesso local anterior. Com servidor indisponível, a UI rotula **local/demo**. Reset só de `ec_state_v1` recupera a licença no servidor pelo `ec_device_v1`; apagar todos os dados perde esse identificador e não cria licença. O ID é uma credencial local do aparelho, não identidade autenticada. Os gates e o fallback continuam no navegador e são alteráveis; isso não protege operações em backend. Contratos simulados não provam RPC/RLS em Supabase real; implantação remota e proteção de recursos de servidor seguem pendentes.
 
 ## Configuração opcional (requer novo build)
 
@@ -37,7 +39,7 @@ Valores `VITE_` entram no bundle público; nunca incluir segredos.
 | `VITE_SHARK_CHECKOUT` | Substitui o checkout direto acima. |
 | `VITE_SUPORTE_WHATS` | **Slot aguardando número oficial do Muginski**: DDI+número, 10–15 dígitos, sem `+`, espaços ou URL. `SUPPORT_WA` compartilhado habilita botões `wa.me` em Pro/footer; ausente ou inválido mantém atendimento da compra/FAQ, sem link WhatsApp. |
 | `VITE_PIX_CHAVE`, `VITE_PIX_NOME`, `VITE_PIX_CIDADE` | Fallback Pix copia-e-cola opcional; sem chave o checkout continua disponível. |
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Validação remota de códigos e espelho de uso quando configurados; não são prova de webhook/entitlement forte. |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Ativação via `activate`, consulta de prazo via `entitlement(p_device)` (migração `0002`) e espelho de uso. Somente chave pública anon; nunca `service_role`. Sem ambos, modo local/demo anterior. |
 | `VITE_WHISPER_URL` | Opt-in para serviço de transcrição hospedado. Sem ele, importar/colar SRT local continua disponível. Hospedagem/modelo remoto reais seguem pendentes. |
 
 ## Limites atuais

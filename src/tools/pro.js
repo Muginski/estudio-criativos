@@ -125,8 +125,8 @@ export function initPro(root, { toast, renderChip, requireCheckout }) {
   if (actBtn) actBtn.onclick = async () => {
     actBtn.disabled = true;
     const r = await activateRemote($('#pr-code').value);
-    if (!r.ok) { actBtn.disabled = false; return toast(r.err, 'err'); }
     renderChip();
+    if (!r.ok) { actBtn.disabled = false; return toast(r.err, 'err'); }
     actBtn.disabled = true;
     $('#pr-code').disabled = true;
     actBtn.dataset.activated = '1';

@@ -18,6 +18,8 @@ const errors = [];
     page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
     let release;
     const responseReady = new Promise(resolve => { release = resolve; });
+    let remoteUntil = null;
+    await context.route('**/rest/v1/rpc/entitlement', route => route.fulfill({ json: remoteUntil }));
     await context.route('**/rest/v1/rpc/activate', async route => {
       await responseReady;
       await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(new Date(until).toISOString()) });
@@ -54,16 +56,27 @@ const errors = [];
     await page.evaluate(until => {
       localStorage.setItem('ec_state_v1', JSON.stringify({ pro: { active: true, until }, usage: { date: new Date().toISOString().slice(0, 10), prints: 0 } }));
     }, until + 60000);
-    await other.waitForFunction(() => !document.querySelector('#sec-captions').classList.contains('locked'));
-    await page.evaluate(() => { localStorage.removeItem('ec_state_v1'); });
     await other.waitForFunction(() => document.querySelector('#sec-captions').classList.contains('locked'));
+    assert.equal(await other.locator('#plan-chip').evaluate(el => el.classList.contains('pro')), false, 'plano local não supera ausência remota');
+    remoteUntil = new Date(until + 60000).toISOString();
+    await page.evaluate(() => { localStorage.removeItem('ec_state_v1'); });
+    await other.waitForFunction(() => !document.querySelector('#sec-captions').classList.contains('locked'));
+    await other.reload();
+    await other.waitForFunction(() => !document.querySelector('#sec-captions').classList.contains('locked'));
+    assert.equal(await other.locator('#plan-chip').evaluate(el => el.textContent.startsWith('PRO')), true, 'reset recupera o prazo pelo aparelho');
+    await other.evaluate(until => { window.__qaNow = until; }, until);
+    remoteUntil = new Date(until - 1).toISOString();
     await page.evaluate(() => {
       localStorage.setItem('ec_state_v1', JSON.stringify({ pro: { active: true, until: 1 }, usage: { date: '', prints: 0 }, admin: { email: 'studio@example.test' } }));
     });
-    await other.waitForFunction(() => document.querySelector('#plan-chip')?.textContent === 'ESTÚDIO · ilimitado');
-    assert.equal(await other.locator('#sec-captions').evaluate(el => el.classList.contains('locked')), false);
+    await other.waitForFunction(() => document.querySelector('#sec-captions').classList.contains('locked'));
+    assert.equal(await other.locator('#plan-chip').evaluate(el => el.classList.contains('pro')), false, 'estúdio local não supera expiração remota');
+    await other.evaluate(() => { localStorage.setItem('ec_session_v1', JSON.stringify({ email: 'demo@example.test', mode: 'demo', expiresAt: Date.now() + 60000 })); window.__ecRenderChip(); });
+    assert.equal(await other.locator('#sec-captions').evaluate(el => el.classList.contains('locked')), true, 'sessão não supera licença expirada');
+    await other.evaluate(() => window.__ecGo('ocr'));
+    assert.match(await other.locator('#ocr-left').textContent(), /\/5 hoje/);
     assert.deepEqual(errors, []);
-    console.log('Pro UI OK: grátis, ativação pendente, contagem, vencimento/renovação, sincronização entre abas, estúdio e mobile sem overflow.');
+    console.log('Pro UI OK: grátis, ativação pendente, contagem, expiração remota, reset/reload, abas, OTP/estúdio sem bypass, OCR e mobile sem overflow.');
     console.log('Capturas em .obs/EV-qa-pro-countdown-{1440,390}.png');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

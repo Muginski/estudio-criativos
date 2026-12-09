@@ -84,9 +84,10 @@ export function initOcr(root, { toast, plan, renderChip }) {
       const { used, left } = plan.todayUsage();
       leftEl.textContent = `${used}/5 hoje`;
       leftEl.className = 'badge-free';
-      if (left <= 0) lockEl.hidden = false;
+      lockEl.hidden = left > 0;
     }
   }
+  root.refresh = refreshLeft;
   refreshLeft();
 
   bindDrop(root, drop, input, async ([f]) => {

@@ -75,6 +75,8 @@ async function tabWalk(page,label,selector,max=90) {
   try {
     for(const width of [390,768,1440,320,1024]) {
       const context=await browser.newContext({viewport:{width,height:900},hasTouch:true,reducedMotion:'reduce'});
+      // Regressão do acesso local: contrato indisponível simulado, sem chamar Supabase real.
+      await context.route('**/rest/v1/rpc/entitlement', route => route.fulfill({ json: { unavailable: true } }));
       const page=await context.newPage();
       page.on('pageerror',e=>errors.push({width,hash:page.url().split('#')[1]||'home',kind:'pageerror',message:e.message}));
       page.on('console',m=>{if(m.type()==='error') errors.push({width,hash:page.url().split('#')[1]||'home',kind:'console',message:m.text()});});
@@ -168,7 +170,10 @@ async function tabWalk(page,label,selector,max=90) {
         const hrefs=await page.locator('.landing-footer a,.faq-list a').evaluateAll(es=>es.map(e=>({text:e.textContent.trim(),href:e.getAttribute('href')})));
         for(const link of hrefs) {
           if(link.href.startsWith('#')) {await go(page,link.href.slice(1));const id=link.href.slice(1);check(`link ${link.text}`,id==='' || await page.locator('#'+((routes.includes(id)||['login','conta'].includes(id))?'sec-':'')+id).isVisible());}
-          else {const res=await page.request.get(link.href,{timeout:25000});check(`link ${link.text}`,res.ok(),res.status());}
+          else {
+            try {const res=await page.request.get(link.href,{timeout:25000});check(`link ${link.text}`,res.ok(),res.status());}
+            catch(error) {check(`link ${link.text}`,false,error.message);}
+          }
           links.push(link);
         }
         const schemas=await page.locator('script[type="application/ld+json"]').evaluateAll(es=>es.map(e=>JSON.parse(e.textContent)));
@@ -182,7 +187,9 @@ async function tabWalk(page,label,selector,max=90) {
       await context.close();
     }
     for(const width of [390,1440]) for(const reducedMotion of ['reduce','no-preference']) {
-      const context=await browser.newContext({viewport:{width,height:900},reducedMotion}); const page=await context.newPage(); await page.goto(base);await page.evaluate(()=>document.fonts.ready);
+      const context=await browser.newContext({viewport:{width,height:900},reducedMotion});
+      await context.route('**/rest/v1/rpc/entitlement', route => route.fulfill({ json: { unavailable: true } }));
+      const page=await context.newPage(); await page.goto(base);await page.evaluate(()=>document.fonts.ready);
       const a=await page.locator('.landing-coin').evaluate(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return {transform:s.transform,animation:s.animationName,x:r.x,y:r.y};});await page.waitForTimeout(650);
       const b=await page.locator('.landing-coin').evaluate(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return {transform:s.transform,animation:s.animationName,x:r.x,y:r.y};});
       check(`coin static ${reducedMotion} ${width}`,JSON.stringify(a)===JSON.stringify(b) && b.animation==='none',{a,b});
@@ -198,7 +205,9 @@ async function tabWalk(page,label,selector,max=90) {
     }
     // Explicitly measure both configured price paths, including optional Pix fallback.
     for(const port of [5205,5206,5209,5211]) {
-      const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});await page.goto(`http://127.0.0.1:${port}/`);
+      const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+      await page.route('**/rest/v1/rpc/entitlement', route => route.fulfill({ json: null }));
+      await page.goto(`http://127.0.0.1:${port}/`);
       const expected=port===5206||port===5209?'37,50':'29,99', numeric=expected.replace(',','.');
       const shell=await page.locator('.landing-price').textContent(); const schema=await page.locator('script[type="application/ld+json"]').first().evaluate(e=>JSON.parse(e.textContent).offers.price);
       const card=await page.locator('.tcard[data-t="pro"]').textContent();

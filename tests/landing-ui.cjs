@@ -6,6 +6,7 @@ const { chromium, launch, url } = require('./browser.cjs');
   const browser = await chromium.launch(launch);
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+    await page.route('**/rest/v1/rpc/entitlement', route => route.fulfill({ json: null }));
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });

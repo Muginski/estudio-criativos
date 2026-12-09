@@ -42,3 +42,4 @@ Regra da casa: cada linha abaixo vira ação com prova por comando; o que já es
 ## Registro
 - 09/12: plano escrito; R1 despachada (codex sol/high, headless). Maestro confere provas e commita.
 - 09/12: gateway do R2 decidido pelo Muginski — **Shark continua**; Yampi sem onboarding por ora.
+- 09/12: **R1 ENTREGUE e revisada** — entitlement.js + RPC 0002 + activateRemote com guarda de aparelho + tests/entitlement 13/13. Provas do maestro: build/vlib/plan/entitlement/auth-session/qa-run **1383/1383 exit 0**. Lacunas honestas: migração 0002 ainda não aplicada no Supabase remoto; RPC/RLS real sem prova remota; pagamento sem prova.
