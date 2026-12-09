@@ -92,7 +92,7 @@ export async function restoreUsage() {
   } catch { /* offline */ }
 }
 
-/** Ativa Pro via RPC activate(codigo) no Supabase. */
+/** RPC idempotente por código/aparelho; repetir recupera o prazo original. */
 export async function activateRemote(code) {
   const c = String(code || '').trim().toUpperCase();
   if (c.length < 6) return { ok: false, err: 'Código muito curto.' };
@@ -103,15 +103,15 @@ export async function activateRemote(code) {
       method: 'POST', headers: sbHeaders(),
       body: JSON.stringify({ codigo: c, p_device: device }), signal: AbortSignal.timeout(8000),
     });
-    if (!r.ok) return { ok: false, err: 'Código inválido ou já usado.' };
+    if (!r.ok) return { ok: false, err: r.status >= 500 ? 'Não foi possível confirmar a ativação. Tente novamente neste aparelho.' : 'Código inválido ou já usado.' };
     const value = await r.json();
-    if (typeof value !== 'string' || !Number.isFinite(Date.parse(value))) return { ok: false, err: 'Prazo de ativação inválido.' };
+    if (typeof value !== 'string' || !Number.isFinite(Date.parse(value))) return { ok: false, err: 'Prazo de ativação inválido. Tente novamente neste aparelho.' };
     if (device !== deviceId()) return { ok: false, err: 'O aparelho mudou. Consulte a ativação novamente.' };
     const until = acceptRemoteUntil(value, device);
     S.pro = { active: until > Date.now(), until }; save(S);
     if (!S.pro.active) return { ok: false, err: 'Código expirado. Ative um novo código para renovar.' };
     return { ok: true };
-  } catch { return { ok: false, err: 'Sem conexão.' }; }
+  } catch { return { ok: false, err: 'Não foi possível confirmar a ativação. Tente novamente neste aparelho.' }; }
 }
 
 // ---------- Acesso de estúdio (equipe Dimi/Wesley: tudo liberado, sem código nem Pix) ----------

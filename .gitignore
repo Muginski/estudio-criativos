@@ -4,5 +4,6 @@ dist/
 *.local
 .DS_Store
 .obs/
+supabase/.temp/
 
 .vercel
