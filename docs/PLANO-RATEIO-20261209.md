@@ -1,0 +1,43 @@
+# Plano Rateio → App — o que estudar virou obra (09/12/2026)
+
+Fonte: `F:/BrainSecondary/frentes/rateiohot/SITE-COMPLETO.md` (rodada 08/12, partes 1+2),
+`wiki/analyses/rateiohot-analise-completa-2026-12-08.md`, `wiki/concepts/estudio-criativos.md`.
+Regra da casa: cada linha abaixo vira ação com prova por comando; o que já está coberto fica marcado.
+
+## Mapeamento: lição do Rateio → estado do app → ação
+
+| # | Lição comprovada no Rateio (08/12) | Estado no app hoje | Ação | Fatia |
+|---|---|---|---|---|
+| 1 | Plano cobrado no SERVIDOR: sessão sem licença → `access_until=null`, creates Pro → 403; ativação tem expiração | Gate client-side `ec_state_v1` (resetável); migração 0001 já tem `activations(codigo, until)` + RPC `activate` | Entitlement de servidor: com Supabase configurado, gate consulta ativação (`until > now`); sem Supabase, fallback local honesto e rotulado; reset local não destrava | **R1** |
+| 2 | APPROVED só via webhook interno (Transfeera/CentralPay); poll anônimo só lê PENDING | Checkout Shark direto; código por atendimento; webhook/entitlement "precisam ser validados" | Webhook/confirmação → ativação idempotente (código → activations, com until); prova com stub local | **R2** (depende gateway: manter Shark ou Yampi — falta CNPJ/CPF do Muginski) |
+| 3 | Pedido anônimo ↔ conta vinculados por MESMO e-mail (brecha de 28/11 não se reproduziu); biblioteca mostra a compra | `#conta` tem pedidos demo por e-mail (`ec_orders_v1`) + consulta remota `/order_status/:id`, sem vínculo automático | Vínculo pedido↔conta OTP quando `VITE_WEBSTORE_URL` configurado; biblioteca = pedidos reais do e-mail | **R3** |
+| 4 | Isolamento entre contas comprovado (pedido de outra conta → "Acesso restrito") | Sem teste de isolamento | Teste de isolamento: sessão A não vê/edita pedido da sessão B | **R3** |
+| 5 | Três portas grátis comprováveis (Fontes, Cloaker Texto, Print OCR) antes do plano | App tem 4+ grátis (Print→Texto, Fontes&Cloaker, resize imagem, legenda/marca imagem) | Já coberto — manter | ✓ |
+| 6 | Limites 5 arquivos / 32 MiB / 180 s / TTL 24 h; ancoragem R$29,90 Pix one-shot renovação manual | App: 33 MiB / 180 s / lote 5; R$29,99 Shark Pix one-shot manual | Já alinhado — recalibrar só se a margem pedir | ✓ |
+| 7 | Transcritor Pro do Rateio NUNCA comprovado (13 tools 403) | Whisper on-device no ROADMAP P0 #4 | Diferencial do app: transcrição PT no aparelho; não herdar limitação do Rateio | ROADMAP |
+| 8 | Login OTP CentralCart (e-mail→código→cookie) | `#login` OTP já construído na onda 08/12 (remoto configurável ou demo local honesta) | Provar OTP remoto em produção quando houver endpoint | R1/R3 (contexto) |
+
+## Fatias (execução sequencial — R3 e R2 mexem em arquivos próximos)
+
+### R1 — Entitlement de servidor (ativação com expiração)
+- Escopo: `src/lib/` (novo módulo entitlement), wires nos gates Pro, `supabase/migrations/0002_*.sql` se precisar de contrato novo (não editar 0001), `tests/entitlement.mjs` novo, README/PENDENCIAS (seção entitlement).
+- NÃO tocar além do necessário: `src/auth/views.js` (R3 vem depois).
+- Prova por comando: `npm run build` · `node tests/vlib.mjs` · `node tests/plan.mjs` · `node tests/entitlement.mjs` · `node tests/auth-session.mjs` · `node tests/qa-run.mjs`.
+- Critério: Supabase configurado + ativação válida → Pro aberto; ativação expirada → bloqueia MESMO com `ec_state_v1` true; reset local não destrava; sem Supabase → comportamento de hoje idêntico (zero regressão).
+- Executor: codex gpt-6.1-sol/high (entitlement toca RPC/RLS e é coração do produto). Revisão: maestro reexecuta as provas + lê o diff; codex não commita.
+
+### R2 — Pagamento → liberação automática (webhook/idempotência)
+- Depende de decisão de gateway (Shark vigente vs Yampi recomendado ~0,99% Pix — pendente CNPJ/CPF do Muginski). Sem decisão: implementar o fluxo de ativação idempotente com stub (contrato documentado) e manter Shark como provider.
+- Prova: testes de idempotência (mesmo código 2× → 1 ativação), expiração `until = used_at + days`, erro não consome código.
+
+### R3 — Pedido ↔ conta + isolamento
+- Vínculo por e-mail da sessão OTP quando webstore configurado; biblioteca `#conta` mostra pedidos do e-mail; teste de isolamento entre duas sessões (padrão G do Rateio).
+- Prova: `node tests/auth-session.mjs` + novo teste de isolamento + `qa-run` verde.
+
+## Fora desta onda (decidido, não esquecer)
+- Diferenciais ROADMAP P0 (variador batch, radar de hash, kit 1 clique) = o que o Rateio NÃO tem; vêm depois das fatias acima.
+- Recorrência/assinatura e editor timeline: fora de escopo (ROADMAP).
+- Afiliados/roleta/push/engajamento do Rateio = coisas de LOJA; não entram na suíte.
+
+## Registro
+- 09/12: plano escrito; R1 despachada (codex sol/high, headless). Maestro confere provas e commita.
